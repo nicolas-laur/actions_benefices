@@ -3,10 +3,11 @@ from PIL import Image
 E = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')) + '/episodes'; O = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'assets', 'videos')); os.makedirs(O, exist_ok=True)
 # (date, titre, type, id TikTok, chemin Instagram, image de couverture)
 V = [
- ('2026-11-27', 'Les News : le patron de Nvidia est de retour', 'Carrousel', None, 'p/DgPNycAkdEv', '2026-11-27_les_news/out/instagram_1.png'),
- ('2026-11-26', 'Fiche entreprise n°7 : que vaut Schneider Electric ?', 'Carrousel', None, 'p/DgNpubrEVam', '2026-11-26_fiche_schneider/out/instagram_1.png'),
- ('2026-11-26', '3 histoires incroyables que tu ne connaissais peut-être pas', 'Vidéo', None, 'reel/DgNAaMyxHQK', '2026-11-26_histoires_incroyables/couverture.png'),
- ('2026-11-25', 'Fiche entreprise n°4 : que vaut Micron ?', 'Carrousel', None, 'p/DgK9BcFEV3t', '2026-11-25_fiche_micron/out/instagram_1.png'),
+ ('2026-11-28', "Les Français de ton âge ont combien d'argent ?", 'Vidéo', '7713135115018308903', None, '2026-11-28_patrimoine_age/couverture.png'),
+ ('2026-11-27', 'Les News : le patron de Nvidia est de retour', 'Carrousel', '7712761465303846177', 'p/DgPNycAkdEv', '2026-11-27_les_news/out/instagram_1.png'),
+ ('2026-11-26', 'Fiche entreprise n°7 : que vaut Schneider Electric ?', 'Carrousel', '7712533712197471521', 'p/DgNpubrEVam', '2026-11-26_fiche_schneider/out/instagram_1.png'),
+ ('2026-11-26', '3 histoires incroyables que tu ne connaissais peut-être pas', 'Vidéo', '7712443271380765985', 'reel/DgNAaMyxHQK', '2026-11-26_histoires_incroyables/couverture.png'),
+ ('2026-11-25', 'Fiche entreprise n°4 : que vaut Micron ?', 'Carrousel', '7712146442713959713', 'p/DgK9BcFEV3t', '2026-11-25_fiche_micron/out/instagram_1.png'),
  ('2026-11-25', 'Black Friday : bonne affaire ou marketing ?', 'Vidéo', '7712001985502924071', 'reel/DgJ8kp_RFj-', '2026-11-25_black_friday/couverture.png'),
  ('2026-11-24', 'Fiche entreprise n°2 : que vaut Alphabet ?', 'Carrousel', '7711635169848954145', 'p/DgHZsfPkSYJ', '2026-11-23_fiche_alphabet/out/tiktok_1.png'),
  ('2026-11-23', 'Combien il faut gagner pour faire partie des 10 % les mieux payés ?', 'Vidéo', '7711267087779368225', 'reel/DgE2MuVxFaM', '2026-11-24_top10_riches/couverture.png'),

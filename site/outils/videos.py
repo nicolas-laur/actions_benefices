@@ -3,7 +3,8 @@ from PIL import Image
 E = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')) + '/episodes'; O = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'assets', 'videos')); os.makedirs(O, exist_ok=True)
 # (date, titre, type, id TikTok, chemin Instagram, image de couverture)
 V = [
- ('2026-11-28', "Les Français de ton âge ont combien d'argent ?", 'Vidéo', '7713135115018308903', None, '2026-11-28_patrimoine_age/couverture.png'),
+ ('2026-11-29', 'Fiche entreprise n°8 : que vaut TotalEnergies ?', 'Carrousel', None, 'p/DgUd2JUEVsp', '2026-11-29_fiche_totalenergies/out/instagram_1.png'),
+ ('2026-11-28', "Les Français de ton âge ont combien d'argent ?", 'Vidéo', '7713135115018308903', 'reel/DgRzx1iR4_4', '2026-11-28_patrimoine_age/couverture.png'),
  ('2026-11-27', 'Les News : le patron de Nvidia est de retour', 'Carrousel', '7712761465303846177', 'p/DgPNycAkdEv', '2026-11-27_les_news/out/instagram_1.png'),
  ('2026-11-26', 'Fiche entreprise n°7 : que vaut Schneider Electric ?', 'Carrousel', '7712533712197471521', 'p/DgNpubrEVam', '2026-11-26_fiche_schneider/out/instagram_1.png'),
  ('2026-11-26', '3 histoires incroyables que tu ne connaissais peut-être pas', 'Vidéo', '7712443271380765985', 'reel/DgNAaMyxHQK', '2026-11-26_histoires_incroyables/couverture.png'),

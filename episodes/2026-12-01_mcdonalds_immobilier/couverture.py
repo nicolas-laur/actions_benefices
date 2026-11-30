@@ -15,13 +15,13 @@ def still(src, n, dst):
 def bg(c):
     d = Image.open(f'{HERE}/decors/ref_burger.jpg').convert('RGB').resize((W, H), Image.LANCZOS)
     from PIL import ImageEnhance
-    d = ImageEnhance.Color(d).enhance(1.15); d = ImageEnhance.Contrast(d).enhance(1.08)          # couleurs vives (retour du 27/11 : « couleurs ternes »)
+    d = ImageEnhance.Color(d).enhance(1.15); d = ImageEnhance.Contrast(d).enhance(1.08); d = ImageEnhance.Brightness(d).enhance(1.08)          # couleurs vives (retour du 27/11 : « couleurs ternes »)
     arr = np.asarray(d.convert('RGB')).astype(np.float32); y = np.arange(H)[:, None, None]
-    dark = np.interp(y, [0, 650, 1120, 1320, H], [.30, .22, .22, .05, .12])
-    xs = np.arange(W)[None, :, None]; band = np.exp(-((y-900)/190.0)**2)*np.exp(-((xs-540)/600.0)**2); dark = np.clip(dark+.66*band, 0, .9)   # voile sombre seulement sous le texte
+    dark = np.interp(y, [0, 650, 1120, 1320, H], [.14, .06, .06, .0, .08])               # burger bien visible (retour du 30/11 : « trop sombre »)
+    xs = np.arange(W)[None, :, None]; band = (np.exp(-((y-815)/80.0)**2)*.62+np.exp(-((y-1035)/45.0)**2)*.5)*np.exp(-((xs-540)/520.0)**2); dark = np.clip(dark+band, 0, .9)   # voiles étroits sous le titre et sous la question   # voile sombre seulement sous le texte
     arr *= 1-dark; b = Image.fromarray(arr.astype(np.uint8)).convert('RGBA').tobytes('raw', 'BGRa')
     src = cairo.ImageSurface.create_for_data(bytearray(b), cairo.FORMAT_ARGB32, W, H); c.set_source_surface(src); c.paint()
-EXPR = os.environ.get('EXPR', 'bouche_bee_prix')
+EXPR = os.environ.get('EXPR', 'victoire')                                        # Mister Coin joyeux (30/11)
 TITRE = os.environ.get('TITRE', "McDONALD'S"); SOUS = os.environ.get('SOUS', "UN EMPIRE IMMOBILIER ?")
 QUESTION = os.environ.get('QUESTION', "Et toi, tu le savais ?"); TAILLE = float(os.environ.get('TAILLE', '.78'))
 cards.bg = bg

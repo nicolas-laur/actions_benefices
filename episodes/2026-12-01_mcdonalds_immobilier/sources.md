@@ -16,7 +16,7 @@ Sources primaires :
 
 ## 2. Ce que paie un franchisé (exemple du Royaume-Uni)
 - [OK] Page franchise de McDonald's Royaume-Uni : pour 80 % des restaurants franchisés de janvier à décembre 2025, loyer mensuel entre 8 % et 18 % des ventes nettes, fixé en général pour les 20 ans du premier contrat ; redevance de 5 % des ventes nettes ; contribution marketing de 4,3 %.
-- Voix : « pour cent euros encaissés, cinq de redevance et huit à dix-huit de loyer ». Ventes nettes = hors TVA, précisé en petit à l'écran (« ventes hors taxes, Royaume-Uni, 2025 »). La page ne donne pas de taux mondial : ne pas généraliser au-delà de l'exemple.
+- Voix en livres, devise de l'exemple (choix de Nicolas, 30/11) : « sur cent livres de ventes, cinq livres de redevance et huit à dix-huit livres de loyer ». Ventes nettes = hors TVA, précisé en petit à l'écran (« ventes hors taxes, Royaume-Uni, 2025 »). La page ne donne pas de taux mondial : ne pas généraliser au-delà de l'exemple.
 
 ## 3. D'où vient le chiffre d'affaires (2025, en M$)
 | Ligne | M$ | Md€ | Part du CA |

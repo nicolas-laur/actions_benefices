@@ -9,7 +9,7 @@ Fil rouge : un burger géant de dessin animé, sans aucune marque, posé sur un 
 | Repère | Valeur | Voix | Écran |
 |---|---|---|---|
 | Restaurants fin 2025 | 45 356, ≈ 95 % franchisés | plus de quarante-cinq mille, quatre-vingt-quinze pour cent | 45 356 restaurants · 95 % franchisés |
-| Exemple du Royaume-Uni, 2025 | redevance 5 %, loyer 8 à 18 % des ventes nettes | cinq euros, huit à dix-huit | 5 € · 8 à 18 € sur 100 € de ventes |
+| Exemple du Royaume-Uni, 2025 | redevance 5 %, loyer 8 à 18 % des ventes nettes | cinq livres, huit à dix-huit livres | 5 £ · 8 à 18 £ sur 100 £ de ventes |
 | Loyers 2025 | 9,53 Md€ | neuf milliards et demi d'euros | 9,5 Md€ |
 | Ventes des restaurants en propre 2025 | 8,84 Md€ | (non dit, « plus que ») | 8,8 Md€ |
 | Gardé sur 100 encaissés | franchisés 84, en propre 15 | quatre-vingt-quatre, à peine quinze | 84 € · 15 € |
@@ -21,7 +21,7 @@ Fil rouge : un burger géant de dessin animé, sans aucune marque, posé sur un 
 
 Tu pensais que McDonald's gagnait son argent avec les burgers ? Eh bien pas vraiment, et ça va t'étonner ! Enregistre cette vidéo, tu vas tout comprendre.
 Sur plus de quarante-cinq mille restaurants, quatre-vingt-quinze pour cent sont tenus par des franchisés. McDonald's leur fournit la marque, la recette… et souvent les murs.
-Au Royaume-Uni, par exemple, sur cent euros de ventes, le franchisé lui reverse cinq euros de redevance, et huit à dix-huit euros de loyer.
+Au Royaume-Uni, par exemple, sur cent livres de ventes, le franchisé lui reverse cinq livres de redevance, et huit à dix-huit livres de loyer.
 Résultat, en deux mille vingt-cinq : neuf milliards et demi d'euros de loyers. Plus que toutes les ventes de ses propres restaurants !
 Et sur cent euros reçus des franchisés, McDonald's en garde quatre-vingt-quatre. Sur cent euros vendus dans ses propres restaurants, à peine quinze.
 Son premier président, Harry Sonneborn, l'aurait résumé ainsi : nous ne sommes pas vraiment dans la restauration, nous sommes dans l'immobilier.
@@ -46,11 +46,15 @@ Plaques : verre épais (`lib/verre_epais.py`), Inter Display, apparition et disp
 |---|---|---|---|---|
 | 1 | decor_comptoir | accroche (A ou B) | A : « McDonald's : l'argent vient des burgers ? » (sans dévoiler l'immobilier, gardé pour la suite) puis « 🔖 Enregistre » en grand avec aime, enregistre, partage. B : « 9,5 Md€ de loyers en 2025 » dès l'image 0 | debout sur le comptoir verni à côté du burger fermé, parle_confidence |
 | 2 | decor_burger_ouvre | le réseau | « 45 356 restaurants · 95 % franchisés », en petit « fin 2025 » | parle_explique, le pain du haut se soulève derrière lui |
-| 3 | decor_burger_coupe (début) | exemple du Royaume-Uni | étiquettes accrochées aux couches du burger : couche fromage « Redevance : 5 € », couche terrain « Loyer : 8 à 18 € », titre « Sur 100 € de ventes », en petit « Royaume-Uni, 2025, ventes hors taxes · bail de 20 ans » | assis au bord de l'assiette, jambes pendantes, parle_compte_doigts |
+| 3 | decor_burger_coupe (début) | exemple du Royaume-Uni | étiquettes accrochées aux couches du burger : couche fromage « Redevance : 5 £ », couche terrain « Loyer : 8 à 18 £ », titre « Sur 100 £ de ventes », en petit « Royaume-Uni, 2025, ventes hors taxes · bail de 20 ans » | assis au bord de l'assiette, jambes pendantes, parle_compte_doigts |
 | 4 | decor_burger_coupe (fin) | les loyers | deux barres en verre à même échelle : « Loyers 9,5 Md€ » contre « Ventes de ses restaurants 8,8 Md€ », compteur 1,2 s puis valeur tenue | danse_parle_billets, puis choc dans le silence, bulle « Ah ouais, quand même ! » |
 | 5 | decor_balance | la marge | balance en laiton : « Il garde 84 € sur 100 € des franchisés » contre « 15 € sur 100 € de ses restaurants », puis « Plus de 90 % de sa marge vient des franchisés » | loupe_parle assis au bord du socle, puis pouce dans le silence |
 | 6 | decor_bureau_cles | Sonneborn | citation sur plaque : « Nous ne sommes pas vraiment dans la restauration, nous sommes dans l'immobilier. » ; dessous « Harry Sonneborn, premier président de McDonald's · propos rapportés » | danse_parle_prudent sur le bureau verni |
 | 7 | decor_maquette | le parc | « 80 % des bâtiments · 56 % des terrains », en petit « restaurants des marchés gérés en direct », puis « 25,8 Md€ dans les comptes », en petit « prix d'achat, après amortissement » | marche entre les maquettes, danse_parle_swing (toujours vers l'avant), bulle « Le roi du loyer ! » |
 | 8 | decor_registre | leçon et question | « Le produit qu'on voit n'est pas forcément ce qui rapporte », puis « Fiche complète McDonald's : bientôt sur le profil » pendant « on analyse bientôt ensemble les comptes », puis « Et toi, tu connais une entreprise qui gagne son argent ailleurs ? », en petit « Contenu pédagogique, pas un conseil en investissement » | parle_question, aucune grimace sur la question |
+
+Logo McDonald's (validé le 30/11) : `logos/MCD.png`, repris de la fiche, dans la plaque de verre à gauche du montant pour les loyers (scène 4) et la marge (scène 5), jamais en tuile flottante.
+
+Son : « bip bip bip » de cuisine de fast-food en fond à deux endroits (demande du 30/11) : sous l'accroche (environ 0,3 à 3 s, sous la voix, -24 dB environ) et sous la question finale (dernières secondes, même niveau). Son recréé par synthèse (`sons/bips.py`, `sons/bips_cuisine.wav` : bips de 1 500 Hz par trois, réponse à 1 000 Hz, machine lointaine, écho de petite salle) plutôt que l'enregistrement de Nicolas, tiré d'une vidéo publiée par un tiers et chargé de bruit de salle. Ne jamais couvrir un mot clé.
 
 Durée estimée : environ 195 mots à 2,9 mots par seconde, soit 67 s, plus 5 s de silences : 72 s.

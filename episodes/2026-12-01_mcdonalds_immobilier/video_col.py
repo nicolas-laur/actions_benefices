@@ -487,16 +487,18 @@ _TR = {}
 def _track(name):
     if name not in _TR: _TR[name] = json.load(open(f'{D}/decors/sol_{name}.json'))
     return _TR[name]
-SEAT = [(T_['coupe'], sh(24.5), 'burger_coupe_bord'), (T_['balance'], T_['bureau'], 'balance_bord')]   # assis au bord de l'assiette, puis du socle (30/11)
+SEAT = [(T_['coupe'], sh(24.5), 'burger_coupe_bord'), (T_['balance'], sh(38.95)-1.2, 'balance_bord')]   # assis au bord de l'assiette, puis du socle (30/11)
+# clips assis de la banque (jambes pendantes), comme au 25/11 et au 26/11 : des pieds pendants au bas de la pièce, mesuré sur chaque clip
+SEAT_DY = {'classique_parle_compte_doigts': 136, 'classique_loupe_parle': 154}
 def seated(t): return next((n for (a, b, n) in SEAT if a <= t < b), None)
 def ground(t):
     """(x, y des pieds ou du siège, échelle, bord avant de la surface ou None, reflet ?) au temps t"""
     a, b, d = bloc(t)
     if d == 'maquette': return 540.0, 1690.0, 1.0, None, True                        # avenue laquée, fixe au centre (la caméra recule le long)
-    st = seated(t); s = src_f(d, a, t); tr = _track(st or d); P = np.asarray(tr['p']); i = int(np.clip(s, 0, len(P)-1.001)); u = s-i
+    st = seated(t); s = src_f(d, a, t); tr = _track(st or ('balance_bord' if d == 'balance' else d)); P = np.asarray(tr['p']); i = int(np.clip(s, 0, len(P)-1.001)); u = s-i
     p = P[i]*(1-u)+P[min(i+1, len(P)-1)]*u; sc = float(np.interp(s, range(len(tr['s'])), tr['s']))
-    z = ZOOM.get(d, 1.0); x, y = (p[0]-540)*z+540-(0 if st else 60), p[1]*z                # debout : 60 px à gauche, sa main reste hors de la zone des boutons
-    return x, y, 1+(sc-1)*.6, None, not st                                            # il grandit un peu avec le travelling, sans gros plan
+    z = ZOOM.get(d, 1.0); x, y = (p[0]-540)*z+540-(0 if st or d == 'balance' else 60), p[1]*z-(6 if d == 'balance' and not st else 0)                # debout : 60 px à gauche, sa main reste hors de la zone des boutons
+    return x, y, 1+(sc-1)*.6, None, not st and d != 'balance'                                           # il grandit un peu avec le travelling, sans gros plan
 IRIS = [a for (a, b, d) in BLOCS[1:]]
 def feet(t):
     """pieds de Mister Coin : suivis sur la surface ; petit saut en arc au changement de décor"""
@@ -569,6 +571,8 @@ def asseoir(C, A, y_seat, sc=1.0):
 HEAD = [0.0]
 def coin_col(cv_rgb, t):
     x, y, sc, bord, reflet, saut = feet(t)
+    st = seated(t) if not saut else None; ys = y
+    if st: y = ys+(SEAT_DY['classique_parle_compte_doigts' if st == 'burger_coupe_bord' else 'classique_loupe_parle']-12)*sc   # la pièce repose sur le bord, les jambes pendent devant
     C, A = coin_layer(t, x, y)
     if abs(sc-1) > 1e-3:
         M = np.float32([[sc, 0, x*(1-sc)], [0, sc, y*(1-sc)]]); C = cv2.warpAffine(C, M, (W, H)); A = cv2.warpAffine(A, M, (W, H))
@@ -580,9 +584,8 @@ def coin_col(cv_rgb, t):
         m = np.zeros((H, W), np.float32); k = 1-hgt/140
         cv2.ellipse(m, (int(x), int(sol)), (int(110*k), int(16*k)), 0, 0, 360, .55*k, -1); cv_rgb = cv_rgb*(1-cv2.GaussianBlur(m, (0, 0), 10)[..., None])
         return CI.integrer(cv_rgb, C, A, (x, y), sc, reflet=False, sol=max(0.0, 1-hgt/25))
-    if seated(t):
-        C, A = asseoir(C, A, y, sc); rows = np.nonzero((A > .5).any(1))[0]; HEAD[0] = rows.min() if len(rows) else y-300
-        return CI.integrer(cv_rgb, C, A, (x, y), sc, reflet=False, sol=.55)
+    if st:
+        return CI.integrer(cv_rgb, C, A, (x, ys), sc, reflet=False, sol=.55)
     C, A = CI.poser_au_sol(C, A, x, y)
     return CI.integrer(cv_rgb, C, A, (x, y), sc, bord_y=bord, reflet=reflet)
 

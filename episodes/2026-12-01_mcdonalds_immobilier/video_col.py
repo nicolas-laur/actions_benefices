@@ -487,18 +487,20 @@ _TR = {}
 def _track(name):
     if name not in _TR: _TR[name] = json.load(open(f'{D}/decors/sol_{name}.json'))
     return _TR[name]
+SEAT = [(T_['coupe'], sh(24.5), 'burger_coupe_bord'), (T_['balance'], T_['bureau'], 'balance_bord')]   # assis au bord de l'assiette, puis du socle (30/11)
+def seated(t): return next((n for (a, b, n) in SEAT if a <= t < b), None)
 def ground(t):
-    """(x, y des pieds, échelle, bord avant de la surface ou None, reflet ?) au temps t"""
+    """(x, y des pieds ou du siège, échelle, bord avant de la surface ou None, reflet ?) au temps t"""
     a, b, d = bloc(t)
     if d == 'maquette': return 540.0, 1690.0, 1.0, None, True                        # avenue laquée, fixe au centre (la caméra recule le long)
-    s = src_f(d, a, t); tr = _track(d); P = np.asarray(tr['p']); i = int(np.clip(s, 0, len(P)-1.001)); u = s-i
+    st = seated(t); s = src_f(d, a, t); tr = _track(st or d); P = np.asarray(tr['p']); i = int(np.clip(s, 0, len(P)-1.001)); u = s-i
     p = P[i]*(1-u)+P[min(i+1, len(P)-1)]*u; sc = float(np.interp(s, range(len(tr['s'])), tr['s']))
-    z = ZOOM.get(d, 1.0); x, y = (p[0]-540)*z+540-60, p[1]*z                    # 60 px à gauche : sa main reste hors de la zone des boutons
-    return x, y, 1+(sc*z/z-1)*.6, None, True                                         # il grandit un peu avec le travelling, sans gros plan
+    z = ZOOM.get(d, 1.0); x, y = (p[0]-540)*z+540-(0 if st else 60), p[1]*z                # debout : 60 px à gauche, sa main reste hors de la zone des boutons
+    return x, y, 1+(sc-1)*.6, None, not st                                            # il grandit un peu avec le travelling, sans gros plan
 IRIS = [a for (a, b, d) in BLOCS[1:]]
 def feet(t):
     """pieds de Mister Coin : suivis sur la surface ; petit saut en arc au changement de décor"""
-    for ta in IRIS:
+    for ta in IRIS+[sh(24.5)]:
         j0, j1 = ta-.3, ta+.3
         if j0 <= t < j1:
             u = inout((t-j0)/(j1-j0)); g0 = ground(j0-1e-3); g1 = ground(j1)
@@ -534,6 +536,36 @@ def coin_layer(t, X, Y):
 def _pieds_bas(A, x):
     band = A[:, max(0, int(x)-160):min(W, int(x)+160)] > .5; rows = np.nonzero(band.any(1))[0]
     return rows.max() if len(rows) else None
+@functools.lru_cache(maxsize=1)
+def _legs():
+    """jambes pendantes de la pose « assis » (mister_coin/poses/assis.png) : bas de la pièce (trou entre les jambes au centre), largeur de la pièce"""
+    im = np.asarray(Image.open(f'{D}/../../mister_coin/poses/assis.png').convert('RGBA')).astype(np.float32); a = im[..., 3]/255
+    h, w = a.shape; wid = [(np.nonzero(a[y] > .5)[0]) for y in range(h)]
+    cw = max((r.max()-r.min()) for r in wid[int(h*.15):int(h*.5)] if len(r))
+    cols = np.nonzero(a[int(h*.35):int(h*.5)].max(0) > .5)[0]; cx = (cols.min()+cols.max())/2
+    yb = next(y for y in range(int(h*.4), h) if a[y, int(cx)] < .5)
+    return im, a, cx, yb, cw
+def asseoir(C, A, y_seat, sc=1.0):
+    """Mister Coin assis sur un bord : on garde le haut du clip (visage, bras, synchro) et on remplace ses jambes par des jambes pendantes ;
+    le bas de la pièce est posé sur le bord (y_seat), les jambes passent devant la face du support."""
+    m = A > .5; ys, xs = np.nonzero(m)
+    if not len(ys): return C, A
+    yc = int(np.median(ys)); row = np.nonzero(m[yc])[0]; cx = int(np.median(xs[(ys > yc-40) & (ys < yc+40)]))
+    yb = next((y for y in range(yc, H) if not m[y, cx]), None)
+    if yb is None: return C, A
+    cw = 170*sc                                                                        # largeur de la pièce (largeur_piece de VeoCoin)
+    im, la, lcx, lyb, lcw = _legs(); k = cw/lcw
+    x0 = max(0, int(cx-.85*cw)); x1 = int(cx+.85*cw)
+    A = A.copy(); A[yb+6:, x0:x1] = 0
+    A[yb-8:yb+6, x0:max(x0, int(cx-.21*cw))] = 0; A[yb-8:yb+6, int(cx+.21*cw):x1] = 0          # hauts des anciennes jambes, de part et d'autre                                                   # jambes du clip effacées (sous la pièce, au centre)
+    sub = im[int(lyb-14):, int(lcx-.40*lcw):int(lcx+.40*lcw)].copy(); q = int(.40*lcw-.22*lcw); sub[:60, :q, 3] = 0; sub[:60, -q:, 3] = 0   # sans le bout des gants de la pose
+    sub = cv2.resize(sub, None, fx=k, fy=k, interpolation=cv2.INTER_AREA); hh, ww = sub.shape[:2]
+    L = np.zeros_like(C); LA = np.zeros_like(A); X0 = int(cx-ww/2); Y0 = int(yb-14*k)
+    xa, ya, xb, yb2 = max(0, X0), max(0, Y0), min(W, X0+ww), min(H, Y0+hh)
+    L[ya:yb2, xa:xb] = sub[ya-Y0:yb2-Y0, xa-X0:xb-X0, :3]; LA[ya:yb2, xa:xb] = sub[ya-Y0:yb2-Y0, xa-X0:xb-X0, 3]/255
+    C = C*A[..., None]+L*(LA*(1-A))[..., None]; A2 = A+LA*(1-A); C = C/np.maximum(A2, 1e-4)[..., None]
+    M = np.float32([[1, 0, 0], [0, 1, y_seat-yb]])
+    return cv2.warpAffine(C, M, (W, H)), cv2.warpAffine(A2, M, (W, H))
 HEAD = [0.0]
 def coin_col(cv_rgb, t):
     x, y, sc, bord, reflet, saut = feet(t)
@@ -548,6 +580,9 @@ def coin_col(cv_rgb, t):
         m = np.zeros((H, W), np.float32); k = 1-hgt/140
         cv2.ellipse(m, (int(x), int(sol)), (int(110*k), int(16*k)), 0, 0, 360, .55*k, -1); cv_rgb = cv_rgb*(1-cv2.GaussianBlur(m, (0, 0), 10)[..., None])
         return CI.integrer(cv_rgb, C, A, (x, y), sc, reflet=False, sol=max(0.0, 1-hgt/25))
+    if seated(t):
+        C, A = asseoir(C, A, y, sc); rows = np.nonzero((A > .5).any(1))[0]; HEAD[0] = rows.min() if len(rows) else y-300
+        return CI.integrer(cv_rgb, C, A, (x, y), sc, reflet=False, sol=.55)
     C, A = CI.poser_au_sol(C, A, x, y)
     return CI.integrer(cv_rgb, C, A, (x, y), sc, bord_y=bord, reflet=reflet)
 
@@ -712,7 +747,7 @@ def cap_c(c, t):
         nxt = V.CAPS[k+1][0] if k+1 < len(V.CAPS) else DUR; end = min(nxt, b+.45)
         if a-.05 <= t < end:
             al = ease((t-a+.05)/.12)*(1-ease((t-(end-.12))/.12) if end-b > .1 or k+1 >= len(V.CAPS) else 1)
-            yc = 780 if T_['coupe']+1.2 <= t < sh(24.5) else 1060                         # coupe : sous-titres au-dessus pour laisser voir la cave sous le steak
+            yc = 780 if T_['coupe']+.2 <= t < sh(24.5) else (740 if T_['balance'] <= t < T_['bureau'] else 1060)   # coupe, balance : sous-titres plus haut (cave visible, Mister Coin assis)
             S.caption(c, s_, hl=S.GD, a=al, y=yc); return
 def main():
     if sys.argv[1] == 'info': print(DUR_TOTAL); return

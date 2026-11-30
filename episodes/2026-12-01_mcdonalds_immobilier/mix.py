@@ -66,7 +66,7 @@ def verb(x, taps):
     return y
 KL = verb(keys_mix+bells, ((.043, .3), (.089, .24), (.137, .18), (.211, .12), (.307, .07)))
 KR = verb(keys_mix+bells, ((.051, .28), (.097, .22), (.151, .16), (.233, .1), (.331, .06)))
-vinyl = lp(rng.standard_normal(N), 3000)*.004
+vinyl = np.zeros(N)                                                                  # plus de souffle de vinyle (30/11 : bruit de fond)
 fade = np.interp(tl, [0, .05, DUR-.8, DUR, DUR+1.5], [0, 1, 1, 0, 0])
 musL = (KL+bass+drums+vinyl)*fade; musR = (KR+bass+drums+vinyl)*fade
 pk = max(abs(musL).max(), abs(musR).max()); musL *= .6/pk; musR *= .6/pk
@@ -333,10 +333,7 @@ def hammer(d):   # chantier : coups de marteau lointains et tintements de poutre
     while tk < d-.3:
         m = int(.15*SR); u = tt(m); f = rng.uniform(900, 1500); add(x, (np.sin(2*np.pi*f*u)*np.exp(-u*30)+bp(rng.standard_normal(m), 800, 3000)*np.exp(-u*60))*.02, tk); tk += rng.uniform(.6, 1.4)
     return x
-for (a0, b0, dd) in _B:
-    if dd in ('comptoir', 'burger_ouvre', 'burger_coupe', 'balance', 'registre'): G(a0, b0, lambda d: babble(d)*.5+hum(d)*.35)   # diner : clients au loin
-    elif dd == 'bureau_cles': G(a0, b0, lambda d: ticktock(d)*.6+hum(d)*.3)                                                  # bureau : horloge
-    else: G(a0, b0, lambda d: space(d)*1.2+hum(d)*.2)                                                                        # maquette : souffle feutré
+# plus aucune ambiance de fond (30/11 : « bruit de fond horrible ») : voix, musique douce, bruitages et bips seulement
 d = int(.08*SR); fL, fR = fx.copy(), fx.copy(); fL[d:] += .15*fx[:-d]; fR[int(1.3*d):] += .12*fx[:-int(1.3*d)]
 sr_v, vo = wavfile.read(V.VOICE); vo = vo.astype(np.float32)/32768
 assert sr_v == SR, f'voice_full.wav doit être en {SR} Hz (trouvé {sr_v} Hz) : sinon la voix est accélérée et plus aiguë'
@@ -354,12 +351,13 @@ mL, mR = musL*mg, musR*mg
 mscale = .25*rms(v)/rms((musL+musR)/2)          # musique ~ -16 dB sous la voix
 fscale = .55*rms(v)/max(1e-6, rms(fx))*.48
 voL, voR = v, v
-ascale = .8*rms(v)/max(1e-6, rms(amb))*.12
+ascale = 0.0
 brL = brR = np.zeros(N); bscale = 0.0
 import subprocess
 bp_ = subprocess.run(['ffmpeg', '-v', 'error', '-i', V.D+'/sons/bips_trois.mp3', '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout
 bips = np.frombuffer(bp_, np.int16).astype(np.float32)/32768; bips *= .16*abs(v).max()/abs(bips).max()
-bip = np.zeros(N); add(bip, bips, .3); add(bip, bips, V.sh(62.75))                                             # sous l'accroche et sous la question, bas
+bip = np.zeros(N)
+for tb in (.3, 24.15, V.sh(54.15)-.35, V.sh(62.75)): add(bip, bips, tb)                                  # accroche, « Résultat », la leçon, la question
 mixL = voL+fL*fscale+amb*ascale+bip+brL*bscale; mixR = voR+fR*fscale+amb*ascale+bip+brR*bscale
 def out(L, R):
     st = np.stack([L, R], 1)[:int(DUR*SR)]; st = np.tanh(st*1.05)/np.tanh(1.05); return st*(.9/abs(st).max())

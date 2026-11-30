@@ -7,10 +7,12 @@ JOBS = {'comptoir': ((790, 1590), (420, 1350, 1080, 1920)),
         'burger_coupe': ((790, 1580), (420, 1350, 1080, 1920)),
         'balance': ((760, 1600), (380, 1400, 1080, 1920)),
         'bureau_cles': ((700, 1470), (250, 1250, 1050, 1540)),
-        'registre': ((780, 1560), (380, 1400, 1080, 1920))}
+        'registre': ((780, 1560), (380, 1400, 1080, 1920)),
+        'burger_coupe_bord': ((700, 1225), (150, 1150, 1000, 1320)),       # bord de l'assiette : il s'y assoit (30/11)
+        'balance_bord': ((350, 1125), (60, 1050, 700, 1260))}              # bord du socle de la balance
 for n, (p, z) in JOBS.items():
     if len(sys.argv) > 1 and n not in sys.argv[1:]: continue
-    cap = cv2.VideoCapture(f'decors/decor_{n}.mp4'); fr = []
+    cap = cv2.VideoCapture(f"decors/decor_{n.replace('_bord', '')}.mp4"); fr = []
     while True:
         ok, f = cap.read()
         if not ok: break

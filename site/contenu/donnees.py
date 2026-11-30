@@ -90,7 +90,7 @@ QUIZ = [
 ]
 
 # ---------- Vidéos publiées : (date, titre, type, id TikTok, chemin Instagram, vignette dans assets/videos/) ; liens relevés dans Metricool le 22/11/2026 ----------
-VIDEOS = [('2026-11-29', 'Fiche entreprise n°8 : que vaut TotalEnergies ?', 'Carrousel', None, 'p/DgUd2JUEVsp', '2026-11-29_00.webp'),
+VIDEOS = [('2026-11-29', 'Fiche entreprise n°8 : que vaut TotalEnergies ?', 'Carrousel', '7713517566131588391', 'p/DgUd2JUEVsp', '2026-11-29_00.webp'),
  ('2026-11-28', "Les Français de ton âge ont combien d'argent ?", 'Vidéo', '7713135115018308903', 'reel/DgRzx1iR4_4', '2026-11-28_01.webp'),
  ('2026-11-27', 'Les News : le patron de Nvidia est de retour', 'Carrousel', '7712761465303846177', 'p/DgPNycAkdEv', '2026-11-27_02.webp'),
  ('2026-11-26', 'Fiche entreprise n°7 : que vaut Schneider Electric ?', 'Carrousel', '7712533712197471521', 'p/DgNpubrEVam', '2026-11-26_03.webp'),

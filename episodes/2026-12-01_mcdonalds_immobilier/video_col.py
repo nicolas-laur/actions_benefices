@@ -477,8 +477,6 @@ def decor_c(name, t):
         g = _zoom(cv2.resize(g, (W, H), interpolation=cv2.INTER_LANCZOS4), ZOOM.get(d, 1.0))
     else: g = cv2.resize(cv2.cvtColor(f, cv2.COLOR_BGR2RGB), (W, H)).astype(np.float32)
     g = g+.35*(g-cv2.GaussianBlur(g, (0, 0), 1.2))
-    if d == 'registre':                                                        # pages du registre adoucies (gribouillis qui imitent l'écriture)
-        m = _ledger_mask(); g = g*(1-m[..., None])+cv2.GaussianBlur(g, (0, 0), 2.2)*m[..., None]
     return np.clip(g, 0, 255)
 @functools.lru_cache(maxsize=1)
 def _ledger_mask():
@@ -714,7 +712,8 @@ def cap_c(c, t):
         nxt = V.CAPS[k+1][0] if k+1 < len(V.CAPS) else DUR; end = min(nxt, b+.45)
         if a-.05 <= t < end:
             al = ease((t-a+.05)/.12)*(1-ease((t-(end-.12))/.12) if end-b > .1 or k+1 >= len(V.CAPS) else 1)
-            S.caption(c, s_, hl=S.GD, a=al, y=1060); return
+            yc = 780 if T_['coupe']+1.2 <= t < sh(24.5) else 1060                         # coupe : sous-titres au-dessus pour laisser voir la cave sous le steak
+            S.caption(c, s_, hl=S.GD, a=al, y=yc); return
 def main():
     if sys.argv[1] == 'info': print(DUR_TOTAL); return
     if sys.argv[1] == 'png':
@@ -727,3 +726,11 @@ def main():
     for k in range(a_, min(b_, int(DUR_TOTAL*FPS))): ff.stdin.write(frame(k/FPS).convert('RGB').tobytes())
     ff.stdin.close(); ff.wait(); print('done', int(DUR_TOTAL*FPS))
 if __name__ == '__main__': main()
+def events():
+    ev = list(V.events()) + [(ta-XF/2, 'whoosh') for ta in IRIS]
+    ev += [(.05, 'swish'), (5.25, 'pop'), (5.55, 'pop'), (5.85, 'pop'), (8.4, 'tick'), (9.7, 'impact'), (15.38, 'pop'),
+           (18.35, 'pop'), (19.8, 'impact'), (22.3, 'impact'), (sh(26.05), 'tick'), (sh(26.05)+1.2, 'impact'), (sh(28.43), 'tick'), (sh(28.43)+1.2, 'impact'),
+           (30.95, 'pop'), (sh(33.25)-.9, 'tick'), (sh(33.25), 'impact'), (sh(37.86)-.9, 'tick'), (sh(37.86), 'impact'), (sh(38.0), 'glint'),
+           (sh(42.72), 'pop'), (sh(44.78), 'glint'), (sh(47.4), 'pop'), (sh(49.6), 'pop'), (sh(52.0), 'impact'), (sh(52.6), 'pop'),
+           (sh(55.17), 'pop'), (sh(56.9), 'glint'), (sh(60.5), 'pop'), (sh(62.55), 'impact')]
+    return sorted(ev)

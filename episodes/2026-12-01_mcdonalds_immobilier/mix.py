@@ -1,5 +1,6 @@
-"""Bande son de « Les Français de ton âge ont combien d'argent ? » : voix montée (silences de réaction), bruitages, ambiances de maison
-(couloir et oiseaux au dehors, toise, grande horloge et son balancier, couloir le soir) ; mix.wav."""
+"""Bande son de « McDonald's, un empire immobilier » : voix montée (silences de réaction), musique douce, bruitages, ambiance de diner
+(brouhaha lointain), bureau (horloge), maquette (souffle), bips de friteuse (sons/bips_trois.mp3) sous l'accroche et la question ;
+mix.wav (avec musique) et mix_sans_musique.wav."""
 import sys
 sys.argv = ['x', 'info']
 import numpy as np
@@ -332,12 +333,10 @@ def hammer(d):   # chantier : coups de marteau lointains et tintements de poutre
     while tk < d-.3:
         m = int(.15*SR); u = tt(m); f = rng.uniform(900, 1500); add(x, (np.sin(2*np.pi*f*u)*np.exp(-u*30)+bp(rng.standard_normal(m), 800, 3000)*np.exp(-u*60))*.02, tk); tk += rng.uniform(.6, 1.4)
     return x
-G(_B[0][0], _B[0][1], lambda d: hum(d)*.35+birds(d)*.5)            # couloir de maison, oiseaux au dehors
-G(_B[1][0], _B[1][1], lambda d: hum(d)*.4+birds(d)*.3)             # toise, bas
-G(_B[2][0], _B[2][1], lambda d: hum(d)*.4+birds(d)*.3)             # toise, milieu
-G(_B[3][0], _B[3][1], lambda d: hum(d)*.4+birds(d)*.25)            # toise, haut
-G(_B[4][0], _B[4][1], lambda d: ticktock(d)*.9+hum(d)*.3)          # la grande horloge : le temps qui passe
-G(_B[5][0], _B[5][1], lambda d: hum(d)*.4+ticktock(d)*.25)         # couloir le soir
+for (a0, b0, dd) in _B:
+    if dd in ('comptoir', 'burger_ouvre', 'burger_coupe', 'balance', 'registre'): G(a0, b0, lambda d: babble(d)*.5+hum(d)*.35)   # diner : clients au loin
+    elif dd == 'bureau_cles': G(a0, b0, lambda d: ticktock(d)*.6+hum(d)*.3)                                                  # bureau : horloge
+    else: G(a0, b0, lambda d: space(d)*1.2+hum(d)*.2)                                                                        # maquette : souffle feutré
 d = int(.08*SR); fL, fR = fx.copy(), fx.copy(); fL[d:] += .15*fx[:-d]; fR[int(1.3*d):] += .12*fx[:-int(1.3*d)]
 sr_v, vo = wavfile.read(V.VOICE); vo = vo.astype(np.float32)/32768
 assert sr_v == SR, f'voice_full.wav doit être en {SR} Hz (trouvé {sr_v} Hz) : sinon la voix est accélérée et plus aiguë'
@@ -357,8 +356,14 @@ fscale = .55*rms(v)/max(1e-6, rms(fx))*.48
 voL, voR = v, v
 ascale = .8*rms(v)/max(1e-6, rms(amb))*.12
 brL = brR = np.zeros(N); bscale = 0.0
-mixL = voL+fL*fscale+amb*ascale+brL*bscale; mixR = voR+fR*fscale+amb*ascale+brR*bscale
-st = np.stack([mixL, mixR], 1)[:int(DUR*SR)]; st = np.tanh(st*1.05)/np.tanh(1.05); st *= .9/abs(st).max()
+import subprocess
+bp_ = subprocess.run(['ffmpeg', '-v', 'error', '-i', V.D+'/sons/bips_trois.mp3', '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout
+bips = np.frombuffer(bp_, np.int16).astype(np.float32)/32768; bips *= .16*abs(v).max()/abs(bips).max()
+bip = np.zeros(N); add(bip, bips, .3); add(bip, bips, V.sh(62.75))                                             # sous l'accroche et sous la question, bas
+mixL = voL+fL*fscale+amb*ascale+bip+brL*bscale; mixR = voR+fR*fscale+amb*ascale+bip+brR*bscale
+def out(L, R):
+    st = np.stack([L, R], 1)[:int(DUR*SR)]; st = np.tanh(st*1.05)/np.tanh(1.05); return st*(.9/abs(st).max())
+st = out(mixL+mL*mscale, mixR+mR*mscale)
 wavfile.write(V.D+'/mix.wav', SR, (st*32767).astype(np.int16))
-sx = st.copy()
+sx = out(mixL, mixR)
 wavfile.write(V.D+'/mix_sans_musique.wav', SR, (sx*32767).astype(np.int16)); print('ok', round(DUR, 2), round(mscale, 3), round(fscale, 3))

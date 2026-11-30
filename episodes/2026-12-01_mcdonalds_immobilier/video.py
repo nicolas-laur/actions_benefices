@@ -88,6 +88,6 @@ class ParScene:
 BORNES = [0.0, T['ouvre'], T['coupe'], sh(24.5), T['balance'], T['bureau'], T['maquette'], T['registre'], sh(62.45)]
 MC = ParScene(BORNES, voix=VOICE, duree=DUR, x=540, pieds=FEET, largeur_piece=170, lisse=True, variete=1.5, silence_min=7, coupe_silence=True)
 # réactions muettes dans les silences ajoutés : (début, clip ou pose fixe, image de départ, image de fin) ; fins dans RX_FIN
-RX = [(30.85, 'classique_choc', 60, 125), (sh(38.95)-1.2, 'classique_pouce', 20, 70)]
+RX = [(30.85, 'classique_choc', 60, 125), (sh(38.95)-1.2, 'classique_pouce', 85, 125)]
 RX_FIN = [30.85+1.6, sh(38.95)]
 def events(): return sorted([(h-.05, 'hop') for h in (MC._global_sequence() and MC.hops)])

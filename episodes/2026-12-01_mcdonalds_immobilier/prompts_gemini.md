@@ -39,3 +39,10 @@ Banque existante, sans répéter le même geste deux fois de suite : parle_confi
 Clip facultatif, si tu as le temps (bloc commun renforcé de `mister_coin/veo/PROMPTS_GEMINI.md`, image `classique_reference_marges_16x9.jpg`, format 16:9) :
 
 [classique_cles] « He pulls a big ring of brass keys out from behind his back, jingles it proudly next to his face with a smug little smile, then hides it behind his back again and ends in the neutral pose. He does not talk. » (pendant le silence après « vingt-six milliards d'euros dans ses comptes », à la place d'un geste déjà vu)
+
+## Décors reçus le 30/11 (11 h 30)
+
+decor_comptoir, decor_burger_ouvre, decor_balance et decor_bureau_cles sont validés (aucun saut d'image). Sur decor_burger_ouvre, l'enseigne du petit restaurant porte des pseudo-lettres : je les efface au montage.
+decor_burger_coupe_v1 est refusé : le burger se transforme pendant la descente (deux steaks, couches qui apparaissent), le mouvement est très rapide et, à la fin, le burger flotte au-dessus de l'assiette. À regénérer :
+
+[decor_burger_coupe] v2, avec ref_burger en image de départ : « Static camera with only a very slow push-in. The giant cheeseburger from the reference image stays resting firmly on its white plate and is shown as one clean vertical cross-section, cut exactly through its middle and facing the camera, like a geology diagram: glossy sesame top bun with its soft crumb visible, wavy lettuce, a layer of melting cheddar, then, in place of the patty, a thick block of real brown soil with pebbles and thin roots, in which sit the warmly lit cellar and concrete foundations of a tiny 1930s restaurant, then the toasted bottom bun resting directly on the plate. The burger never floats, never grows, never adds or changes layers; only a little steam rises slowly. The glossy mahogany counter stays wide and empty in front of the plate. » + bloc commun.

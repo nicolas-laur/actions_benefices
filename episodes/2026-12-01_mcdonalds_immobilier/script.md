@@ -55,6 +55,6 @@ Plaques : verre épais (`lib/verre_epais.py`), Inter Display, apparition et disp
 
 Logo McDonald's (validé le 30/11) : `logos/MCD.png`, repris de la fiche, dans la plaque de verre à gauche du montant pour les loyers (scène 4) et la marge (scène 5), jamais en tuile flottante.
 
-Son : « bip bip bip » de cuisine de fast-food en fond à deux endroits (demande du 30/11) : sous l'accroche (environ 0,3 à 3 s, sous la voix, -24 dB environ) et sous la question finale (dernières secondes, même niveau). Son recréé par synthèse (`sons/bips.py`, `sons/bips_cuisine.wav` : bips de 1 500 Hz par trois, réponse à 1 000 Hz, machine lointaine, écho de petite salle) plutôt que l'enregistrement de Nicolas, tiré d'une vidéo publiée par un tiers et chargé de bruit de salle. Ne jamais couvrir un mot clé.
+Son : « bip bip bip » de cuisine de fast-food en fond à deux endroits (demande du 30/11) : sous l'accroche (vers 0,3 s) et sous la question finale, assez bas pour ne couvrir aucun mot clé. Fichier `sons/bips_trois.mp3` (0,5 s ; convertir en wav 48 kHz mono pour le mixage, les .wav sont ignorés par git) : une seule séquence de trois bips (aigu, grave, aigu) isolée de l'enregistrement fourni par Nicolas (vidéo « McDonalds famous beeps », 6,17 à 6,67 s), passe-haut 450 Hz, volume normalisé. Choix de Nicolas, la version synthétique a été refusée.
 
 Durée estimée : environ 195 mots à 2,9 mots par seconde, soit 67 s, plus 5 s de silences : 72 s.

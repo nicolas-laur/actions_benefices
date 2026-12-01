@@ -55,7 +55,7 @@ def age(n, decor, pose, titre, verse, valeur, st, pos=.5, nuit=False, coul=GD, e
     if extra: l.append((e(extra), 'sb', 30, ICE))
     l.append((NOTE, 'sb', 22, ICE))
     return m(n, decor, pose, [(l, 560)], st, pos, nuit)
-P.append(m(1, 'couloir', 'salut_chapeau', [([('Et si tes parents avaient placé', 'xb', 50, WH), ('50 €/mois à ta naissance ?', 'k', 66, GD), ('Né en janvier 2001', 'sb', 34, ICE)], 480),
+P.append(m(1, 'couloir', 'salut_chapeau', [([('Et si tes parents avaient placé', 'xb', 50, WH), ('50 €/mois depuis ta naissance ?', 'k', 66, GD), ('Né en janvier 2001', 'sb', 34, ICE)], 480),
         ([(' ', 'xb', 60, ICE), ('Enregistre   ·   Envoie à tes parents', 'xb', 40, ICE)], 790)], 'Disons que tu es né en janvier deux mille un.', .2, emo=[('🔖', 365, 770), ('📤', 670, 770)]))
 P.append(age(2, 'horloge', 'sueur', '8 ans · février 2009', '4 900 € versés', '3 281 €  ·  −33 %', 'Il fallait tenir.', .5, True, 'FFA63D'))
 P.append(age(3, 'horloge', 'site_tirelire', '10 ans', '6 000 € versés', '6 865 €', 'le bocal est remonté', .3))

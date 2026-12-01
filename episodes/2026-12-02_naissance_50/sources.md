@@ -1,4 +1,4 @@
-# Sources : et si tes parents avaient placé 50 € par mois à ta naissance ? (vidéo du 02/12/2026)
+# Sources : et si tes parents avaient placé 50 € par mois depuis ta naissance ? (vidéo du 02/12/2026)
 
 Vérifiées le 01/12/2026. Statut de chaque chiffre entre crochets : [vérifié] = lu à la source primaire et recoupé ; [calculé] = obtenu par `calcul.py` à partir des données vérifiées ; [hypothèse] = choix de méthode, à afficher.
 

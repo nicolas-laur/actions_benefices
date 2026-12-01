@@ -1,4 +1,4 @@
-# 02/12 : Et si tes parents avaient placé 50 € par mois à ta naissance ? (v2)
+# 02/12 : Et si tes parents avaient placé 50 € par mois depuis ta naissance ? (v2)
 
 1930 Technicolor, Mister Coin tout du long, cible 65 à 75 s (80 s maximum). Roadmap : s-naissance-50. Chiffres et méthode : `sources.md` (MSCI World net en euros, frais d'ETF 0,20 %/an, prélèvements sociaux du PEA 18,6 %, arrêt au 30/11/2026).
 
@@ -26,17 +26,17 @@ Aucun visuel de jeu d'argent : seulement des pièces d'or dans un bocal de cuisi
 
 ## Accroche : deux versions (test en cours depuis le 01/11)
 
-A, question : « Et si tes parents avaient placé cinquante euros par mois à ta naissance ? Disons que tu es né en janvier deux mille un. Enregistre cette vidéo, et envoie-la à tes parents. »
+A, question : « Et si tes parents avaient placé cinquante euros par mois depuis ta naissance ? Disons que tu es né en janvier deux mille un. Enregistre cette vidéo, et envoie-la à tes parents. »
 Écran : la question en titre, petit bocal près du berceau ; puis la plaque « 🔖 Enregistre · 📤 Envoie à tes parents ».
 
-B, chiffre choc à l'image 0 : « Soixante-sept mille neuf cent soixante euros. C'est ce que contiendrait ton bocal à vingt-cinq ans, si tes parents avaient placé cinquante euros par mois à ta naissance, en deux mille un. Enregistre cette vidéo, et envoie-la-leur. »
+B, chiffre choc à l'image 0 : « Soixante-sept mille neuf cent soixante euros. C'est ce que contiendrait ton bocal à vingt-cinq ans, si tes parents avaient placé cinquante euros par mois depuis ta naissance, en deux mille un. Enregistre cette vidéo, et envoie-la-leur. »
 Écran : « 67 960 € » en grand dès l'image 0, le gros bocal plein dans l'appartement ; puis retour au berceau.
 
 Choix de Nicolas (01/12 13h22) : accroche A.
 
 ## Texte pour la voix (version A, sans balise de silence, à coller tel quel)
 
-Et si tes parents avaient placé cinquante euros par mois à ta naissance ? Disons que tu es né en janvier deux mille un. Enregistre cette vidéo, et envoie-la à tes parents.
+Et si tes parents avaient placé cinquante euros par mois depuis ta naissance ? Disons que tu es né en janvier deux mille un. Enregistre cette vidéo, et envoie-la à tes parents.
 On a fait le calcul avec les vrais cours de l'indice mondial MSCI World, dividendes réinvestis, dans un PEA, frais déduits.
 À huit ans, en deux mille neuf, c'est la douche froide : quatre mille neuf cents euros versés, il n'en reste que trois mille deux cent quatre-vingt-un. Il fallait tenir.
 À dix ans, le bocal est remonté : six mille huit cent soixante-cinq euros.
@@ -57,7 +57,7 @@ Chaque plaque chiffrée porte en petit « MSCI World net en €, frais 0,20 %/an
 
 | # | Décor | Voix | Plaques | Mister Coin |
 |---|---|---|---|---|
-| 1 | decor_bebe (chambre de bébé, berceau, petit bocal sur la commode vernie) | accroche | Titre « Et si tes parents avaient placé 50 €/mois à ta naissance ? », sous-titre « Né en janvier 2001 », puis « 🔖 Enregistre · 📤 Envoie à tes parents » | debout sur la commode à côté du bocal, parle_question |
+| 1 | decor_bebe (chambre de bébé, berceau, petit bocal sur la commode vernie) | accroche | Titre « Et si tes parents avaient placé 50 €/mois depuis ta naissance ? », sous-titre « Né en janvier 2001 », puis « 🔖 Enregistre · 📤 Envoie à tes parents » | debout sur la commode à côté du bocal, parle_question |
 | 2 | decor_bebe (la caméra s'approche du bocal) | méthode | « MSCI World · dividendes réinvestis », « Dans un PEA · frais déduits », en petit « vrais cours, janvier 2001 → novembre 2026 » | parle_explique |
 | 3 | decor_enfant_pluie (chambre d'enfant, soir de pluie, bocal à moitié vide) | 8 ans, 2009 | « 8 ans · février 2009 », « 4 900 € versés », « 3 281 € · −33 % » | parle_inquiet, sueur dans le silence |
 | 4 | decor_enfant (même chambre au soleil, bocal remonté) | 10 ans | « 10 ans · 6 000 € versés · 6 865 € » | saute sur le couvercle, danse_parle_compte |

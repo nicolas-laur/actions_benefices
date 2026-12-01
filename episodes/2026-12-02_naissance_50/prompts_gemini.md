@@ -1,4 +1,4 @@
-# Prompts Gemini : et si tes parents avaient placé 50 € par mois à ta naissance ? (vidéo du 02/12/2026, v2)
+# Prompts Gemini : et si tes parents avaient placé 50 € par mois depuis ta naissance ? (vidéo du 02/12/2026, v2)
 
 Le bocal qui grandit avec l'enfant né en 2001 : chambre de bébé, chambre d'enfant (pluie puis soleil), chambre d'ado, premier appartement. Six décors vidéo plus une image de référence. Aucun objet de jeu d'argent : pas de jetons, de roulette, de cartes, de dés ni de machine. Le nom entre crochets est le nom de fichier à me renvoyer. Dépose les décors dès qu'ils sont prêts : l'affinage (Real-ESRGAN puis 60 i/s) prend environ 2 h 30 pour six décors.
 

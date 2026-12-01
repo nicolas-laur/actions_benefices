@@ -1,15 +1,15 @@
-# Publication du 02/12/2026 : Et si tes parents avaient placé 50 € par mois à ta naissance ?
+# Publication du 02/12/2026 : Et si tes parents avaient placé 50 € par mois depuis ta naissance ?
 
 Publication sur TikTok et Instagram (Reels), envoi en HD, case « Contenu généré par IA » cochée sur TikTok, sources en premier commentaire. Chiffres et méthode : `sources.md` (MSCI World net en euros, 50 € le premier jour de bourse de chaque mois depuis janvier 2001, frais d'ETF 0,20 %/an, prélèvements sociaux du PEA 18,6 %, arrêt au 30/11/2026).
 
 ## Description TikTok
 
-Et si tes parents avaient placé 50 € par mois à ta naissance ? 🫙 Né en 2001 : 15 550 € versés, 67 960 € dans le bocal aujourd'hui. Envoie-la à tes parents, et dis-nous en commentaire en quelle année tu es né 👇
+Et si tes parents avaient placé 50 € par mois depuis ta naissance ? 🫙 Né en 2001 : 15 550 € versés, 67 960 € dans le bocal aujourd'hui. Envoie-la à tes parents, et dis-nous en commentaire en quelle année tu es né 👇
 #epargne #investir #bourse #pea #financepersonnelle #argent #msciworld #apprendresurtiktok
 
 ## Légende Instagram
 
-Et si tes parents avaient placé 50 € par mois à ta naissance ? 🫙
+Et si tes parents avaient placé 50 € par mois depuis ta naissance ? 🫙
 
 Calcul sur les vrais cours de l'indice mondial MSCI World, dividendes réinvestis, dans un PEA, pour une naissance en janvier 2001 :
 8 ans (février 2009) : 4 900 € versés, 3 281 € dans le bocal. Il fallait tenir.

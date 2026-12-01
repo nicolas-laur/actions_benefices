@@ -1,4 +1,4 @@
-"""Couverture de « Et si tes parents avaient placé 50 € par mois à ta naissance ? » (style maison, lib/cards_lib.py) : le grand bocal plein de l'appartement,
+"""Couverture de « Et si tes parents avaient placé 50 € par mois depuis ta naissance ? » (style maison, lib/cards_lib.py) : le grand bocal plein de l'appartement,
 titre, sous-titre et question réglables (TITRE, SOUS, QUESTION), fond FOND (toise ou couloir),
 gros plan de Mister Coin (lib/gros_plan.py, expression EXPR, largeur TAILLE). SORTIE : chemin du PNG."""
 import cairo, numpy as np, sys, os, subprocess

@@ -1,4 +1,4 @@
-"""Et si tes parents avaient placé 50 € par mois à ta naissance ? (02/12/2026), cartoon 1930 en Technicolor, fil rouge : le bocal qui grandit.
+"""Et si tes parents avaient placé 50 € par mois depuis ta naissance ? (02/12/2026), cartoon 1930 en Technicolor, fil rouge : le bocal qui grandit.
 Chambre de bébé (accroche, puis chute en marche arrière), chambre d'enfant sous la pluie (le creux de 2009, 10 ans), appartement (18 et 25 ans,
 barres de la décomposition du total), appartement le soir (depuis 2024), le robinet du bocal (la rente). Courbe de la valeur du bocal mois par mois.
 Aides communes (verre, textes peints, pellicule) reprises du 28/11, partie propre à l'épisode à la fin du fichier.
@@ -431,7 +431,7 @@ def year_card(cv, c, t, t0, t1, n, logo, year, cy=330):
 
 
 # ======================================================================================================================
-# Épisode du 02/12 : « Et si tes parents avaient placé 50 € par mois à ta naissance ? » (Ce qui précède : aides communes.)
+# Épisode du 02/12 : « Et si tes parents avaient placé 50 € par mois depuis ta naissance ? » (Ce qui précède : aides communes.)
 # ======================================================================================================================
 sys.path.insert(0, f'{D}/../../lib')
 import coin_integration as CI, csv, json
@@ -712,7 +712,7 @@ def b_bebe(cv, c, t, k):
         plate(c, 540, 470, 980, 380, a)
         pop_text(c, "ET SI TES PARENTS AVAIENT PLACÉ", 540, 370, 48, t, .05, CREAM, a=a, maxw=900)
         pop_text(c, f"50{NB}€ PAR MOIS", 540, 470, 96, t, .45, YEL, a=a, maxw=900)
-        pop_text(c, f"À TA NAISSANCE{NB}?", 540, 570, 60, t, 1.4, CREAM, a=a, maxw=900)
+        pop_text(c, f"DEPUIS TA NAISSANCE{NB}?", 540, 570, 60, t, 1.4, CREAM, a=a, maxw=900)
     a2 = ent(t-3.65, .3)*(1-ent(t-6.45, .3))                                               # invitation : grande, pictos en rebond
     if a2 > 0:
         plate(c, 540, 470, 980, 300, a2)

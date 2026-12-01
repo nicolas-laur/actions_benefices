@@ -1,4 +1,4 @@
-"""Bande son de « Et si tes parents avaient placé 50 € par mois à ta naissance ? » : voix montée (silences de réaction), bruitages,
+"""Bande son de « Et si tes parents avaient placé 50 € par mois depuis ta naissance ? » : voix montée (silences de réaction), bruitages,
 ambiances de chaque pièce (chambre de bébé et oiseaux, chambre d'enfant sous la pluie, appartement et rumeur de la ville, le soir, le robinet) ; mix.wav."""
 import sys
 sys.argv = ['x', 'info']

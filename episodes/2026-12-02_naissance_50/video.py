@@ -1,4 +1,4 @@
-"""Vidéo « Et si tes parents avaient placé 50 € par mois à ta naissance ? » (02/12/2026), cartoon 1930 en Technicolor, fil rouge : le bocal.
+"""Vidéo « Et si tes parents avaient placé 50 € par mois depuis ta naissance ? » (02/12/2026), cartoon 1930 en Technicolor, fil rouge : le bocal.
 Calage de la voix (segments transcrits dans voix/segments.json), trois silences de réaction ajoutés au montage, sous-titres, plan des clips
 de Mister Coin, découpage en scènes. Le rendu est dans video_col.py. Voix d'origine : voice_full.wav (48 kHz mono) ; voix montée : voice_montage.wav."""
 import os, sys, wave

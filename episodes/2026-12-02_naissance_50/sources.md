@@ -61,6 +61,22 @@ Valeurs exactes au centime et toutes les années de 2001 à 2021 : `donnees/resu
 - Le creux : naissance en 2001, fin février 2009, 4 900 € versés valaient 3 281 € frais déduits, soit 33 % de moins. [calculé]
 - Sans frais ni impôts (pour mémoire) : 2001 → 70 253 €. [calculé]
 
+## Parcours d'une personne née en janvier 2001 (v2 du script) [calculé]
+
+`parcours.py` → `donnees/parcours_2001.csv`. Même méthode ; « dans le bocal » = valeur frais d'ETF déduits, avant impôts.
+
+| Repère | Versé | Dans le bocal | Net si retrait total |
+|---|---|---|---|
+| 8 ans, 27/02/2009 (le creux) | 4 900 € | 3 281,47 € | 3 281,47 € (moins-value, pas de prélèvement) |
+| 10 ans, 31/12/2010 | 6 000 € | 6 865,20 € | 6 704,27 € |
+| 18 ans, 31/12/2018 | 10 800 € | 20 459,42 € | 18 662,77 € |
+| 23 ans, 29/12/2023 | 13 800 € | 42 221,31 € | 36 934,95 € |
+| 25 ans, 30/11/2026 | 15 550 € | 67 960,16 € | 58 211,87 € |
+
+- Depuis début 2024 : 67 960,16 − 42 221,31 = 25 738,85 € de hausse, dont 1 750 € de versements (35 mois × 50 €). [calculé]
+- Âges : naissance en janvier 2001, valeur prise à la dernière clôture avant l'anniversaire (fin décembre).
+- Né en 2000 : non calculable exactement, la série mensuelle MSCI nette commence au 29/12/2000. [vérifié]
+
 ## Premier commentaire (tableau « moi je suis né en… »)
 
 Valeur nette au 30/11/2026, 50 €/mois dès janvier de l'année de naissance : 2001 58 212 € · 2002 55 448 € · 2003 52 021 € · 2004 47 813 € · 2005 44 116 € · 2006 40 787 € · 2007 37 921 € · 2008 35 274 € · 2009 31 966 € · 2010 27 799 € · 2011 24 500 € · 2012 21 430 € · 2013 18 630 € · 2014 16 193 € · 2015 14 082 € · 2016 12 347 € · 2017 10 606 € · 2018 9 076 € · 2019 7 637 € · 2020 6 296 € · 2021 5 024 €.

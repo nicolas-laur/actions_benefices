@@ -49,26 +49,26 @@ def m(n, decor, pose, cartes, st, pos=.5, nuit=False, cx=540, emo=()):
 
 e = lambda v: v.replace(' ', NB)
 P = []
-P.append(m(1, 'couloir', 'salut_chapeau', [([('Et si tes parents avaient placé', 'xb', 50, WH), ('50 €/mois à ta naissance ?', 'k', 66, GD)], 470),
-        ([(' ', 'xb', 60, ICE), ('Enregistre   ·   Envoie à tes parents', 'xb', 40, ICE)], 760)], 'Enregistre cette vidéo, et envoie-la-leur.', .2, emo=[('🔖', 365, 740), ('📤', 670, 740)]))
-P.append(m(2, 'couloir', 'loupe', [([('MSCI World', 'k', 72, GD), ('dividendes réinvestis', 'xb', 40, ICE)], 430),
-        ([('Dans un PEA', 'xb', 46, WH), ('frais et prélèvements sociaux déduits', 'sb', 34, ICE), ('vrais cours, janvier 2001 → novembre 2026', 'sb', 28, ICE)], 720)],
-        'avec les vrais cours de l’indice mondial', .5))
-P.append(m(3, 'horloge', 'site_tirelire', [([('Né en 2016', 'xb', 40, ICE), (e('12 347 €'), 'k', 96, GD), (e('6 550 € versés'), 'sb', 34, WH), (NOTE, 'sb', 20, ICE)], 560)],
-        'Né en deux mille seize :', .3))
-P.append(m(4, 'horloge', 'etoiles', [([('Né en 2001', 'xb', 40, ICE), (e('58 212 €'), 'k', 120, GD), (e('15 550 € versés  ·  × 3,74'), 'sb', 36, WH), (NOTE, 'sb', 20, ICE)], 560)],
-        'Cinquante-huit mille deux cent douze euros', .7))
-P.append(m(5, 'horloge', 'sueur', [([('Février 2009', 'xb', 42, ICE), (e('4 900 € versés'), 'sb', 38, WH), (e('3 281 €  ·  −33 %'), 'k', 80, 'FFA63D'), (e('il fallait tenir : 58 212 € aujourd’hui'), 'sb', 30, ICE)], 560)],
-        'le bocal valait un tiers de moins', .5, True))
-P.append(m(6, 'horloge', 'reflechit', [([('Rente en dividendes', 'xb', 42, ICE), (e('74,71 €/mois'), 'k', 96, GD), (e('rendement de l’indice 1,54 % (MSCI, 30/10/2026)'), 'sb', 26, ICE)], 560)],
+NOTE = 'MSCI World net en €, frais 0,20 %/an déduits'.replace(' %', NB+'%').replace(' €', NB+'€')
+def age(n, decor, pose, titre, verse, valeur, st, pos=.5, nuit=False, coul=GD, extra=None):
+    l = [(titre, 'xb', 42, ICE), (e(valeur), 'k', 100, coul), (e(verse), 'sb', 34, WH)]
+    if extra: l.append((e(extra), 'sb', 30, ICE))
+    l.append((NOTE, 'sb', 22, ICE))
+    return m(n, decor, pose, [(l, 560)], st, pos, nuit)
+P.append(m(1, 'couloir', 'salut_chapeau', [([('Et si tes parents avaient placé', 'xb', 50, WH), ('50 €/mois à ta naissance ?', 'k', 66, GD), ('Né en janvier 2001', 'sb', 34, ICE)], 480),
+        ([(' ', 'xb', 60, ICE), ('Enregistre   ·   Envoie à tes parents', 'xb', 40, ICE)], 790)], 'Disons que tu es né en janvier deux mille un.', .2, emo=[('🔖', 365, 770), ('📤', 670, 770)]))
+P.append(age(2, 'horloge', 'sueur', '8 ans · février 2009', '4 900 € versés', '3 281 €  ·  −33 %', 'Il fallait tenir.', .5, True, 'FFA63D'))
+P.append(age(3, 'horloge', 'site_tirelire', '10 ans', '6 000 € versés', '6 865 €', 'le bocal est remonté', .3))
+P.append(age(4, 'horloge', 'loupe', '18 ans', '10 800 € versés', '20 459 €', 'À dix-huit ans :', .6))
+P.append(age(5, 'horloge', 'etoiles', 'Aujourd’hui · 25 ans', '15 550 € versés', '67 960 €', 'dans le bocal', .8, extra='58 212 € nets si tu retires tout (prélèvements sociaux 18,6 %)'))
+P.append(m(6, 'horloge', 'site_graphique', [([('Depuis début 2024', 'xb', 42, ICE), (e('+ 25 739 €'), 'k', 100, GD), (e('pour 1 750 € versés'), 'sb', 34, WH), ('Les gains font des gains', 'xb', 34, ICE)], 560)],
+        'Le plus fou :', .9))
+P.append(m(7, 'horloge', 'reflechit', [([('Rente en dividendes', 'xb', 42, ICE), (e('74,71 €/mois'), 'k', 96, GD), (e('rendement de l’indice 1,54 % (MSCI, 30/10/2026)'), 'sb', 26, ICE)], 560)],
         'près de soixante-quinze euros par mois', .9))
-P.append(m(7, 'horloge', 'site_balance', [([('50 €/mois depuis 2001', 'xb', 38, WH), (e('15 550 € versés'), 'sb', 30, ICE), (e('58 212 €'), 'k', 84, GD)], 450),
-        ([('100 €/mois depuis 2011', 'xb', 38, WH), (e('19 100 € versés'), 'sb', 30, ICE), (e('48 999 €'), 'k', 84, ICE)], 760)],
-        'Le temps compte plus que le montant.', .6))
-P.append(m(8, 'couloir', 'site_arrosoir', [([('Pour toi ou pour un enfant :', 'xb', 42, WH), ('le plus tôt possible', 'k', 64, GD)], 450),
-        ([('Et toi, tu es né en quelle année ?', 'xb', 42, WH), (' ', 'xb', 56, WH)], 680),
+P.append(m(8, 'couloir', 'site_arrosoir', [([('Le temps compte plus que le montant', 'xb', 40, WH), ('Commence tôt', 'k', 64, GD), ('pour toi ou pour un enfant', 'sb', 32, ICE)], 450),
+        ([('Et toi, tu es né en quelle année ?', 'xb', 42, WH), (' ', 'xb', 56, WH)], 700),
         ([('Performances passées, pas une promesse', 'sb', 26, ICE), ('Contenu pédagogique, pas un conseil en investissement', 'sb', 26, ICE)], 900)],
-        'Et toi, tu es né en quelle année ?', .9, True, emo=[('👇', 540, 717)]))
+        'Et toi, tu es né en quelle année ?', .9, True, emo=[('👇', 540, 737)]))
 th = [p.convert('RGB').resize((270, 480), Image.LANCZOS) for p in P]
 pl = Image.new('RGB', (270*4+50, 480*2+30), (20, 20, 20))
 for i, t in enumerate(th): pl.paste(t, (10+(i % 4)*(270+10), 10+(i//4)*(480+10)))

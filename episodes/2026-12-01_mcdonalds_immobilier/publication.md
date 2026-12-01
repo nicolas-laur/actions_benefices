@@ -2,6 +2,8 @@
 
 Publication sur TikTok et Instagram (Reels), envoi en HD, case « Contenu généré par IA » cochée sur TikTok, sources en premier commentaire. Chiffres : rapport annuel 2025 de McDonald's (10-K), page franchise de McDonald's Royaume-Uni ; montants convertis au taux BCE du 27/11/2026 (1 € = 1,0957 $). La fiche entreprise McDonald's suit dans un ou deux jours.
 
+Publiée par Nicolas le mardi 01/12/2026 à 8 h sur TikTok et Instagram (Reels). Accroche : version « question » (test question contre chiffre choc).
+
 ## Description TikTok
 
 Tu pensais que McDonald's gagnait son argent avec les burgers ? 🍔 En 2025, ses franchisés lui ont versé 9,5 milliards d'euros de loyers, plus que toutes les ventes de ses propres restaurants. Et toi, tu connais une entreprise qui gagne son argent là où on ne l'attend pas ? 👇

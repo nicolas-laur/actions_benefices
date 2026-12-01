@@ -65,10 +65,10 @@ P.append(m(6, 'horloge', 'site_graphique', [([('Depuis début 2024', 'xb', 42, I
         'Le plus fou :', .9))
 P.append(m(7, 'horloge', 'reflechit', [([('Rente en dividendes', 'xb', 42, ICE), (e('74,71 €/mois'), 'k', 96, GD), (e('rendement de l’indice 1,54 % (MSCI, 30/10/2026)'), 'sb', 26, ICE)], 560)],
         'près de soixante-quinze euros par mois', .9))
-P.append(m(8, 'couloir', 'site_arrosoir', [([('Le temps compte plus que le montant', 'xb', 40, WH), ('Commence tôt', 'k', 64, GD), ('pour toi ou pour un enfant', 'sb', 32, ICE)], 450),
-        ([('Et toi, tu es né en quelle année ?', 'xb', 42, WH), (' ', 'xb', 56, WH)], 700),
-        ([('Performances passées, pas une promesse', 'sb', 26, ICE), ('Contenu pédagogique, pas un conseil en investissement', 'sb', 26, ICE)], 900)],
-        'Et toi, tu es né en quelle année ?', .9, True, emo=[('👇', 540, 737)]))
+P.append(m(8, 'couloir', 'site_arrosoir', [([('Le temps compte plus que le montant', 'xb', 40, WH), ('Commence tôt', 'k', 64, GD), ('pour toi ou pour un enfant', 'sb', 32, ICE)], 400),
+        ([('Après cette vidéo, tu comptes', 'xb', 42, WH), ('faire pareil pour tes enfants ?', 'xb', 42, WH), (' ', 'xb', 56, WH)], 650),
+        ([('Performances passées, pas une promesse', 'sb', 26, ICE), ('Contenu pédagogique, pas un conseil en investissement', 'sb', 26, ICE)], 860)],
+        'tu comptes faire pareil pour tes enfants ?', .9, True, emo=[('👇', 540, 710)]))
 th = [p.convert('RGB').resize((270, 480), Image.LANCZOS) for p in P]
 pl = Image.new('RGB', (270*4+50, 480*2+30), (20, 20, 20))
 for i, t in enumerate(th): pl.paste(t, (10+(i % 4)*(270+10), 10+(i//4)*(480+10)))

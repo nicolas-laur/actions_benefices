@@ -45,7 +45,7 @@ Et aujourd'hui, à vingt-cinq ans ? Quinze mille cinq cent cinquante euros vers�
 Le plus fou : depuis début deux mille vingt-quatre, le bocal a pris vingt-cinq mille sept cent trente-neuf euros, pour seulement mille sept cent cinquante euros versés. Les gains font des gains.
 Et en rente ? Les dividendes donneraient près de soixante-quinze euros par mois. Pas de quoi arrêter de travailler, mais un sacré départ.
 Tes parents ne l'ont pas fait ? Ce n'est pas trop tard. Le temps compte plus que le montant : commence tôt, pour toi ou pour un enfant.
-Et toi, tu es né en quelle année ?
+Après cette vidéo, tu comptes faire pareil pour tes enfants ?
 
 Environ 185 mots, soit 70 à 75 s avec les silences.
 
@@ -65,7 +65,7 @@ Chaque plaque chiffrée porte en petit « MSCI World net en €, frais 0,20 %/an
 | 6 | decor_appart (premier appartement, grand bocal plein sur une table vernie) | 25 ans | « Aujourd'hui · 25 ans », « 15 550 € versés », « 67 960 € » en grand, puis « 58 212 € nets si tu retires tout (prélèvements sociaux 18,6 %) » | sur la table près du bocal, parle_enthousiaste puis joie dans le silence |
 | 7 | decor_appart (suite) avec petite courbe de verre | depuis 2024 | courbe du bocal 2001 → 2026, dernier tronçon surligné : « Depuis début 2024 : + 25 739 € », « pour 1 750 € versés » | parle_compte_doigts assis au bord de la table |
 | 8 | decor_robinet (le grand bocal avec un petit robinet de laiton qui goutte des pièces dans une tasse) | rente | « Rente en dividendes : 74,71 €/mois », en petit « rendement de l'indice 1,54 % (MSCI, 30/10/2026) » | parle_confidence, pouce dans le silence |
-| 9 | decor_appart_soir (même appartement au crépuscule) | chute et question | « Le temps compte plus que le montant », « Pour toi ou pour un enfant : commence tôt », puis « Et toi, tu es né en quelle année ? 👇 », mentions en petit | danse_parle_prudent, pas de blague sur la question |
+| 9 | decor_appart_soir (même appartement au crépuscule) | chute et question | « Le temps compte plus que le montant », « Pour toi ou pour un enfant : commence tôt », puis « Après cette vidéo, tu comptes faire pareil pour tes enfants ? 👇 », mentions en petit | danse_parle_prudent, pas de blague sur la question |
 
 ## Mister Coin
 
@@ -73,6 +73,7 @@ Clips de la banque, sans répéter le même geste deux fois de suite : parle_que
 
 ## Premier commentaire et légende
 
+Question finale (Nicolas, 01/12 13h19) : « Après cette vidéo, tu comptes faire pareil pour tes enfants ? ». 
 Tableau « moi je suis né en… » de 2001 à 2021 (valeur nette) dans `sources.md`, pour répondre aux commentaires.
 
 ## Couverture

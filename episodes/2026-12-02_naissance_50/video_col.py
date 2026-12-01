@@ -554,6 +554,35 @@ def coin_col(cv_rgb, t):
     C, A = CI.poser_au_sol(C, A, x, y)
     return CI.integrer(cv_rgb, C, A, (x, y), sc, bord_y=bord, reflet=reflet)
 
+# ---------------- verre épais accéléré : l'effet de verre (flou, biseau) est recalculé 12 fois par seconde, le contenu à chaque image ----------------
+import verre_epais as VE
+from bglass import tilt_quad
+_TPC = {}
+def tp_fast(cv, w, h, draw, cx, cy, mood='or', rx=.05, ry=0.0, bev=30):
+    P = bev-10; W2, H2 = w+2*P, h+2*P; m = VE.MARGIN; Wb, Hb = W2+2*m, H2+2*m
+    quad = tilt_quad(cx, cy, W2, H2, ry=ry, rx=rx); key = (w, h, int(cx), int(cy), mood, round(rx, 3), round(ry, 3), bev); bk = int(_T*12)
+    hit = _TPC.get(key)
+    if hit is None or hit[0] != bk:
+        base = np.asarray(cv.convert('RGB')).astype(np.float32)/255
+        src = np.float32([[m, m], [m+W2, m], [m+W2, m+H2], [m, m+H2]]); Hm = cv2.getPerspectiveTransform(src, np.float32(quad))
+        L = cv2.warpPerspective(base, Hm, (Wb, Hb), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+        pr = dict(VE.MOODS[mood]); pr.update(bevel=bev, r=40, frost=30, dim=.45)
+        G = VE.glass_local(L, W2, H2, m, back=.22, **pr); hit = (bk, G-L, L, Hm); _TPC[key] = hit
+        if len(_TPC) > 30: _TPC.clear(); _TPC[key] = hit
+    _, delta, L, Hm = hit
+    def dd(k, ww, hh): k.translate(P, P); draw(k, w, h)
+    cr, ca = VE._content(W2, H2, m, dd)
+    dl = delta*(1-ca)+cr-L*ca
+    corners = cv2.perspectiveTransform(np.float32([[[0, 0]], [[Wb, 0]], [[Wb, Hb]], [[0, Hb]]]), Hm).reshape(-1, 2)
+    x0, y0 = np.floor(corners.min(0)).astype(int); x1, y1 = np.ceil(corners.max(0)).astype(int)
+    x0, y0 = max(x0, 0), max(y0, 0); x1, y1 = min(x1, cv.width), min(y1, cv.height)
+    if x1 <= x0 or y1 <= y0: return
+    T = np.float64([[1, 0, -x0], [0, 1, -y0], [0, 0, 1]])@Hm
+    dw = cv2.warpPerspective(dl, T, (x1-x0, y1-y0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    arr = np.asarray(cv).copy(); sub = arr[y0:y1, x0:x1, :3].astype(np.float32)/255
+    arr[y0:y1, x0:x1, :3] = (np.clip(sub+dw, 0, 1)*255+.5).astype(np.uint8); cv.paste(Image.fromarray(arr, cv.mode))
+S.tp = tp_fast
+
 # ---------------- données : le bocal d'une personne née en janvier 2001 (même méthode que calcul.py) ----------------
 def _serie():
     rows = [(d, float(v)) for d, v in list(csv.reader(open(f'{D}/donnees/msci_world_netr_eur.csv'), delimiter=';'))[1:]]
@@ -651,8 +680,8 @@ def chart_zoom(cv, t):
 # ---------------- barres horizontales : du versé au net (cascade) ----------------
 BARS = [("Versé", 0, 15550, f"15{NB}550{NB}€", 'EEF1F6', 'B9C0CC'),
         ("Gains du marché", 15550, 70253, f"+{NB}54{NB}703{NB}€", 'FFE27A', 'C98A1E'),
-        (f"Frais d'ETF (0,20{NB}%/an)", 67960, 70253, f"−{NB}2{NB}293{NB}€", 'C9C2D6', '6E6680'),
-        (f"Prélèvements sociaux (18,6{NB}%)", 58212, 67960, f"−{NB}9{NB}748{NB}€", 'C9C2D6', '6E6680'),
+        (f"Frais d'ETF (0,20{NB}%/an)", 67960, 70253, f"−{NB}2{NB}293{NB}€", 'FF5A5F', 'B3161B'),          # en rouge : demandé par Nicolas le 01/12
+        (f"Prélèvements sociaux (18,6{NB}%)", 58212, 67960, f"−{NB}9{NB}748{NB}€", 'FF5A5F', 'B3161B'),
         ("Net si tu retires tout", 0, 58212, f"58{NB}212{NB}€", 'FFD25A', 'B97A12')]
 B_T0, B_T1 = sh(39.76)-.15, T_['soir']+.1
 def bars(cv, t):

@@ -10,6 +10,8 @@ Procédure suivie par la tâche planifiée du soir (créée le 22/11/2026) pour 
 
 ## 2. Ajouter chaque nouvelle publication
 - Retrouver l'épisode dans `episodes/` (dossier daté du jour ou de la veille, sujet correspondant).
+- Dossier d'épisode introuvable dans le dépôt (cas de la vidéo « roulette » du 30/11, jamais poussée) : ajouter quand même la publication, titre tiré de la première phrase de la légende Instagram ou TikTok, couverture `None` (Mister Coin s'affiche), et le signaler. Ne jamais laisser une publication en ligne hors du site pour cette seule raison.
+- Publication à 18 h ou plus tard : Metricool peut mettre plusieurs heures à l'indexer. La relève couvre les 4 derniers jours, elle sera donc reprise le lendemain ; le dire dans le compte rendu si une publication attendue manque.
 - Titre : le titre court de l'épisode, dans le ton des lignes existantes (pas de hashtags, pas d'émoji).
 - Couverture : `episodes/<dossier>/couverture.png` pour une vidéo ; pour un carrousel, `out/instagram_1.png` (format unique 4:5 depuis le 26/11 ; `out/tiktok_1.png` avant). Le dossier `out/` n'est pas dans le dépôt : rendre la première diapo avec `python3 episodes/<dossier>/carrousel.py 0` (installer pycairo si besoin : `pip install pycairo --break-system-packages`). `videos.py` centre une image 4:5 sur sa couleur de fond, sans la déformer. Vignettes des carrousels plus anciens : reprendre les fichiers `.webp` déjà publiés. Si le rendu échoue, `None` (Mister Coin s'affiche à la place) et le signaler.
 - Ajouter la ligne en tête de `V` (ordre antichronologique), lancer `python3 site/outils/videos.py`, recopier la liste produite (`/tmp/videos.txt`) dans `site/contenu/donnees.py` à la place de l'ancienne `VIDEOS`.

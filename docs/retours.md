@@ -60,6 +60,7 @@ Ce fichier garde l'essentiel de ce que Nicolas a validé, refusé ou corrigé, p
 - Carrousels : les sigles utilisés dans nos vidéos (lexique du 17/11) et les News du vendredi.
 
 ## Site actionsbenefices.com (retours v1 du 21/11)
+- Retours du 01/12 : titre d'accueil « La bourse, enfin claire » (deuxième ligne en or) ; fiches en dollars quand l'entreprise publie en dollars (retour d'un expert), bouton $ / € pour passer en euros ; calendrier des publications (résultats, dividendes, AG) des valeurs de nos fiches et du fichier « Suivi Finance », sans jamais indiquer lesquelles Nicolas détient ; quiz du lexique chronométré, 15 s par question, Mister Coin inquiet sous 5 s.
 - Chantier mobile (25/11) : maquettes avant/après validées avant de coder. Choix de Nicolas : « La lettre » dans l'en-tête et ☰ ; croissance en barres horizontales, 8 derniers trimestres et bouton pour tout l'historique ; flux à toucher pour l'afficher en entier, avec dessous les barres empilées par activité ; vidéos et lexique sur deux colonnes. Tout passe par `site/assets/css/mobile.css` et les versions téléphone de `composants.py` ; vérifier chaque page en 390 et 360 px, clair et sombre, plus l'ordinateur.
 - Affichage mobile jugé pauvre : chantier important à mener (menu, en-têtes, graphiques, tuiles), suivi dans `site/A_FAIRE.md`. Vérifier chaque page en 390 px de large avant de livrer.
 - Graphiques interactifs : chaque barre, bloc ou ruban donne son détail au survol (et au toucher sur mobile) ; reprendre les pictogrammes des carrousels dans les graphiques du site.

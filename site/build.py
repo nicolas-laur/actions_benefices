@@ -186,7 +186,8 @@ def evenements():
         if not r and f and f.META.get('prochains_resultats'):   # Yahoo muet : date relevée dans la fiche
             r = {'date': f.META['prochains_resultats'], 'estimee': not f.META.get('date_confirmee'), 'moment': None}
         if r and r.get('date'):
-            d = [MOMENT[r['moment']] + ' (' + place + ')'] if r.get('moment') else []
+            # heure de publication : fiable chez Yahoo pour les places américaines seulement (TotalEnergies publie le matin, Yahoo dit le soir)
+            d = [MOMENT[r['moment']] + ' (' + place + ')'] if r.get('moment') and place in ('Nasdaq', 'New York') else []
             if r.get('jusqua'): d.append(f"entre le {jj(r['date'])[:5]} et le {jj(r['jusqua'])[:5]}")
             ev.append((r['date'], 'resultats', nom, t, ', '.join(d), f, bool(r.get('estimee'))))
         for k in ('detachement', 'paiement'):

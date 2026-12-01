@@ -39,6 +39,8 @@ Ce fichier garde l'essentiel de ce que Nicolas a validé, refusé ou corrigé, p
 - Sons satisfaisants à garder quand ils existent (pièces qui tombent).
 - Ne pas réutiliser une scène trop récente dans l'esprit des spectateurs (haricots refusés le 15/11) : machine à sous inversée et pommier dans un verger choisis à la place.
 
+- Vidéo « 50 € par mois à ta naissance » (02/12) : graphiques bienvenus pour illustrer, courbe en ligne pour la progression dans le temps, barres horizontales pour le total et ce qui le fait varier ; frais et impôts en rouge dans ces barres (demande explicite, malgré la règle « pas de rouge »). Les clips assis de Mister Coin (parle_compte_doigts…) ne vont que s'il est assis au bord d'un meuble : posé debout sur une table, il flotte. Le verre épais recalculé 12 fois par seconde (tp_fast) laisse un fantôme du décor quand la caméra avance vite : le recalculer à chaque image dans ces scènes.
+
 ## Couvertures
 - Main coupée sur la couverture (28/11, pose `victoire`) : le poing droit et son bras sortaient de l'image source. Réparés par miroir du poing gauche (`mister_coin/gros_plans/reparer_victoire.py`). Poses encore coupées sur un bord, à vérifier avant usage : cache_yeux, chut, etoiles, haussement, panique, triste. Toujours regarder les mains en taille réelle avant d'envoyer une couverture.
 - Style maison (`lib/cards_lib.py`) : fond du décor principal, titre court, question « Et toi… ? », Mister Coin expressif. Une couverture surchargée ou d'un autre style a été jugée « affreuse » (loto) : rester simple.

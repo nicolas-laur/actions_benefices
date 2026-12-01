@@ -46,7 +46,7 @@ def accueil_v2(r, NEWS, FICHES, VIDEOS, LEXIQUE, MARCHES, bandeau, phrase_):
         + '<div class="mq-dedans mq-couv-grille">'
         '<div class="mq-couv-texte" data-vitesse="0.12">'
         '<p class="mq-surtitre mq-anim" style="--i:0">La bourse sans jargon</p>'
-        f'<h1 class="mq-titre">{ligne("LA BOURSE,", 1)}{ligne("ENFIN CLAIRE.", 2)}{ligne("AVEC MISTER COIN", 3, "or")}</h1>'
+        f'<h1 class="mq-titre">{ligne("LA BOURSE,", 1)}{ligne("ENFIN CLAIRE", 2, "or")}</h1>'
         '<p class="mq-chapo mq-anim" style="--i:4">Les News de chaque vendredi, des fiches entreprises, un lexique avec son quiz et des calculateurs. '
         'Chiffres exacts, sources en lien, jamais de conseil.</p>'
         f'<div class="mq-boutons mq-anim" style="--i:5"><a class="bouton or" href="{r}news/{n["slug"]}/">Les News du {n["date_txt"][:5]}</a>'

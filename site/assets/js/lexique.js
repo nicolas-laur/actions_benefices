@@ -44,8 +44,8 @@
       return { id: x.id, q: x.q, e: x.e, p: x.p, c: ordre.map(function (k) { return x.c[k]; }), b: ordre.indexOf(x.b) };
     });
   }
-  function lancer(n) { niveau = n; Q = tirage(n); vus(n, Q.map(function (x) { return x.id; })); i = 0; score = 0; question(); }
-  function accueil() {
+  function lancer(n) { cancelAnimationFrame(boucle); niveau = n; Q = tirage(n); vus(n, Q.map(function (x) { return x.id; })); i = 0; score = 0; question(); }
+  function accueil() { cancelAnimationFrame(boucle);
     q.textContent = '';
     var zone = el('div', 'quiz-zone'), g = el('div', 'pile'); g.style.gap = '14px'; zone.appendChild(g);
     g.appendChild(el('h3', 'quiz-q', 'Choisis ton niveau'));
@@ -69,7 +69,7 @@
     try { a.currentTime = 0; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
   }
   function hasard(t) { return t[Math.floor(Math.random() * t.length)]; }
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = String(txt).replace(/ ([?!:;»])/g, '\u00a0$1').replace(/(\d) ([€%])/g, '$1\u00a0$2'); return e; }
   function coin(pose) { var im = el('img', 'quiz-coin'); im.src = r + 'assets/img/' + pose + '.webp?v=' + (window.ABV || ''); im.alt = 'Mister Coin'; return im; }
   function boutonSon() {
     var b = el('button', 'quiz-son', son ? '🔊' : '🔇'); b.type = 'button'; b.setAttribute('aria-label', son ? 'Couper le son' : 'Activer le son');
@@ -80,6 +80,7 @@
   var anim = null, WEBM = !!document.createElement('video').canPlayType('video/webm; codecs="vp9"') && !/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
   var FIN = r + 'assets/anim/joie' + (WEBM ? '.webm' : '.webp') + '?v=' + (window.ABV || '');
   function prechargeFin() { if (!anim) anim = fetch(FIN).then(function (x) { return x.blob(); }).catch(function () { return null; }); return anim; }
+  var DUREE = 15, ALERTE = 5, boucle = 0, r0 = r + 'assets/img/';
   function question() {
     var x = Q[i]; q.textContent = '';
     if (i === Q.length - 3) prechargeFin();
@@ -93,25 +94,43 @@
     g.appendChild(el('h3', 'quiz-q', x.q));
     var choix = el('div', 'quiz-choix'); g.appendChild(choix);
     var fb = el('div', 'quiz-fb'); fb.setAttribute('aria-live', 'polite'); g.appendChild(fb);
-    x.c.forEach(function (c, k) {
-      var bt = el('button', 'quiz-rep', c); bt.type = 'button';
-      bt.addEventListener('click', function () {
-        var bon = k === x.b; if (bon) score++;
+    // chrono de 15 s par question : Mister Coin garde sa pose, puis s'inquiète quand il reste 5 s ; à zéro, la question est ratée
+    var chrono = el('span', 'quiz-chrono'), ch = el('b', null, String(DUREE)); chrono.appendChild(ch); chrono.setAttribute('role', 'timer');
+    chrono.setAttribute('aria-label', DUREE + ' secondes pour répondre'); tete.insertBefore(chrono, tete.querySelector('.quiz-pts'));
+    var t0 = performance.now(), reste = DUREE, fini = false;
+    function tic(now) {
+      if (fini) return;
+      var r = Math.max(0, DUREE - (now - t0) / 1000), s = Math.ceil(r);
+      chrono.style.setProperty('--t', r / DUREE);
+      if (s !== reste) {
+        reste = s; ch.textContent = s;
+        if (s === ALERTE) { chrono.classList.add('alerte'); img.src = r0 + 'inquiet.webp?v=' + (window.ABV || ''); img.classList.remove('saute'); void img.offsetWidth; img.classList.add('saute'); }
+      }
+      if (r <= 0) return repondre(-1);
+      boucle = requestAnimationFrame(tic);
+    }
+    cancelAnimationFrame(boucle); boucle = requestAnimationFrame(tic);
+    function repondre(k) {
+      if (fini) return; fini = true; cancelAnimationFrame(boucle); chrono.classList.add('arrete');
+      var bon = k === x.b; if (bon) score++;
         Array.prototype.forEach.call(choix.children, function (o, j) { o.disabled = true; if (j === x.b) o.classList.add('bon'); else if (j === k) o.classList.add('faux'); });
         img.src = r + 'assets/img/' + hasard(bon ? BRAVO : RATE) + '.webp?v=' + (window.ABV || ''); img.classList.remove('saute'); void img.offsetWidth; img.classList.add('saute');
         joue(bon ? 's_bon' : 's_rate');
         tete.querySelector('.quiz-pts').textContent = score + ' pt' + (score > 1 ? 's' : '');
-        fb.appendChild(el('strong', bon ? 'ok' : 'ko', hasard(bon ? MOTS_OK : MOTS_KO)));
+        fb.appendChild(el('strong', bon ? 'ok' : 'ko', k < 0 ? 'Temps écoulé !' : hasard(bon ? MOTS_OK : MOTS_KO)));
         fb.appendChild(el('p', null, x.e));
         var suite = el('button', 'bouton', i + 1 < Q.length ? 'Question suivante' : 'Voir mon score'); suite.type = 'button';
         suite.addEventListener('click', function () { i++; if (i < Q.length) question(); else fin(); });
         fb.appendChild(suite); suite.focus({ preventScroll: true });
-      });
+    }
+    x.c.forEach(function (c, k) {
+      var bt = el('button', 'quiz-rep', c); bt.type = 'button';
+      bt.addEventListener('click', function () { repondre(k); });
       choix.appendChild(bt);
     });
   }
   function fin() {
-    q.textContent = '';
+    cancelAnimationFrame(boucle); q.textContent = '';
     var zone = el('div', 'quiz-zone fin'), g = el('div', 'pile'); g.style.gap = '12px';
     var top = score >= Q.length * .8, moyen = score >= Q.length / 2;
     var tete = el('div', 'quiz-tete'); tete.appendChild(el('span', 'badge or', 'Ton score')); tete.appendChild(el('span', 'quiz-pts', '')); tete.appendChild(boutonSon()); q.appendChild(tete);

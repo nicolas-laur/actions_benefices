@@ -179,3 +179,9 @@ html[data-theme="clair"] body .entete .bouton{background:linear-gradient(180deg,
   .perf-res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .perf-res .perf-carte{min-width:0}
 }
+
+/* quiz : sur téléphone, le niveau et le numéro de question prennent la première ligne, chrono, points et son la seconde */
+@media (max-width:760px){
+  .quiz-tete{flex-wrap:wrap;gap:10px 12px}
+  .quiz-tete>.badge{flex:1 0 100%;text-align:center}
+}

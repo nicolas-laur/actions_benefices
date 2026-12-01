@@ -557,3 +557,14 @@ svg.interactif.flux-svg{max-height:min(62vh,540px)}
 .g-bureau svg.interactif:not(.flux-svg) text[font-size="16"]{font-size:19px}
 .g-bureau svg.interactif:not(.flux-svg) text[font-size="17"]{font-size:20px}
 .g-bureau svg.interactif:not(.flux-svg) text[font-size="18"]{font-size:21px}
+
+/* quiz du lexique : chrono de 15 s par question (anneau qui se vide, rouge et pulsant sous 5 s) */
+.quiz-chrono{--t:1;position:relative;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--or-lum) calc(var(--t) * 360deg),rgba(var(--l),.12) 0)}
+.quiz-chrono::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--nuit)}
+.quiz-chrono b{position:relative;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--fort)}
+.quiz-chrono.alerte{background:conic-gradient(var(--rouge-lum) calc(var(--t) * 360deg),rgba(var(--l),.12) 0);animation:chronoPouls 1s ease-in-out infinite}
+.quiz-chrono.alerte b{color:var(--rouge-lum)}
+.quiz-chrono.arrete{animation:none;opacity:.6}
+@keyframes chronoPouls{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.quiz-chrono.alerte{animation:none}}

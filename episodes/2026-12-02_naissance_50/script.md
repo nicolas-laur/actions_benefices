@@ -32,7 +32,7 @@ A, question : « Et si tes parents avaient placé cinquante euros par mois à ta
 B, chiffre choc à l'image 0 : « Soixante-sept mille neuf cent soixante euros. C'est ce que contiendrait ton bocal à vingt-cinq ans, si tes parents avaient placé cinquante euros par mois à ta naissance, en deux mille un. Enregistre cette vidéo, et envoie-la-leur. »
 Écran : « 67 960 € » en grand dès l'image 0, le gros bocal plein dans l'appartement ; puis retour au berceau.
 
-Ma préférence reste A : le parcours âge par âge garde le sommet pour la fin.
+Choix de Nicolas (01/12 13h22) : accroche A.
 
 ## Texte pour la voix (version A, sans balise de silence, à coller tel quel)
 

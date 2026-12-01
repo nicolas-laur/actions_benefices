@@ -56,8 +56,25 @@ def page_fiche(versions, v):
         if v is not versions[0]:
             tete = (f'<p class="carte" style="padding:14px 20px;border-color:var(--filet-or)">Version archivée : comptes du T{m["trimestre"]} {m["annee"]} ({m["comptes"]}), '
                     f'cours figé au {v.CN["date"][8:10]}/{v.CN["date"][5:7]}/{v.CN["date"][:4]}. <a href="{r}fiches/{m["slug"]}/">Voir la fiche à jour →</a></p>')
-        return tete + v.corps(r) + historique(versions, r, v)
+        return tete + deux_devises(v, r) + historique(versions, r, v)
     return corps
+
+def deux_devises(v, r):
+    """une fiche rendue dans sa devise de publication puis dans l'autre (bouton $ / € : theme.js, mobile.css) ; dans le
+    second bloc, les identifiants sont suffixés pour rester uniques (sommaire, motifs des graphiques)"""
+    import composants
+    pub = v.META.get('devise', 'EUR'); blocs = []
+    if pub == 'EUR':                          # comptes publiés en euros (Schneider) : une seule version, sans bouton
+        composants.DEV.update(pub='EUR', aff='EUR', tx=1.0); return v.corps(r)
+    for aff in (pub, 'EUR' if pub == 'USD' else 'USD'):
+        composants.DEV['force'] = aff
+        h = v.corps(r)
+        if aff != pub:
+            for i in set(re.findall(r'\bid="([^"]+)"', h)):
+                h = re.sub(r'(\bid="|href="#|url\(#|aria-controls="|aria-labelledby="|for="|xlink:href="#)' + re.escape(i) + r'(?=["\)])', r'\g<1>' + i + '-' + aff.lower(), h)
+        blocs.append(f'<div class="dv-bloc{" pub" if aff == pub else ""}" data-devise="{aff}">{h}</div>')
+    composants.DEV.pop('force', None); composants.DEV.update(pub='EUR', aff='EUR', tx=1.0)
+    return ''.join(blocs)
 # rappel du processus trimestriel (site/outils/MAJ_FICHES.md) : la tâche du soir relaie ces alertes à Nicolas
 import datetime as _dt
 for _m in FICHES:
@@ -144,7 +161,7 @@ def bandeau(r):
             f'<a class="bandeau-lien" href="{r}calculateurs/#performances">Comparer →</a></div>')
 # ---------- fiches ----------
 def fiches(r):
-    return (entete('Une entreprise, ses chiffres', 'FICHES', 'ENTREPRISES', "Croissance, rentabilité, solidité, dividende et rivaux : les comptes remis à plat, en euros, sources en lien. Aucun verdict, aucun objectif de cours.", 'loupe', r)
+    return (entete('Une entreprise, ses chiffres', 'FICHES', 'ENTREPRISES', "Croissance, rentabilité, solidité, dividende et rivaux : les comptes remis à plat dans la devise publiée par l'entreprise (dollars ou euros, conversion d'un toucher), sources en lien. Aucun verdict, aucun objectif de cours.", 'loupe', r)
             + grille(*[vignette(r, f'fiches/{m.META["slug"]}/', 'Fiche n°' + str(i+1), m.META['titre'], m.META['accroche'], 'Comptes du ' + m.META['comptes'] + ' · cours et PER du soir', logo=m.META['logo'])
                        for i, m in enumerate(FICHES)], mn=320))
 

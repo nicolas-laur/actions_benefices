@@ -8,9 +8,10 @@ META = dict(slug='micron', titre='Que vaut Micron ?', nom='Micron', date='2026-1
             prochains_resultats='2026-12-17', date_confirmee=True, prochains_txt='mi-décembre 2026 (17 décembre, date annoncée par Micron)', ticker='mu',
             description="Fiche entreprise Micron : croissance, rentabilité, solidité, dividende et rivaux (Samsung, SK hynix), comptes de l'exercice 2026, PER recalculé chaque soir, sources en lien.",
             accroche="Un bénéfice multiplié par 10 en un an, et pourtant une action divisée par deux depuis son record de juin. La mémoire marche en montagnes russes : on remet les chiffres à plat.",
-            detient=False, pose='loupe', logo='mu.png')
+            detient=False, devise='USD', pose='loupe', logo='mu.png')
 EUR = 1.0963          # taux BCE du 24/11/2026, pour convertir les comptes (figés jusqu'au prochain trimestre)
-def e(x): return x/EUR
+def UNITE(): return dv('de dollars', "d'euros")
+def e(x): return cv(x)   # montant publié → devise affichée (bouton $ / €, composants.devise)
 
 # ---- ce qui bouge chaque soir avec le cours (site/cours.py) ; BPA, dividende et actions : derniers comptes publiés ----
 from cours import cours, taux, per, fr_per, fr_var, jj_mm, jj_mm_aaaa
@@ -31,7 +32,7 @@ MARGE = [28.2, -37.5, 3.1, 22.8, 63.8]; BPA = [7.75, -5.34, 0.70, 7.59, 74.33]
 def _tips_croissance():
     t = []
     for i, x in enumerate(CA):
-        l = [f"Exercice {AN[i]} (clos fin août ou début septembre)", f"{fr(e(x))} Md€ ({fr(x)} Md$)"]
+        l = [f"Exercice {AN[i]} (clos fin août ou début septembre)", md(x)]
         if i: l.append(f"{'+' if x >= CA[i-1] else '−'}{fr(abs(100*(x/CA[i-1]-1)), 0)} % sur un an")
         t.append('\n'.join(l))
     return t
@@ -57,7 +58,7 @@ def _flux():
            'ch': ('b', [('Recherche et frais', 'n'), ('('+fr(v['ch'])+')', 'v')]),
            'rn': ('r', [('Résultat net', 'n'), (fr(v['rn']), 'v'), (p('rn'), 's')]),
            'im': ('r', [('Impôts', 'n'), ('('+fr(v['im'])+')', 'v'), ('nets des intérêts', 's')])}
-    def m(i): return f"{fr(v[i])} Md€ ({fr(d[i])} Md$)"
+    def m(i): return md(d[i])
     T = {'dc': ["Centres de données (Core Data Center)", m('dc'), p('dc'), "Mémoire vendue aux fabricants de serveurs et aux grandes entreprises."],
          'cm': ["Cloud (Cloud Memory)", m('cm'), p('cm'), "Mémoire vendue aux géants du cloud, dont la mémoire à haut débit (HBM) des puces d'IA."],
          'mc': ["Mobiles et PC (Mobile and Client)", m('mc'), p('mc'), "Mémoire des smartphones et des ordinateurs."],
@@ -65,9 +66,9 @@ def _flux():
          'ca': ["Chiffre d'affaires du trimestre", m('ca'), "+379 % sur un an", "4e trimestre de l'exercice 2026, clos le 03/09/2026. DRAM 73 %, NAND 26 %."],
          'cr': ["Coût des ventes", m('cr'), p('cr'), "Usines, matériaux et main-d'œuvre pour fabriquer les puces."],
          'mb': ["Marge brute", m('mb'), p('mb'), "Ce qui reste une fois les puces fabriquées."],
-         'ch': ["Recherche et frais", m('ch'), p('ch'), f"Dont {fr(e(1.913))} Md€ de recherche et développement, puis frais commerciaux, généraux et autres charges."],
+         'ch': ["Recherche et frais", m('ch'), p('ch'), f"Dont {fr(e(1.913))} Md{SYM()} de recherche et développement, puis frais commerciaux, généraux et autres charges."],
          're': ["Résultat d'exploitation", m('re'), p('re'), "Ce que rapporte l'activité elle-même, avant intérêts et impôts."],
-         'im': ["Impôts, nets des intérêts reçus", m('im'), f"Impôts de {fr(e(6.583))} Md€, moins {fr(e(0.575))} Md€ d'intérêts reçus sur la trésorerie et autres éléments."],
+         'im': ["Impôts, nets des intérêts reçus", m('im'), f"Impôts de {fr(e(6.583))} Md{SYM()}, moins {fr(e(0.575))} Md{SYM()} d'intérêts reçus sur la trésorerie et autres éléments."],
          'rn': ["Résultat net", m('rn'), p('rn'), "Le bénéfice du trimestre."]}
     noms = dict(dc='Centres de données', cm='Cloud', mc='Mobiles et PC', ae='Auto et industrie', ca="Chiffre d'affaires", mb='Marge brute',
                 cr='Coût des ventes', re="Résultat d'exploitation", ch='Recherche et frais', rn='Résultat net', im='Impôts')
@@ -91,7 +92,7 @@ SOURCES = [("Micron, résultats du 4e trimestre de l'exercice 2026 (30/09/2026, 
            ("Banque de France, taux de référence BCE du 24/11/2026", "https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-de-change-parites-quotidiennes-2026-11-24")]
 
 def corps(R):
-    m = META
+    m = META; devise(META['devise'], EUR)
     S = []
     cap = CN['c']*ACTIONS
     var = CN['var'] or 0
@@ -102,42 +103,42 @@ def corps(R):
         + carte('<div class="pile" style="gap:14px"><div class="surtitre">Par client</div>' + pbar('Centres de données', 33.2, TEAL) + pbar('Cloud', 30.0, TEAL)
                 + pbar('Mobiles et PC', 24.2, LIME) + pbar('Auto et industrie', 12.6, LIME) + '</div>')
         + carte('<div class="pile" style="gap:14px"><div class="surtitre">Par produit</div>' + pbar('DRAM', 73, '#7FB2EA') + pbar('NAND', 26, '#9AA6B8') + '</div>') + '</div>'
-        + grille(tuile('neutre', 'En bourse depuis', '1984', 'Nasdaq'), tuile('neutre', 'Capitalisation', f"≈ {fr(cap/TX, 0)} Md€", f"≈ {fr(cap, 0)} Md$"),
-                 tuile('ok' if var > 0 else 'ko' if var < 0 else 'neutre', f'Cours au {JOUR}', f"{fr(CN['c']/TX, 2)} €", f"{fr(CN['c'], 2)} $" + (', ' + fr_var(CN['var']) if CN['var'] is not None else ''))),
-        R, 'loupe', "Que de la mémoire ! Plus de 6 euros de ventes sur 10 viennent des centres de données et du cloud. Et près des trois quarts, de la DRAM.",
+        + grille(tuile('neutre', 'En bourse depuis', '1984', 'Nasdaq'), tuile('neutre', 'Capitalisation', *dv((f"≈ {fr(cap, 0)} Md$", f"≈ {fr(cap/TX, 0)} Md€"), (f"≈ {fr(cap/TX, 0)} Md€", f"≈ {fr(cap, 0)} Md$"))),
+                 tuile('ok' if var > 0 else 'ko' if var < 0 else 'neutre', f'Cours au {JOUR}', dv(f"{fr(CN['c'], 2)} $", f"{fr(CN['c']/TX, 2)} €"), dv(f"{fr(CN['c']/TX, 2)} €", f"{fr(CN['c'], 2)} $") + (', ' + fr_var(CN['var']) if CN['var'] is not None else ''))),
+        R, 'loupe', "Que de la mémoire ! Plus de " + dv("6 dollars", "6 euros") + " de ventes sur 10 viennent des centres de données et du cloud. Et près des trois quarts, de la DRAM.",
         f"Source : Micron, communiqué et commentaires du 30/09/2026 ; cours de clôture MU du {jj_mm_aaaa(CN['date'])} (Nasdaq, via Yahoo Finance), recalculé chaque soir ; 1 € = {fr(TX, 4)} $ (BCE, {jj_mm_aaaa(TX_DATE)}). "
         "Capitalisation ≈ cours × 1,13 milliard d'actions."))
-    S.append(section(2, 'LA', 'CROISSANCE', "Chiffre d'affaires annuel, en milliards d'euros",
-        carte('<figure>' + barres([e(x) for x in CA], [str(a) for a in AN], fr, LIME, "Chiffre d'affaires annuel de Micron en milliards d'euros, exercices 2022 à 2026", H=380, ident='mc',
-                                  tips=_tips_croissance(), nom_barres="Chiffre d'affaires (Md€)") + '</figure>')
-        + grille(tuile('ok', 'Sur 4 ans', '+44 %/an', '2022 → 2026'), tuile('ok', 'Dernier trimestre', '+379 %', 'sur un an'), tuile('ok', 'Exercice 2026', '×3,6', f"{fr(e(133.188))} Md€")),
+    S.append(section(2, 'LA', 'CROISSANCE', f"Chiffre d'affaires annuel, en milliards {UNITE()}",
+        carte('<figure>' + barres([e(x) for x in CA], [str(a) for a in AN], fr, LIME, f"Chiffre d'affaires annuel de Micron en milliards {UNITE()}, exercices 2022 à 2026", H=380, ident='mc',
+                                  tips=_tips_croissance(), nom_barres=f"Chiffre d'affaires (Md{SYM()})") + '</figure>')
+        + grille(tuile('ok', 'Sur 4 ans', '+44 %/an', '2022 → 2026'), tuile('ok', 'Dernier trimestre', '+379 %', 'sur un an'), tuile('ok', 'Exercice 2026', '×3,6', f"{fr(e(133.188))} Md{SYM()}")),
         R, 'court', "Les ventes ont été divisées par deux en 2023, puis multipliées par 3,6 en 2026. Le marché de la mémoire alterne pénuries et excès d'offre, et les prix suivent.",
-        f"Source : Micron, 10-K 2023 et communiqué du 30/09/2026 ; Stock Analysis pour 2024. Exercices clos fin août ou début septembre. 1 € = {fr(EUR, 4)} $."))
-    S.append(section(3, "D'OÙ VIENT", "L'ARGENT", "4e trimestre de l'exercice 2026, clos le 03/09/2026, en milliards d'euros", carte('<figure>' + _flux() + '</figure>'), R, None, None,
+        f"Source : Micron, 10-K 2023 et communiqué du 30/09/2026 ; Stock Analysis pour 2024. Exercices clos fin août ou début septembre. " + dv("", f" 1 € = {fr(EUR, 4)} $.")))
+    S.append(section(3, "D'OÙ VIENT", "L'ARGENT", f"4e trimestre de l'exercice 2026, clos le 03/09/2026, en milliards {UNITE()}", carte('<figure>' + _flux() + '</figure>'), R, None, None,
         "Source : Micron, résultats du 30/09/2026 (CA 54,2 Md$). Mise en page inspirée de App Economy Insights (How They Make Money)."))
-    S.append(section(4, 'LA', 'RENTABILITÉ', "Résultat net (Md€) et marge nette, par exercice",
-        carte('<figure>' + barres([e(x) for x in RN], [str(a) for a in AN], fr, GREEN, "Résultat net de Micron par exercice en milliards d'euros et marge nette", MARGE, H=420, ident='mr',
-                                  tips=[f"Exercice {a}\n{fr(e(rn))} Md€ de résultat net ({fr(rn)} Md$)\nMarge nette : {fr(mg)} %\nBPA : {fr(b/EUR, 2)} € ({fr(b, 2)} $)"
+    S.append(section(4, 'LA', 'RENTABILITÉ', f"Résultat net (Md{SYM()}) et marge nette, par exercice",
+        carte('<figure>' + barres([e(x) for x in RN], [str(a) for a in AN], fr, GREEN, f"Résultat net de Micron par exercice en milliards {UNITE()} et marge nette", MARGE, H=420, ident='mr',
+                                  tips=[f"Exercice {a}\n{md(rn)} de résultat net\nMarge nette : {fr(mg)} %\nBPA : {fr(cv(b), 2)} {SYM()} ({fr(cv_autre(b), 2)} {SYM_AUTRE()})"
                                         for a, rn, mg, b in zip(AN, RN, MARGE, BPA)]) + '</figure>')
-        + grille(tuile('ok', 'BPA 2026', f"{fr(e(74.33), 2)} €", '×9,8 sur un an'),
+        + grille(tuile('ok', 'BPA 2026', f"{fr(e(74.33), 2)} {SYM()}", '×9,8 sur un an'),
                  tuile('neutre', f'PER au {JOUR}', fr_per(PER_N), 'cours ÷ bénéfice par action, 12 mois'), mn=300),
-        R, 'sueur', "De −5,8 à +85 Md$ de bénéfice en trois ans ! En 2023, les prix de la mémoire s'étaient effondrés et Micron a dû déprécier ses stocks. En 2026, il garde 64 € de bénéfice pour 100 € de ventes.",
+        R, 'sueur', "De −5,8 à +85 Md$ de bénéfice en trois ans ! En 2023, les prix de la mémoire s'étaient effondrés et Micron a dû déprécier ses stocks. " + dv("En 2026, il garde 64 $ de bénéfice pour 100 $ de ventes.", "En 2026, il garde 64 € de bénéfice pour 100 € de ventes."),
         "Source : Micron, 10-K et communiqués. BPA = bénéfice par action dilué. Le PER se calcule ici sur un bénéfice record : BNP Paribas craint un excès d'offre de mémoire dès mi-2027."))
     S.append(section(5, 'LA', 'SOLIDITÉ', "Bilan au 03/09/2026, flux de l'exercice 2026",
-        grille(tuile('ok', 'Trésorerie nette', f"+{fr(e(68.3))} Md€", '68,3 Md$ selon Micron'), tuile('ok', 'Dette', f"{fr(e(5.179))} Md€", '−64 % en un an'),
-               tuile('ok', 'Flux de trésorerie libre', f"{fr(e(62.308))} Md€", f"{fr(e(3.721))} Md€ en 2025"), tuile('neutre', 'Investissements', f"{fr(e(27.367))} Md€", 'exercice 2026, nets'), mn=240)
-        + carte(f'<div class="surtitre">Cash et placements</div><p style="margin:6px 0 0;font-size:18px"><b>{fr(e(73.48))} Md€</b> (73,5 Md$) de cash, placements et trésorerie bloquée, contre {fr(e(5.179))} Md€ de dette. '
+        grille(tuile('ok', 'Trésorerie nette', f"+{fr(e(68.3))} Md{SYM()}", dv('selon Micron', '68,3 Md$ selon Micron')), tuile('ok', 'Dette', f"{fr(e(5.179))} Md{SYM()}", '−64 % en un an'),
+               tuile('ok', 'Flux de trésorerie libre', f"{fr(e(62.308))} Md{SYM()}", f"{fr(e(3.721))} Md{SYM()} en 2025"), tuile('neutre', 'Investissements', f"{fr(e(27.367))} Md{SYM()}", 'exercice 2026, nets'), mn=240)
+        + carte(f'<div class="surtitre">Cash et placements</div><p style="margin:6px 0 0;font-size:18px"><b>{fr(e(73.48))} Md{SYM()}</b>{dv("", " (73,5 Md$)")} de cash, placements et trésorerie bloquée, contre {fr(e(5.179))} Md{SYM()} de dette. '
                 'Micron prévoit environ 25 Md$ d\'investissements au 1er semestre de l\'exercice 2027, et davantage au 2e, pour de nouvelles usines.</p>'),
-        R, 'site_tirelire', "Micron a remboursé près des deux tiers de sa dette en un an. Une fois ses investissements payés, il lui est resté 57 Md€ de cash sur l'exercice, contre 3,4 Md€ un an plus tôt.",
+        R, 'site_tirelire', "Micron a remboursé près des deux tiers de sa dette en un an. Une fois ses investissements payés, il lui est resté " + dv("62,3 Md$ de cash sur l'exercice, contre 3,7 Md$", "57 Md€ de cash sur l'exercice, contre 3,4 Md€") + " un an plus tôt.",
         "Source : Micron, communiqué et commentaires du 30/09/2026. Flux de trésorerie libre ajusté selon Micron = flux d'exploitation − investissements nets."))
-    S.append(section(6, 'LE', 'DIVIDENDE', "Par action et par année de versement, en euros",
+    S.append(section(6, 'LE', 'DIVIDENDE', f"Par action et par année de versement, en {dv('dollars', 'euros')}",
         carte('<figure>' + barres([e(x) for x in (0.10, 0.43, 0.46, 0.46, 0.46, 0.565)], [str(a) for a in range(2021, 2027)], lambda x: fr(x, 2), GOLD,
-                                  "Dividende de Micron par action et par année de versement, en euros", H=320, ident='md',
-                                  tips=[f"{a}\n{fr(x/EUR, 2)} € par action ({fr(x, 3 if x == 0.565 else 2)} $)\n{t}" for a, x, t in [(2021, 0.10, 'Premier versement le 18/10/2021'), (2022, 0.43, '0,10 $ puis 0,115 $'),
+                                  f"Dividende de Micron par action et par année de versement, en {dv('dollars', 'euros')}", H=320, ident='md',
+                                  tips=[f"{a}\n{fr(cv(x), 2)} {SYM()} par action ({fr(cv_autre(x), 3 if x == 0.565 else 2)} {SYM_AUTRE()})\n{t}" for a, x, t in [(2021, 0.10, 'Premier versement le 18/10/2021'), (2022, 0.43, '0,10 $ puis 0,115 $'),
                                         (2023, 0.46, '4 × 0,115 $'), (2024, 0.46, '4 × 0,115 $'), (2025, 0.46, '4 × 0,115 $'), (2026, 0.565, '0,115 $ puis 3 × 0,15 $')]])
               + '<figcaption class="source">Dividende lancé en août 2021. Dernier versement : 0,15 $ le 29/10/2026.</figcaption></figure>')
         + grille(tuile('ok', 'Hausse en 2026', '+30 %', '0,15 $ par trimestre'), tuile('neutre', f'Rendement au {JOUR}', f"{fr(100*DIV_AN/CN['c'])} %", '0,60 $ par an'),
-                 tuile('neutre', 'Part du bénéfice versée', f"{fr(100*DIV_AN/BPA12)} %", 'dividende ÷ BPA'), tuile('neutre', "Rachats d'actions", f"{fr(e(0.650))} Md€", 'exercice 2026'), mn=240),
+                 tuile('neutre', 'Part du bénéfice versée', f"{fr(100*DIV_AN/BPA12)} %", 'dividende ÷ BPA'), tuile('neutre', "Rachats d'actions", f"{fr(e(0.650))} Md{SYM()}", 'exercice 2026'), mn=240),
         R, 'haussement', "Le dividende reste symbolique : moins de 1 % du bénéfice. Micron veut surtout rendre son cash par des rachats d'actions, qu'il prévoit d'augmenter après le 9 décembre. Action américaine : compte-titres, pas de PEA.",
         "Source : Micron, communiqués ; historique des versements recoupé sur Stock Analysis."))
     riv = [('Micron', 'mu.png', 21, '+379 %', '81 %'), ('Samsung', 'ssnlf.png', 38, '+344 %*', '72 %*'), ('SK hynix', 'skh.png', 29, '+328 %', '80 %')]
@@ -158,7 +159,7 @@ def corps(R):
     src = ''.join(f'<li><a href="{u}">{n}</a></li>' for n, u in SOURCES)
     S.append(f'<section class="section" id="sources"><h3 style="font-size:22px">Sources et méthode</h3><ul style="margin:0;padding-left:20px;line-height:1.9;font-size:15px">{src}</ul>'
              '<p class="gris petit" style="margin:0">Ratios calculés par Actions Bénéfices : marge nette = résultat net ÷ chiffre d\'affaires ; PER = cours ÷ bénéfice par action des 12 derniers mois (exercice 2026) ; '
-             'part du bénéfice versée = dividende annuel ÷ bénéfice par action. Comptes convertis au taux de référence BCE du 24/11/2026 ; '
+             'part du bénéfice versée = dividende annuel ÷ bénéfice par action. Comptes publiés en dollars, convertis en euros (bouton $ / € en haut de la fiche) au taux de référence BCE du 24/11/2026 ; '
              'cours, capitalisation, PER et rendement recalculés chaque soir avec le dernier cours de clôture et le dernier taux BCE. Le détail de chaque chiffre est dans le fichier de sources de l\'épisode.</p></section>')
     toc = ''.join(f'<a href="#s{i}">{x}</a>' for i, x in enumerate(['Identité', 'Croissance', "D'où vient l'argent", 'Rentabilité', 'Solidité', 'Dividende', 'Rivaux', 'À surveiller'], 1)) + '<a href="#historique">Historique</a>'
     chute = 100*(CN['c']/RECORD-1)
@@ -166,9 +167,9 @@ def corps(R):
             f'<img src="{R}assets/img/mu.png" alt="Micron" style="height:40px;width:auto;align-self:flex-start">'
             f'<h1>QUE VAUT <em>MICRON ?</em></h1><p class="chapo">{m["accroche"]}</p>'
             f'<div class="pastilles"><span title="{m['comptes_officiel']}"><b>Comptes du {m["comptes"]}</b>, publiés le {jj_mm_aaaa(m["comptes_publies"])}</span><span><b>Cours et PER au {jj_mm_aaaa(CN["date"])}</b>, {'recalculés chaque soir' if not FIGE else 'figés (version archivée)'}</span>'
-            f'<span>Prochaine mise à jour des comptes : après les résultats de {m["prochains_txt"]}</span></div></div>'
+            f'<span>Prochaine mise à jour des comptes : après les résultats de {m["prochains_txt"]}</span></div>{choix_devise()}</div>'
             f'<img src="{R}assets/img/loupe.webp" alt="Mister Coin examine les comptes à la loupe"></div>'
-            + grille(tuile('ok', "Chiffre d'affaires 12 mois", f"{fr(e(133.188), 0)} Md€", '+256 % sur un an'), tuile('ok', 'Marge nette', '64 %', 'exercice 2026'),
+            + grille(tuile('ok', "Chiffre d'affaires 12 mois", f"{fr(e(133.188), 0)} Md{SYM()}", '+256 % sur un an'), tuile('ok', 'Marge nette', '64 %', 'exercice 2026'),
                      tuile('ko' if chute < 0 else 'ok', 'Depuis le record du 25/06', ('+' if chute >= 0 else '−') + fr(abs(chute), 0) + ' %', f"cours au {JOUR}"),
                      tuile('neutre', f'PER au {JOUR}', fr_per(PER_N), '12 derniers mois'))
             + f'<nav class="sommaire" aria-label="Sommaire de la fiche">{toc}</nav>')

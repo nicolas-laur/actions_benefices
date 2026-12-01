@@ -185,3 +185,12 @@ html[data-theme="clair"] body .entete .bouton{background:linear-gradient(180deg,
   .quiz-tete{flex-wrap:wrap;gap:10px 12px}
   .quiz-tete>.badge{flex:1 0 100%;text-align:center}
 }
+
+/* ---------- fiches : bouton $ / €, deux rendus de la fiche (build.py, deux_devises) ---------- */
+.dv-bloc:not(.pub){display:none}
+html[data-dv="USD"] .dv-bloc[data-devise="USD"],html[data-dv="EUR"] .dv-bloc[data-devise="EUR"]{display:block}
+html[data-dv="USD"] .dv-bloc[data-devise="EUR"],html[data-dv="EUR"] .dv-bloc[data-devise="USD"]{display:none}
+.choix-devise{display:inline-flex;padding:4px;gap:4px;border-radius:999px;border:1px solid var(--filet-or);background:rgba(var(--l),.04);align-self:flex-start}
+.choix-devise button{font:700 15px var(--texte);color:var(--gris);background:transparent;border:0;border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+.choix-devise button[aria-pressed="true"]{background:var(--or-lum);color:#141B26}
+html[data-theme="clair"] .choix-devise button[aria-pressed="true"]{background:linear-gradient(180deg,#FFD978,#FFC24A 55%,#E9A520)}

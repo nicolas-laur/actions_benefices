@@ -102,7 +102,7 @@ def flux(nodes, links, vals, k, labels, aria, W=1100, H=600, nw=18, tips=None, n
     out = {n: 0 for n in nodes}; inn = {n: 0 for n in nodes}
     for a, b, v, c in links:
         xa, ya, _ = nodes[a]; xb, yb, _ = nodes[b]; h = v*k; m = (xa+nw+xb)/2; y0 = ya+out[a]; y1 = yb+inn[b]
-        t = f' {_tip(f"{noms[a]} → {noms[b]}" + chr(10) + f"{fr(v)} Md€" + chr(10) + f"soit {fr(100*v/vals[a], 0)} % de « {noms[a]} »")}' if noms else ''
+        t = f' {_tip(f"{noms[a]} → {noms[b]}" + chr(10) + f"{fr(v)} Md{SYM()}" + chr(10) + f"soit {fr(100*v/vals[a], 0)} % de « {noms[a]} »")}' if noms else ''
         s.append(f'<path{t} d="M{xa+nw},{y0:.1f} C{m},{y0:.1f} {m},{y1:.1f} {xb},{y1:.1f} L{xb},{y1+h:.1f} C{m},{y1+h:.1f} {m},{y0+h:.1f} {xa+nw},{y0+h:.1f} Z" fill="{c}"/>')
         out[a] += h; inn[b] += h
     for n, (x, y, c) in nodes.items():
@@ -127,7 +127,7 @@ def flux(nodes, links, vals, k, labels, aria, W=1100, H=600, nw=18, tips=None, n
     s.append('</svg>')
     return _double(''.join(s), _flux_mobile(''.join(s), nodes, links, vals, labels, tips, noms), mobile_seul=False)
 
-def barres(vals, labels, fmt_, color, aria, courbe=None, H=360, hach=None, ident='h', tips=None, nom_courbe='Marge nette', nom_barres='Résultat net (Md€)'):
+def barres(vals, labels, fmt_, color, aria, courbe=None, H=360, hach=None, ident='h', tips=None, nom_courbe='Marge nette', nom_barres=None):
     """barres avec valeur au-dessus (négatifs en rouge sous l'axe), courbe secondaire facultative dans sa propre bande sous les barres,
     hachure sur la barre d'indice hach (période en cours) ; tips : un texte d'infobulle par barre (colonne entière, courbe comprise)"""
     W = 1000; x0 = 20; base = H-(110 if courbe else 40); top = 40; n = len(vals); st = (W-2*x0)/n; bw = st*.5
@@ -154,7 +154,7 @@ def barres(vals, labels, fmt_, color, aria, courbe=None, H=360, hach=None, ident
             g += [f'<circle cx="{px:.1f}" cy="{py:.1f}" r="5" fill="#0E131D" stroke="{TEAL}" stroke-width="3"/>', _t(px, py-13, fr(c, 0)+' %', 13, TEAL, 700, halo=True)]
         s.append(''.join(g) + '</g>')
     s.append('</svg>')
-    return _double(''.join(s), _hb_simples(vals, labels, fmt_, color, courbe, hach, tips, nom_courbe, nom_barres))
+    return _double(''.join(s), _hb_simples(vals, labels, fmt_, color, courbe, hach, tips, nom_courbe, nom_barres or f'Résultat net (Md{SYM()})'))
 
 
 # ---------------------------------------------------------------------------------------------------------------------------
@@ -220,6 +220,33 @@ def _flux_mobile(svg, nodes, links, vals, labels, tips, noms):
                       f'<b>{fr(vals[n])}</b><em>{fr(100*vals[n]/total, 0)} %</em></li>' for n in ids)
         return f'<div class="pile-act"><p class="hb-titre">{titre}</p><div class="pile-barre">{segs}</div><ul>{lig}</ul></div>'
     return (f'<button class="flux-apercu" type="button" aria-label="Afficher le graphique en grand">{svg}<span class="flux-ouvrir">Toucher pour l\'afficher en entier</span></button>'
-            + pile(f"D'où viennent les {fr(total)} Md€ de ventes", src)
-            + pile("Où va chaque euro de ventes", puits)
+            + pile(f"D'où viennent les {fr(total)} Md{SYM()} de ventes", src)
+            + pile(f"Où va chaque {dv('dollar', 'euro')} de ventes", puits)
             + '<p class="hb-note">Pourcentages du chiffre d\'affaires.</p>')
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Devise d'affichage des fiches (01/12) : chaque fiche est rendue deux fois par build.py, dans sa devise de publication puis
+# dans l'autre (bouton $ / € en tête de fiche, choix gardé dans le navigateur). Dans corps(), la fiche appelle
+# devise('USD', EUR) au début, puis écrit ses montants avec cv() (montant publié → devise affichée), md() pour un montant
+# en milliards avec son équivalent, et dv('… $', '… €') pour un texte écrit dans les deux devises.
+DEV = {'pub': 'EUR', 'aff': 'EUR', 'tx': 1.0}      # pub : devise des comptes ; aff : devise affichée ; tx : dollars pour 1 €
+def devise(pub, tx):
+    DEV.update(pub=pub, tx=tx)
+    if DEV.get('force'): DEV['aff'] = DEV['force']
+    else: DEV['aff'] = pub
+def en_usd(): return DEV['aff'] == 'USD'
+def _vers(x, de, a): return x if de == a else (x / DEV['tx'] if a == 'EUR' else x * DEV['tx'])
+def cv(x): return _vers(x, DEV['pub'], DEV['aff'])                       # montant publié → devise affichée
+def cv_autre(x): return _vers(x, DEV['pub'], 'EUR' if en_usd() else 'USD')
+def SYM(): return '$' if en_usd() else '€'                                 # symbole de la devise affichée
+def SYM_AUTRE(): return '€' if en_usd() else '$'
+def dv(usd, eur): return usd if en_usd() else eur
+def md(x, d=1, autre=True, u='Md'):
+    """montant publié x (en milliards) → « 121,5 Md€ (133,2 Md$) » ou l'inverse selon la devise affichée"""
+    t = f"{fr(cv(x), d)} {u}{SYM()}"
+    return t + (f" ({fr(cv_autre(x), d)} {u}{SYM_AUTRE()})" if autre and DEV['pub'] != 'EUR' or autre and DEV['aff'] != DEV['pub'] else '')
+def choix_devise():
+    """bouton $ / € de la fiche (theme.js) ; la devise de publication est rappelée au survol"""
+    pub = 'dollars' if DEV['pub'] == 'USD' else 'euros'
+    return (f'<div class="choix-devise" role="group" aria-label="Devise des montants" title="Comptes publiés en {pub}">'
+            '<button type="button" data-d="USD">$ dollar</button><button type="button" data-d="EUR">€ euro</button></div>')

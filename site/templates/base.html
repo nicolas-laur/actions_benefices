@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="{{ r }}assets/css/theme.css">
 <link rel="stylesheet" href="{{ r }}assets/css/mobile.css">
 <link rel="preload" href="{{ r }}assets/fonts/Caveat-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<script>window.ABV='{{ VERSION }}';(function(d){d.classList.add('js');var t;try{t=localStorage.getItem('theme')}catch(e){}
+<script>window.ABV='{{ VERSION }}';(function(d){d.classList.add('js');var t;try{t=localStorage.getItem('theme');var v=localStorage.getItem('devise');if(v)d.dataset.dv=v}catch(e){}
 if(t!=='clair'&&t!=='sombre')t=matchMedia('(prefers-color-scheme: light)').matches?'clair':'sombre';d.dataset.theme=t})(document.documentElement)</script>
 <meta name="theme-color" content="#0B0E14" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#F6F0E3" media="(prefers-color-scheme: light)">
 {% if noindex %}<meta name="robots" content="noindex">{% endif %}

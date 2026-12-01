@@ -134,3 +134,23 @@
   addEventListener('load', verifier);
   var l = innerWidth; addEventListener('resize', function () { if (innerWidth !== l) { l = innerWidth; verifier(); } });
 })();
+
+// fiches : bouton $ / € ; la fiche existe dans les deux devises (build.py), le choix est gardé pour toutes les fiches
+(function () {
+  var blocs = document.querySelectorAll('.dv-bloc');
+  if (!blocs.length) return;
+  var d = document.documentElement;
+  function courante() { var x = d.dataset.dv; return x && document.querySelector('.dv-bloc[data-devise="' + x + '"]') ? x : document.querySelector('.dv-bloc.pub').dataset.devise; }
+  function marquer() { var c = courante(); document.querySelectorAll('.choix-devise button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.d === c); }); }
+  marquer();
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.choix-devise button'); if (!b) return;
+    var y = b.getBoundingClientRect().top;
+    d.dataset.dv = b.dataset.d; try { localStorage.setItem('devise', b.dataset.d); } catch (x) {}
+    marquer();
+    // garder le bouton sous le doigt : même position à l'écran dans le bloc qui apparaît
+    var n = document.querySelector('.dv-bloc[data-devise="' + b.dataset.d + '"] .choix-devise button[data-d="' + b.dataset.d + '"]');
+    if (n) scrollBy(0, n.getBoundingClientRect().top - y);
+    document.dispatchEvent(new Event('devise'));
+  });
+})();

@@ -154,3 +154,27 @@
     document.dispatchEvent(new Event('devise'));
   });
 })();
+
+// calendrier des publications : filtres par type de rendez-vous et par valeurs ; les dates passées depuis la mise en ligne sont masquées
+(function () {
+  var tout = document.querySelector('.ev-tout'); if (!tout) return;
+  var auj = new Date(); auj = auj.getFullYear() + '-' + String(auj.getMonth() + 1).padStart(2, '0') + '-' + String(auj.getDate()).padStart(2, '0');
+  var f = 'tout', v = 'tout';
+  function appliquer() {
+    var n = 0;
+    tout.querySelectorAll('.ev').forEach(function (e) {
+      var ok = e.dataset.date >= auj && (f === 'tout' || e.dataset.type === f) && (v === 'tout' || e.dataset.fiche === '1');
+      e.hidden = !ok; if (ok) n++;
+    });
+    tout.querySelectorAll('.ev-mois').forEach(function (m) { m.hidden = !m.querySelector('.ev:not([hidden])'); });
+    var a = tout.querySelector('.ev-aucun'); if (a) a.hidden = n > 0;
+  }
+  document.querySelectorAll('.ev-filtres button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.f) f = b.dataset.f; else v = b.dataset.v;
+      b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      appliquer();
+    });
+  });
+  appliquer();
+})();

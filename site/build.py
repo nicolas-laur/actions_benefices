@@ -162,8 +162,89 @@ def bandeau(r):
 # ---------- fiches ----------
 def fiches(r):
     return (entete('Une entreprise, ses chiffres', 'FICHES', 'ENTREPRISES', "Croissance, rentabilité, solidité, dividende et rivaux : les comptes remis à plat dans la devise publiée par l'entreprise (dollars ou euros, conversion d'un toucher), sources en lien. Aucun verdict, aucun objectif de cours.", 'loupe', r)
+            + f'<nav class="pastilles fiches-nav" aria-label="Fiches entreprises"><a class="bouton or" href="{r}fiches/calendrier/">Calendrier des publications</a><a class="bouton" href="#rendez-vous">Prochains rendez-vous</a></nav>'
             + grille(*[vignette(r, f'fiches/{m.META["slug"]}/', 'Fiche n°' + str(i+1), m.META['titre'], m.META['accroche'], 'Comptes du ' + m.META['comptes'] + ' · cours et PER du soir', logo=m.META['logo'])
-                       for i, m in enumerate(FICHES)], mn=320))
+                       for i, m in enumerate(FICHES)], mn=320)
+            + apercu_calendrier(r))
+
+# ---------- calendrier des publications (01/12) ----------
+from agenda import VALEURS as AG_VALEURS, AG as AG_DATES, base as ag_base
+_A = ICI/'donnees'/'agenda.json'
+AGENDA = json.loads(_A.read_text()) if _A.exists() else None
+JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']
+MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
+TYPES = {'resultats': 'Résultats', 'detachement': 'Détachement du dividende', 'paiement': 'Versement du dividende', 'ag': 'Assemblée générale'}
+MOMENT = {'avant': "avant l'ouverture", 'apres': 'après la clôture', 'seance': 'pendant la séance'}
+
+def evenements():
+    """tous les rendez-vous à venir : (date, type, nom, ticker, détail, fiche ou None, estimée), triés par date"""
+    auj = date.today().isoformat(); fiches_ = {m.META['ticker']: m for m in FICHES}
+    ev, vals = [], (AGENDA or {}).get('valeurs', {})
+    for nom, t, place in AG_VALEURS:
+        f = fiches_.get(ag_base(t)); v = vals.get(t, {})
+        r = v.get('resultats')
+        if not r and f and f.META.get('prochains_resultats'):   # Yahoo muet : date relevée dans la fiche
+            r = {'date': f.META['prochains_resultats'], 'estimee': not f.META.get('date_confirmee'), 'moment': None}
+        if r and r.get('date'):
+            d = [MOMENT[r['moment']] + ' (' + place + ')'] if r.get('moment') else []
+            if r.get('jusqua'): d.append(f"entre le {jj(r['date'])[:5]} et le {jj(r['jusqua'])[:5]}")
+            ev.append((r['date'], 'resultats', nom, t, ', '.join(d), f, bool(r.get('estimee'))))
+        for k in ('detachement', 'paiement'):
+            if v.get(k): ev.append((v[k], k, nom, t, '', f, False))
+        if t in AG_DATES: ev.append((AG_DATES[t][0], 'ag', nom, t, '', f, False))
+    return sorted((e for e in ev if e[0] >= auj), key=lambda e: (e[0], e[2]))
+
+def ligne_ev(r, e, court=False):
+    d, ty, nom, t, det, f, est = e; j = date.fromisoformat(d)
+    lien = (f'<a class="ev-fiche" href="{r}fiches/{f.META["slug"]}/">Voir la fiche →</a>' if f else '<span class="ev-fiche a-venir">Fiche à venir</span>')
+    etat = '<span class="badge">Date estimée</span>' if est else ''
+    return (f'<li class="ev" data-type="{"dividende" if ty in ("detachement", "paiement") else ty}" data-fiche="{1 if f else 0}" data-date="{d}">'
+            f'<time datetime="{d}"><b>{j.day}</b><span>{JOURS[j.weekday()][:3]}.</span></time>'
+            f'<div class="ev-corps"><p class="ev-nom">{escape(nom)}</p><p class="ev-type t-{ty}">{TYPES[ty]}{" " + etat if etat else ""}</p>'
+            + (f'<p class="ev-det gris">{escape(det)}</p>' if det and not court else '') + f'</div>{lien}</li>')
+
+def calendrier(r):
+    ev = evenements(); n_f = sum(1 for e in AG_VALEURS if ag_base(e[1]) in {m.META['ticker'] for m in FICHES})
+    maj = (AGENDA or {}).get('maj')
+    filtres = ('<div class="ev-filtres" role="group" aria-label="Filtrer les rendez-vous">'
+               '<button type="button" data-f="tout" aria-pressed="true">Tout</button><button type="button" data-f="resultats" aria-pressed="false">Résultats</button>'
+               '<button type="button" data-f="dividende" aria-pressed="false">Dividendes</button><button type="button" data-f="ag" aria-pressed="false">Assemblées générales</button></div>'
+               f'<div class="ev-filtres" role="group" aria-label="Valeurs"><button type="button" data-v="tout" aria-pressed="true">Toutes les valeurs ({len(AG_VALEURS)})</button>'
+               f'<button type="button" data-v="fiches" aria-pressed="false">Nos fiches ({n_f})</button></div>')
+    mois, blocs = None, ''
+    for e in ev:
+        m = e[0][:7]
+        if m != mois:
+            if mois: blocs += '</ol></section>'
+            mois = m; blocs += f'<section class="ev-mois"><h3>{MOIS[int(m[5:])-1].capitalize()} {m[:4]}</h3><ol class="ev-liste">'
+        blocs += ligne_ev(r, e)
+    if mois: blocs += '</ol></section>'
+    vide = '' if ev else '<p class="carte">Le calendrier se remplit chaque nuit avec les dates publiées par les entreprises. Reviens demain !</p>'
+    return (entete('Fiches entreprises', 'LE', 'CALENDRIER', "Résultats, dividendes et assemblées générales des entreprises de nos fiches et de celles qui arrivent. "
+                   "Les dates « estimées » ne sont pas encore confirmées par l'entreprise.", 'site_longue_vue', r)
+            + f'<div class="pile" style="gap:12px">{filtres}<p class="gris petit" style="margin:0">'
+            + (f"Dates relevées sur Yahoo Finance le {jj(maj[:10])}, assemblées générales relevées sur les sites des entreprises. " if maj else '')
+            + f'<a href="{r}fiches/calendrier/agenda.ics">Ajouter tout le calendrier à mon agenda (.ics)</a></p></div>'
+            + f'<div class="ev-tout">{blocs}{vide}<p class="carte ev-aucun" hidden>Aucun rendez-vous pour ce filtre.</p></div>'
+            + '<p class="gris petit">Heures de publication à l\'heure de la place de cotation. Le détachement est le jour où l\'action cote sans le dividende : '
+              'il faut détenir l\'action la veille au soir pour le toucher. Contenu pédagogique, pas un conseil en investissement.</p>')
+
+def apercu_calendrier(r, n=5):
+    ev = evenements()[:n]
+    if not ev: return ''
+    return (f'<section class="section" id="rendez-vous"><div class="sec-tete"><div><div class="surtitre">Calendrier</div><h2>LES PROCHAINS <em>RENDEZ-VOUS</em></h2>'
+            f'<p class="gris" style="margin:6px 0 0">Résultats, dividendes et assemblées générales, mis à jour chaque nuit</p></div></div>'
+            f'<ol class="ev-liste carte">{"".join(ligne_ev(r, e, court=True) for e in ev)}</ol>'
+            f'<p><a class="bouton" href="{r}fiches/calendrier/">Tout le calendrier →</a></p></section>')
+
+def ics():
+    """fichier .ics (agenda) de tous les rendez-vous, en journées entières"""
+    L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Actions Benefices//Calendrier//FR', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Actions Bénéfices · calendrier des publications']
+    for d, ty, nom, t, det, f, est in evenements():
+        j = date.fromisoformat(d); j2 = date.fromordinal(j.toordinal()+1)
+        L += ['BEGIN:VEVENT', f'UID:{t}-{ty}-{d}@actionsbenefices.com', f'DTSTAMP:{date.today():%Y%m%d}T000000Z', f'DTSTART;VALUE=DATE:{j:%Y%m%d}', f'DTEND;VALUE=DATE:{j2:%Y%m%d}',
+              f'SUMMARY:{nom} : {TYPES[ty]}{" (date estimée)" if est else ""}'.replace(',', '\\,'), f'DESCRIPTION:{det}'.replace(',', '\\,'), 'END:VEVENT']
+    return '\r\n'.join(L + ['END:VCALENDAR']) + '\r\n'
 
 # ---------- news ----------
 SIGLES = ('US', 'IA', 'PCE', 'PDG', 'CAC', 'S&P', 'BCE', 'ETF', 'EBITDA', 'FTC', 'ANT', 'GTA', 'DKK', 'TV')
@@ -390,7 +471,9 @@ def construire():
     if MARCHES: (SORTIE/'assets'/'data').mkdir(exist_ok=True); shutil.copy(_M, SORTIE/'assets'/'data'/'marches.json')
     page('/', SITE['nom'], "Comprendre la bourse sans jargon avec Mister Coin : fiches entreprises, News de la semaine, lexique et calculateurs. Contenu pédagogique.",
          lambda r: accueil_v2(r, NEWS, FICHES, VIDEOS, LEXIQUE, MARCHES, bandeau, phrase_), sans_lettre=True)
-    page('/fiches/', 'Fiches entreprises', "Les comptes des grandes entreprises remis à plat, en euros, sources en lien.", fiches, 'fiches/')
+    page('/fiches/', 'Fiches entreprises', "Les comptes des grandes entreprises remis à plat, dans la devise publiée par l'entreprise, sources en lien.", fiches, 'fiches/')
+    page('/fiches/calendrier/', 'Calendrier des publications', "Résultats, dividendes et assemblées générales des entreprises suivies par Actions Bénéfices, mis à jour chaque nuit.", calendrier, 'fiches/')
+    (SORTIE/'fiches'/'calendrier'/'agenda.ics').write_text(ics())
     # démonstrations d'idées (25/11), non référencées et hors plan du site
     from demo import demo, demo_suite
     _expr = json.load(open(ICI / 'assets' / 'img' / 'expr' / 'index.json'))

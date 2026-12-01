@@ -23,17 +23,21 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install jinja2==3.1.6 yfinance pandas
-      # cours Yahoo Finance pour le bandeau et le graphique ; si Yahoo ne répond pas, le site se construit sans
-      - name: Données de marché (Yahoo Finance)
+      # cours Yahoo Finance (bandeau, graphique) et calendrier des publications ; si Yahoo ne répond pas, on reprend le
+      # dernier relevé gardé sur la branche « donnees » (un seul commit, écrasé chaque nuit), et le site se construit quand même
+      - name: Données de marché et calendrier (Yahoo Finance)
         run: |
-          if python site/outils/marches.py; then
-            # dernier relevé gardé sur la branche « donnees » (un seul commit, écrasé chaque nuit)
-            cd site/donnees && git init -q -b donnees && git add marches.json \
-              && git -c user.name="actions_benefices" -c user.email="actions@github.com" commit -q -m "Relevé des marchés" \
+          mkdir -p site/donnees; neuf=0
+          if python site/outils/marches.py; then neuf=1; else echo "::warning::cours Yahoo indisponibles : relevé de la veille"; fi
+          if python site/outils/agenda.py; then neuf=1; else echo "::warning::calendrier Yahoo indisponible : relevé de la veille"; fi
+          git fetch -q origin donnees:refs/remotes/origin/donnees || true
+          for f in marches.json agenda.json; do
+            [ -s "site/donnees/$f" ] || git show "origin/donnees:$f" > "site/donnees/$f" 2>/dev/null || rm -f "site/donnees/$f"
+          done
+          if [ "$neuf" = 1 ]; then
+            cd site/donnees && git init -q -b donnees && git add -A . \
+              && git -c user.name="actions_benefices" -c user.email="actions@github.com" commit -q -m "Relevé des marchés et du calendrier" \
               && { git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" donnees || echo "::warning::sauvegarde du relevé sur la branche donnees impossible (sans effet sur le site)"; } ; rm -rf .git
-          else
-            echo "::warning::Yahoo Finance indisponible : on reprend le dernier relevé"
-            mkdir -p site/donnees && git fetch -q origin donnees && git show origin/donnees:marches.json > site/donnees/marches.json || rm -f site/donnees/marches.json
           fi
       - run: python site/build.py
       - uses: actions/upload-pages-artifact@v3

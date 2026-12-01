@@ -226,9 +226,22 @@ def calendrier(r):
             + f'<div class="pile" style="gap:12px">{filtres}<p class="gris petit" style="margin:0">'
             + (f"Dates relevées sur Yahoo Finance le {jj(maj[:10])}, assemblées générales relevées sur les sites des entreprises. " if maj else '')
             + f'<a href="{r}fiches/calendrier/agenda.ics">Ajouter tout le calendrier à mon agenda (.ics)</a></p></div>'
-            + f'<div class="ev-tout">{blocs}{vide}<p class="carte ev-aucun" hidden>Aucun rendez-vous pour ce filtre.</p></div>'
+            + vues_calendrier(r, ev)
+            + f'<div class="ev-tout" data-vue-bloc="liste">{blocs}{vide}<p class="carte ev-aucun" hidden>Aucun rendez-vous pour ce filtre.</p></div>'
             + '<p class="gris petit">Heures de publication à l\'heure de la place de cotation. Le détachement est le jour où l\'action cote sans le dividende : '
               'il faut détenir l\'action la veille au soir pour le toucher. Contenu pédagogique, pas un conseil en investissement.</p>')
+
+def vues_calendrier(r, ev):
+    """vues jour, mois et année (assets/js/calendrier.js) : les rendez-vous sont passés au navigateur en JSON"""
+    data = [{'d': d, 't': 'dividende' if ty in ('detachement', 'paiement') else ty, 'ty': ty, 'l': TYPES[ty], 'n': nom, 'x': det,
+             'f': f.META['slug'] if f else None, 'e': est} for d, ty, nom, t, det, f, est in ev]
+    vues = ''.join(f'<button type="button" data-vue="{k}" aria-pressed="{"true" if k == "mois" else "false"}">{n}</button>'
+                   for k, n in (('jour', 'Jour'), ('mois', 'Mois'), ('annee', 'Année'), ('liste', 'Liste')))
+    leg = ''.join(f'<span><i class="pt t-{k}"></i>{n}</span>' for k, n in (('resultats', 'Résultats'), ('dividende', 'Dividende'), ('ag', 'Assemblée générale')))
+    return (f'<div class="cal-barre"><div class="cal-vues" role="tablist" aria-label="Vue du calendrier">{vues}</div><div class="cal-legende">{leg}</div></div>'
+            f'<div class="cal-vue" data-vue-bloc="cal" aria-live="polite"></div>'
+            f'<script type="application/json" id="ev-data">{json.dumps(data, ensure_ascii=False)}</script>'
+            f'<script src="{r}assets/js/calendrier.js" defer></script>')
 
 def apercu_calendrier(r, n=5):
     ev = evenements()[:n]

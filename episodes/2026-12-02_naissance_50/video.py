@@ -65,7 +65,7 @@ DC, DP = 'classique_danse_parle_compte', 'classique_danse_parle_prudent'
 PLAN = [(0.0, [QU], 'voix'), (6.5, [EX], 'voix'),
         (T['enfant'], [IQ], 'voix'), (sh(25.45), [DC], 'voix'),
         (T['appart'], [EN], 'voix'),
-        (T['soir'], [CD], 'voix'),
+        (T['soir'], [EX], 'voix'),                                   # debout (compte_doigts est assis : il flottait au-dessus de la table)
         (T['robinet'], [CO], 'voix'),
         (T['fin'], [DP], 'voix')]
 class ParScene:

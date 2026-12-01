@@ -560,7 +560,8 @@ from bglass import tilt_quad
 _TPC = {}
 def tp_fast(cv, w, h, draw, cx, cy, mood='or', rx=.05, ry=0.0, bev=30):
     P = bev-10; W2, H2 = w+2*P, h+2*P; m = VE.MARGIN; Wb, Hb = W2+2*m, H2+2*m
-    quad = tilt_quad(cx, cy, W2, H2, ry=ry, rx=rx); key = (w, h, int(cx), int(cy), mood, round(rx, 3), round(ry, 3), bev); bk = int(_T*12)
+    quad = tilt_quad(cx, cy, W2, H2, ry=ry, rx=rx); key = (w, h, int(cx), int(cy), mood, round(rx, 3), round(ry, 3), bev)
+    bk = int(_T*(60 if bloc(_T)[2] == 'robinet' else 12))                   # robinet : la caméra avance vite, verre recalculé à chaque image (sinon fantôme du bocal)
     hit = _TPC.get(key)
     if hit is None or hit[0] != bk:
         base = np.asarray(cv.convert('RGB')).astype(np.float32)/255
@@ -744,10 +745,10 @@ def b_robinet(cv, c, t, k):
     t0 = T_['robinet']
     def d(kk, ww, hh):
         S.text(kk, "LA RENTE EN DIVIDENDES", ww/2, 56, 'xb', 32, S.ICE, 'c', .95*ent(t-t0, .3), 3)
-        if t > sh(53.64):
-            v = 74.71*inout((t-sh(53.9))/1.2)
-            S.text(kk, f"{num(v, 2)}{NB}€", ww/2-40, 170, 'k', 110, S.GD, 'c', ent(t-sh(53.64), .3))
-            S.text(kk, "/mois", ww/2+250, 190, 'xb', 40, S.GD, 'c', ent(t-sh(53.9), .3))
+        if t > sh(53.75):
+            v = 74.71*inout((t-sh(53.75))/1.2)
+            S.text(kk, f"{num(v, 2)}{NB}€", ww/2-40, 170, 'k', 110, S.GD, 'c', ent(t-sh(53.75), .25))
+            S.text(kk, "/mois", ww/2+250, 190, 'xb', 40, S.GD, 'c', ent(t-sh(53.75), .25))
             S.text(kk, f"58{NB}212{NB}€ nets × 1,54{NB}% ÷ 12", ww/2, 268, 'sb', 30, WHITE, 'c', .9*ent(t-sh(55.0), .3))
             S.text(kk, f"rendement en dividendes de l'indice (MSCI, 30/10/2026)", ww/2, 312, 'sb', 22, S.ICE, 'c', .7*ent(t-sh(55.0), .3))
         if t > sh(57.85): S.text(kk, f"Un sacré départ", ww/2, hh-46, 'xb', 40, 'FFE27A', 'c', ent(t-sh(57.85), .3))

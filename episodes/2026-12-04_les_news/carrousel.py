@@ -129,8 +129,10 @@ def s_buffett1(cv, c):
     rows = [("GAIN ANNUEL MOYEN, 1965-2025", f"19,7{P}", f"S&P{NB}500{NB}: 10,5{P}", None, GR),
             ("GAIN TOTAL, 1964-2025", f"+6{NB}099{NB}294{P}", f"S&P{NB}500{NB}: +46{NB}061{P}", None, GR),
             ("SA FORTUNE", md(160), "160 Md$ (Bloomberg), promise aux œuvres", None, GD)]
-    sujet(cv, c, 1, 1, "WARREN BUFFETT", "L'ORACLE S'EST ÉTEINT", TXT['b1_fait'], rows, 'or', TXT['b1_lect'],
-          'site_trophee', "Une légende|de la bourse.", tsize=72, emo='🕊️', ch='auto')
+    b0 = _lib.bulle_pres; _lib.bulle_pres = lambda *a, **k: None            # diapo d'hommage : Mister Coin sobre, souriant, sans bulle (retour du 03/12)
+    try: sujet(cv, c, 1, 1, "WARREN BUFFETT", "L'ORACLE S'EST ÉTEINT", TXT['b1_fait'], rows, 'or', TXT['b1_lect'],
+               'assis', "", tsize=72, emo='🕊️', ch='auto')
+    finally: _lib.bulle_pres = b0
     h = hauteur(TXT['b1_fait']); kh = len(rows)*100+30; ky = 392+h+GAP+kh/2
     brk_pill(cv, 540+430-40-165, ky-kh/2+15+(kh-30)/len(rows)/2-19, 330)
 def s_buffett2(cv, c):

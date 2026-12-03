@@ -17,6 +17,7 @@ Ce fichier garde l'essentiel de ce que Nicolas a validé, refusé ou corrigé, p
 - Panneaux et compteurs : apparition et disparition en fondu, jamais d'un coup.
 
 ## Mise en scène et motion design
+- Diapo d'hommage (mort de Buffett, 03/12) : Mister Coin sobre, simplement souriant (pose `assis`), sans bulle ; la pose trophée et une bulle enjouée ont été jugées déplacées.
 - Lumière de Mister Coin identique en l'air et au sol (27/11, saut à 37 s) : pendant un saut, `integrer(..., sol=…)` garde teinte, lueur, light wrap et liseré ; seuls flaque, reflet et ombre de contact s'effacent avec la hauteur.
 - Première couverture du patrimoine par âge refusée (27/11) : couloir trop sombre, décor illisible, gros plan trop grand. Fond où l'objet du fil rouge se reconnaît, Mister Coin à 78 % de la largeur (`couverture.py`, variable TAILLE).
 - Mister Coin qui flotte (27/11, maquettes de la toise) : refusé. Les semelles sont verrouillées sur la surface suivie à chaque image (`coin_integration.poser_au_sol`), même quand le clip le fait rebondir ; il ne quitte le sol que pour un vrai saut, avec une ombre sur la surface d'arrivée. Vérifier les pieds en gros plan sur les maquettes avant de les envoyer.

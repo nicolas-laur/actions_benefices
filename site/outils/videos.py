@@ -3,10 +3,11 @@ from PIL import Image
 E = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')) + '/episodes'; O = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'assets', 'videos')); os.makedirs(O, exist_ok=True)
 # (date, titre, type, id TikTok, chemin Instagram, image de couverture)
 V = [
- ('2026-12-02', 'Et si tes parents avaient placé 50 € par mois depuis ta naissance ?', 'Vidéo', None, 'reel/Dgb-mvJRA8Q', '2026-12-02_naissance_50/couverture.png'),
- ('2026-12-01', "Fiche entreprise n°9 : que vaut McDonald's ?", 'Carrousel', None, 'p/DgabLQJkfrr', '2026-11-29_fiche_mcdonalds/out/instagram_1.png'),
- ("2026-12-01", "McDonald's, un empire immobilier", 'Vidéo', None, 'reel/DgZY-jKx3eX', '2026-12-01_mcdonalds_immobilier/couverture.png'),
- ('2026-11-30', 'Tu choisis tes actions comme à la roulette ?', 'Vidéo', None, 'reel/DgX5BOphPG7', '2026-11-30_roulette/couverture.png'),
+ ('2026-12-03', 'Fiche entreprise n°3 : que vaut Cisco ?', 'Carrousel', '7715019107988507937', None, '2026-11-25_fiche_cisco/out/instagram_1.png'),
+ ('2026-12-02', 'Et si tes parents avaient placé 50 € par mois depuis ta naissance ?', 'Vidéo', '7714600922378145063', 'reel/Dgb-mvJRA8Q', '2026-12-02_naissance_50/couverture.png'),
+ ('2026-12-01', "Fiche entreprise n°9 : que vaut McDonald's ?", 'Carrousel', '7714376336961326375', 'p/DgabLQJkfrr', '2026-11-29_fiche_mcdonalds/out/instagram_1.png'),
+ ("2026-12-01", "McDonald's, un empire immobilier", 'Vidéo', '7714227833798659367', 'reel/DgZY-jKx3eX', '2026-12-01_mcdonalds_immobilier/couverture.png'),
+ ('2026-11-30', 'Tu choisis tes actions comme à la roulette ?', 'Vidéo', '7713992452218293537', 'reel/DgX5BOphPG7', '2026-11-30_roulette/couverture.png'),
  ('2026-11-29', 'Fiche entreprise n°8 : que vaut TotalEnergies ?', 'Carrousel', '7713517566131588391', 'p/DgUd2JUEVsp', '2026-11-29_fiche_totalenergies/out/instagram_1.png'),
  ('2026-11-28', "Les Français de ton âge ont combien d'argent ?", 'Vidéo', '7713135115018308903', 'reel/DgRzx1iR4_4', '2026-11-28_patrimoine_age/couverture.png'),
  ('2026-11-27', 'Les News : le patron de Nvidia est de retour', 'Carrousel', '7712761465303846177', 'p/DgPNycAkdEv', '2026-11-27_les_news/out/instagram_1.png'),

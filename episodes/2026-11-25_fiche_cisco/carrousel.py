@@ -6,9 +6,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from carrousel import *
 
 # ---------- paramètres du jour (seul bloc à changer pour mettre la fiche à jour ; voir sources.md, section 0) ----------
-JOUR = "24/11"                    # date de clôture retenue
-R = 1.0963                        # taux de référence BCE du même jour : 1 € = R $
-P = 93.99                         # clôture CSCO ($)
+JOUR = "02/12"                    # date de clôture retenue (mise à jour du 03/12)
+R = 1.0856                        # taux de référence BCE du même jour : 1 € = R $
+P = 101.44                        # clôture CSCO ($)
 RECORD = 130.00                   # record de clôture des 12 derniers mois (04/06/2026)
 NA = 3942.448184                  # actions en circulation (M), page de garde du 10-Q, 12/11/2026
 BPA_12M = 3.75                    # BPA dilué des 12 derniers mois ($)
@@ -175,7 +175,7 @@ def s_div(cv, c):
     rangee(c, 795, [('ok', "15 hausses d'affilée", "0,42 $", "par trimestre"), ('neutre', "Rendement ("+JOUR+")", fmt(DIV/P*100, 1)+NB+"%", "1,68 $ par an")])
     rangee(c, 901, [('ok', "Distribution", fmt(DIV/BPA_12M*100, 0)+NB+"%", "du bénéfice"), ('neutre', "Prochain versement", "20/01", "détachement le 04/01")])
     pied(cv, c, "Cisco relève son dividende chaque année depuis 2012 : +48 % depuis 2017. Il reste moins de la moitié de son bénéfice, "
-         "le reste part surtout en rachats d'actions. Action américaine : compte-titres, pas de PEA.", 'etoiles', "15 hausses|d'affilée !", 1030)
+         "le reste part surtout en rachats d'actions. Action américaine : compte-titres, pas de PEA.", 'site_trophee', "15 hausses|d'affilée !", 1030)
 
 # ---------- 8. face à ses rivaux ----------
 def s_rivaux(cv, c):
@@ -192,7 +192,7 @@ def s_rivaux(cv, c):
     src(c, "Sources : résultats publiés. Derniers trimestres clos fin octobre (Cisco), fin septembre (Arista), fin juillet (HPE).", 995)
     src(c, "HPE (serveurs, stockage, réseau) a racheté Juniper en 2025.", 1019)
     pied(cv, c, "Arista, spécialiste des réseaux de centres de données, grandit plus vite et garde 40 € pour 100 € de ventes. "
-         "Cisco reste le géant : six fois les ventes d'Arista.", 'haussement', "Arista court|plus vite !", 1050)
+         "Cisco reste le géant : six fois les ventes d'Arista.", 'site_longue_vue', "Arista court|plus vite !", 1050)
 
 # ---------- 9. ce qu'il faut surveiller ----------
 def s_fin(cv, c):

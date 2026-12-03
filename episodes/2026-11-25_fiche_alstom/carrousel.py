@@ -6,14 +6,14 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from carrousel import *
 
 # ---------- paramètres du jour (seul bloc à changer pour mettre la fiche à jour ; voir sources.md, section 0) ----------
-JOUR = "24/11"                    # date de clôture retenue
-P = 8.648                         # clôture ALO (€), Euronext Paris
-P_MOIS = 15.915                   # clôture du 22/10/2026 (un mois plus tôt)
+JOUR = "02/12"                    # date de clôture retenue (mise à jour du 03/12)
+P = 9.190                         # clôture ALO (€), Euronext Paris
+P_DEBUT = 25.17                   # clôture du 31/12/2025 implicite : 9,19 / (1 − 63,49 %) (Zonebourse)
 NA = 462.616024                   # actions (M), ABC Bourse
 def e(x): return x                # montants déjà en euros
 def md(x, d=1): return fmt(x, d)+NB+'Md€'
 CAP = NA*P/1000                   # capitalisation (Md€)
-CHUTE = round((P/P_MOIS-1)*100)   # variation sur un mois (%)
+CHUTE = round((P/P_DEBUT-1)*100)  # variation depuis le 1er janvier (%)
 def rangee(c, y, items, h=90, x0=40, x1=1040, gap=16):
     """rangée de tuiles de même largeur, alignée sur les bords des cartes principales (40 → 1040), au-dessus de y = 1000 (retour du 21/11)"""
     n = len(items); w = (x1-x0-gap*(n-1))/n; assert y+h <= 1000, (y, h)
@@ -41,8 +41,8 @@ def s_cover(cv, c):
     text(c, "QUE VAUT", 540, 470, 'k', 128, CL_INK, 'c'); text(c, "ALSTOM ?", 540, 600, 'k', 128, CL_GOLD, 'c')
     carte(c, 90, 700, 900, 300)
     text(c, "111 Md€ de commandes", 540, 772, 'k', 62, CL_GREEN, 'c')
-    text(c, "et pourtant "+fmt(CHUTE, 0).replace("-", "−")+NB+"% en un mois", 540, 846, 'k', 46, CL_RED, 'c')
-    text(c, "Au plus bas depuis 5 ans.", 540, 914, 'sb', 27, CL_GREY, 'c')
+    text(c, "et pourtant "+fmt(CHUTE, 0).replace("-", "−")+NB+"% depuis janvier", 540, 846, 'k', 46, CL_RED, 'c')
+    text(c, "Plus bas depuis 5 ans touché fin novembre (8,27 €).", 540, 914, 'sb', 27, CL_GREY, 'c')
     text(c, "Que disent vraiment ses comptes ?", 540, 952, 'sb', 27, CL_GREY, 'c')
     for j, (pc, t) in enumerate([('trending-up', 'Croissance'), ('alert-outline', 'La perte'), ('bank', 'Solidité'), ('account-group-outline', 'Rivaux')]):
         x = 180+j*240; picto(cv, pc, x, 1080, 54, CL_TEAL); text(c, t, x, 1135, 'xb', 24, CL_INK, 'c')
@@ -143,7 +143,7 @@ def s_solid(cv, c):
         text(c, l, 80, 855+j*40, 'sb', 23, CL_GREY, 'l')
     src(c, "Source : Alstom, résultats du 17/11/2026 ; note confirmée par Moody's le 09/11/2026.", 1000)
     pied(cv, c, "Alstom brûle du cash : 1,2 Md€ en six mois. Sa dette reste modeste, mais il veut la réduire de 2 Md€ "
-         "pour garder sa note, quitte à vendre des activités ou à lever de l'argent auprès des actionnaires.", 'haussement', "Il faut|du cash !", 1030)
+         "pour garder sa note, quitte à vendre des activités ou à lever de l'argent auprès des actionnaires.", 'site_tirelire', "Il faut|du cash !", 1030)
 
 # ---------- 7. dividende ----------
 DV = [0.25, 0.25, 0.25, 0, 0, 0]
@@ -164,13 +164,13 @@ def s_rivaux(cv, c):
     xs = [207, 540, 873]
     for x, (kk, w) in zip(xs, [('ALO', 210), ('SIE', 220), ('SRAIL', 240)]): logo_plein(cv, kk, x-w/2, 408, w)
     text(c, "CARNET DE COMMANDES (MD€)", 80, 470, 'xb', 21, CL_GREY, 'l', 1, 3)
-    graphique(c, ["", "", ""], [111, 65, 36.3], 40, 1040, 700, 530, couleur=CL_GOLD, fmt_b=lambda v: fmt(v, 0), bw=150)
+    graphique(c, ["", "", ""], [111, 65, 33.3/0.9223], 40, 1040, 700, 530, couleur=CL_GOLD, fmt_b=lambda v: fmt(v, 0), bw=150)
     for lab, vals, cols_, y in [("CROISSANCE DES VENTES", ["+3" + NB + "%", "+4" + NB + "%", "+40" + NB + "%"], [CL_GREEN]*3, 765),
                                 ("MARGE D'EXPLOITATION", ["−4,2" + NB + "%", "8,5" + NB + "%", "4,0" + NB + "%"], [CL_RED, CL_INK, CL_INK], 865)]:
         text(c, lab, 80, y, 'xb', 21, CL_GREY, 'l', 1, 3)
         for x, vv, cc in zip(xs, vals, cols_): text(c, vv, x, y+48, 'k', 40, cc, 'c')
     src(c, "Alstom : semestre avril-sept. 2026 ; Siemens Mobility : exercice clos le 30/09/2026 ; Stadler : 1er semestre 2026.", 995)
-    src(c, "Stadler : 33,3 Md CHF convertis au taux BCE du 24/11 (1 € = 0,9183 CHF).", 1019)
+    src(c, "Stadler : 33,3 Md CHF convertis au taux BCE du 02/12 (1 € = 0,9223 CHF).", 1019)
     pied(cv, c, "Alstom a le plus gros carnet de commandes des trois, mais c'est le seul des trois à perdre de l'argent ce semestre. "
          "Siemens Mobility gagne 8,50 € pour 100 € de ventes.", 'site_longue_vue', "Les voisins|s'en sortent", 1050)
 
@@ -179,7 +179,7 @@ def s_fin(cv, c):
     titre_clair(c, "CE QU'IL FAUT", "SURVEILLER", None)
     carte(c, 40, 320, 1000, 420)
     for j, (pc, t, s_) in enumerate([('alert-outline', "Les décisions d'ici fin 2026", "Organisation, ventes d'activités, levée d'argent ?"),
-                                     ('calendar-month-outline', "Le 19 janvier", "Commandes et ventes du trimestre octobre-décembre."),
+                                     ('calendar-month-outline', "Le 19 janvier", "Commandes du trimestre, dont 1,2 Md€ signés le 23/11."),
                                      ('train', "Le 12 mai", "Résultats annuels : objectif de marge d'environ 1 %.")]):
         y = 400+j*120; picto(cv, pc, 110, y+6, 50, CL_TEAL); text(c, t, 160, y-10, 'xb', 31, CL_INK, 'l'); text(c, s_, 160, y+30, 'sb', 24, CL_GREY, 'l')
     text(c, "Et toi, tu regardes d'abord", 540, 810, 'k', 46, CL_INK, 'c'); text(c, "le carnet ou la marge ?", 540, 868, 'k', 46, CL_GOLD, 'c')

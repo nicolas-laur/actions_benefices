@@ -1,4 +1,13 @@
-# Sources : Fiche entreprise n°3, Cisco (chiffres arrêtés à la clôture du mardi 24/11/2026)
+# Sources : Fiche entreprise n°3, Cisco (chiffres arrêtés à la clôture du mercredi 02/12/2026, mise à jour du 03/12 ; version initiale du 24/11)
+
+## Mise à jour du 03/12/2026 (remplace les lignes de cours, de conversion et de ratios ci-dessous)
+- [OK] Clôture CSCO du 02/12/2026 : 101,44 $ (page cours de Cisco, investor.cisco.com ; MarketScreener 101,44 $). https://investor.cisco.com/stock-info/stock-quote/default.aspx
+- [OK] Taux BCE du 02/12/2026 : 1 € = 1,0856 $ (Banque de France). https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-de-change-parites-quotidiennes-2026-12-02 . Tous les montants en euros de la fiche sont recalculés à ce taux.
+- [OK, calcul] Cours en euros : 101,44 / 1,0856 = 93,44 €. Capitalisation : 101,44 × 3 942,4 M = 399,9 Md$ = 368,4 Md€. Variation depuis le record du 04/06 : 101,44 / 130,00 − 1 = −22,0 %, affiché « −22 % ». PER : 101,44 / 3,75 = 27,1. Rendement : 1,68 / 101,44 = 1,7 %.
+- [RECOUPÉ] Dividende de 0,42 $ : détachement le 04/01/2027, versement le 20/01/2027 (MarketScreener : détachement le 4 janvier).
+- Pas de nouvelle publication de résultats depuis le 12/11/2026 ; suppression de 182 postes révélée le 02/12 (Barchart), sans effet sur les chiffres de la fiche.
+- Poses : `etoiles` et `haussement` (mains coupées, retours du 28/11) remplacées par `site_trophee` (diapo 7) et `site_longue_vue` (diapo 8).
+
 
 Fiche produite le 25/11/2026, publiée quand Nicolas le souhaite (à revérifier si publication après le 09/12/2026).
 Conversion : taux de référence BCE du 24/11/2026, 1 € = 1,0963 $ (tableau des parités quotidiennes de la Banque de France, qui reprend la BCE). https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-de-change-parites-quotidiennes-2026-11-24

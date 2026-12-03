@@ -1,4 +1,14 @@
-# Sources : Fiche entreprise n°5, Alstom (chiffres arrêtés à la clôture du mardi 24/11/2026)
+# Sources : Fiche entreprise n°5, Alstom (chiffres arrêtés à la clôture du mercredi 02/12/2026, mise à jour du 03/12 ; version initiale du 24/11)
+
+## Mise à jour du 03/12/2026 (remplace les lignes de cours, de conversion et de variation ci-dessous)
+- [RECOUPÉ] Clôture ALO du 02/12/2026 : 9,190 € (+0,70 %). Zonebourse ; Euronext (clôture du 01/12 : 9,126 €). https://www.zonebourse.com/cours/action/ALSTOM-4607/
+- [RECOUPÉ] Variation depuis le 1er janvier : −63,49 % (Zonebourse) ; cours du 31/12/2025 implicite : 9,19 / 0,3651 = 25,17 € (cohérent avec 27,02 € le 20/01/2026, Boursorama). Affiché « −63 % depuis janvier ». L'ancienne accroche « −46 % en un mois » n'est plus vraie (−21 % sur un mois au 02/12).
+- [RECOUPÉ] Plus bas de 5 ans : 8,27 € fin novembre (Idéal Investisseur). https://www.ideal-investisseur.fr/actions-b/laction-alstom-enfonce-son-plus-bas-de-cinq-ans-a-827-rsi-a-16/30197.html
+- [OK, calcul] Capitalisation : 9,19 × 462,6 M = 4,25 Md€ (ABC Bourse : 4 202 M€ à 9,084 €).
+- [OK] Nouvelle commande d'environ 1,2 Md€ d'un client d'Europe occidentale, annoncée le 23/11/2026 et enregistrée au 3e trimestre 2026/27 (communiqué Alstom, ABC Bourse). Le carnet de 111 Md€ reste celui du 30/09/2026.
+- [OK] Taux BCE du 02/12/2026 : 1 € = 0,9223 CHF ; carnet de Stadler : 33,3 / 0,9223 = 36,1 Md€.
+- Pose `haussement` (mains coupées, retours du 28/11) remplacée par `site_tirelire` (diapo 6).
+
 
 Fiche produite le 25/11/2026, publiée quand Nicolas le souhaite. À revérifier après les décisions attendues d'ici fin 2026 (organisation, désendettement) et la publication du 19/01/2027.
 Montants en euros (aucune conversion), sauf Stadler (CHF, taux BCE du 24/11/2026 : 1 € = 0,9183 CHF, Banque de France). https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-de-change-parites-quotidiennes-2026-11-24

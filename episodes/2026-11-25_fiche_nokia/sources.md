@@ -1,4 +1,14 @@
-# Sources : Fiche entreprise n°6, Nokia (chiffres arrêtés à la clôture du mardi 24/11/2026)
+# Sources : Fiche entreprise n°6, Nokia (chiffres arrêtés à la clôture du mercredi 02/12/2026, mise à jour du 03/12 ; version initiale du 24/11)
+
+## Mise à jour du 03/12/2026 (remplace les lignes de cours, de conversion et de ratios ci-dessous)
+- [RECOUPÉ] Clôture NOKIA (Nasdaq Helsinki) du 02/12/2026 : 7,330 € (−1,80 %). Investing.com, Yahoo Finance (NOKIA.HE, capitalisation 41,48 Md€). https://www.investing.com/equities/nokia-finland-historical-data
+- [OK] Actions autodétenues après le transfert du 09/11/2026 : 80 314 659 (communiqué Nokia) ; en circulation : 5 742 239 696 − 80 314 659 = 5 661,9 M. https://www.nokia.com/newsroom/changes-in-nokia-corporations-own-shares-895250/
+- [OK, calcul] Capitalisation : 7,33 × 5 661,9 M = 41,5 Md€. Variation depuis le record de clôture du 03/06 : 7,330 / 14,805 − 1 = −50,5 %, affiché « −50 % ». PER : 7,33 / 0,1397 = 52,5 (bénéfice des 12 derniers mois de 782 M€ inchangé). Rendement : 0,14 / 7,33 = 1,9 %.
+- [OK] Taux BCE du 02/12/2026 : 1 € = 11,2280 SEK ; 1 € = 1,0856 $. Ericsson : 59,478 / 11,228 = 5,30 Md€ ; Cisco : 18,517 / 1,0856 = 17,06 Md€.
+- [RECOUPÉ] Résultats du 4e trimestre et de l'année 2026 prévus le 28/01/2027 (Benzinga, Ad-hoc News d'après le communiqué du 01/12/2026).
+- Nvidia : pas de nouveau relevé 13F depuis celui du 16/11 (72,9 M d'actions au 30/09).
+- Pose `etoiles` (mains coupées, retours du 28/11) remplacée par `reflechit` (diapo 7).
+
 
 Fiche produite le 25/11/2026, publiée quand Nicolas le souhaite. À revérifier après les résultats annuels 2026 (début 2027) et le prochain relevé 13F de Nvidia.
 Montants en euros (Nokia publie en euros), sauf Ericsson (SEK) et Cisco (USD), convertis au taux BCE du 24/11/2026 : 1 € = 11,2210 SEK ; 1 € = 1,0963 USD (Banque de France). https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-de-change-parites-quotidiennes-2026-11-24

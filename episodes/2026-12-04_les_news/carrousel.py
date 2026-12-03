@@ -162,7 +162,7 @@ def s_petrole(cv, c):
     sujet(cv, c, 5, 5, "PÉTROLE", "TENSION À ORMUZ", TXT['pet_fait'],
           [("BRENT, MARDI 1/12", e2(94.79), f"le baril (94,79{NB}$), +4,81{P}", None, OR),
            ("SUR LE MOIS DE NOVEMBRE", f"−19{P}", "environ, avant ce rebond", None, RD)],
-          'orange', TXT['pet_lect'], 'inquiet', "À suivre|de près…", tsize=86, emo='🛢️', ch='auto')
+          'orange', TXT['pet_lect'], 'inquiet', "À suivre|de près…", tsize=86, emo='🛢️', ch=270)   # taille fixe : les pieds restent sur les rochers de la falaise
 def s_ws(cv, c):
     sujet(cv, c, 6, 6, "WALL STREET", "LE DOW ENCHAÎNE", TXT['ws_fait'],
           [("DOW JONES, MERCREDI 2/12", f"51{NB}257,32", "points", f"+0,63{P}", GR),

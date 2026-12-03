@@ -67,6 +67,7 @@ def s_cover(cv, c):
     text(c, "SEMAINE DU 30 NOVEMBRE AU 3 DÉCEMBRE 2026", 540, 236, 'sb', 26, ICE, 'c', .85, 4)
     glow_text(cv, "LES NEWS", 540, 345, 150, top='FFFFFF', bottom='FFE3A0', glow='FFB020', ga=.7, reflect=False)
     polaroid(cv, 290, 640, w=310, rot=-4)
+    tp(cv, 440, 290, lambda k, w, h: None, 705, 650, 'or', rx=.06, frost=14, dim=.5)   # plaque de verre : le titre et la ligne d'info ne passent pas sur les branches du décor
     for j, l in enumerate(["WARREN BUFFETT", "NOUS A QUITTÉS"]):
         glow_text(cv, l, 705, 560+j*78, 54, top='FFFFFF', bottom='FFE3A0', glow='FFB020', ga=.55, reflect=False)
     text(c, "L'« oracle d'Omaha » est mort", 705, 705, 'sb', 27, ICE, 'c', .9)
@@ -191,6 +192,7 @@ def s_fin(cv, c):
     glow_text(cv, "ET TOI,", 540, 300, 110, top='FFFFFF', bottom='CFF4FF', glow='35D6FF', ga=.5, reflect=False)
     for j, l in enumerate(["QUELLE LEÇON", "DE BUFFETT", "TE MARQUE", "LE PLUS ?"]):
         glow_text(cv, l, 540, 410+j*88, 80, top='FFFFFF', bottom='FFE3A0', glow='FFB020', ga=.7, reflect=False)
+    tp(cv, 440, 120, lambda k, w, h: None, 540, 795, 'bleu', rx=.12, frost=14, dim=.5)
     text(c, "Dis-le en commentaire", 540, 770, 'sb', 34, ICE, 'c', .85); put_emoji(cv, '👇', 540, 822, 46)
     gpill(c, "ENREGISTRE-LE POUR LA SEMAINE PROCHAINE", 540, 900, GD, 30); put_emoji(cv, '📌', 540+375, 895, 40)
     bloc_abonne(cv, c, 1090); coin(cv, 'salut_chapeau', 540, 1450, 240); mention_pedago(c)

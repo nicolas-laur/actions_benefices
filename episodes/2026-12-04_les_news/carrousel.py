@@ -24,15 +24,15 @@ def kpi_logos(cv, rows, cx, cy, mood, w=860, h=380):
 _lib.kpi = kpi_logos
 
 # ======================= DONNÉES (sources.md) =======================
-R = 1.0856          # taux de référence BCE du 02/12/2026 (1 € = 1,0856 $), à remplacer par celui du 03/12
+R = 1.0827          # taux de référence BCE du jeudi 03/12/2026 (1 € = 1,0827 $)
 def eur(usd): return usd/R
 def e2(usd): return f"{fmt(eur(usd), 2)}{NB}€"
 def md(usd, d=1): return f"{fmt(eur(usd), d)}{NB}Md€"
 P = NB+'%'
 # Paris (clôtures)
-CAC_27 = None       # clôture du vendredi 27/11 : à confirmer (≈ 8 155,8 d'après la clôture du 30/11 et sa variation)
+CAC_27 = 8156.09    # clôture du vendredi 27/11 (Idéal Investisseur, MoneyVox)
 CAC_02 = 8359.09
-CAC_03 = None       # clôture du jeudi 3/12 : ce soir
+CAC_03 = 8365.59    # clôture du jeudi 3/12 (ABC Bourse, BFM Bourse)
 def cac_sem():
     fin = CAC_03 or CAC_02
     return (sgn_pct(fin/CAC_27-1), f"du 27/11 au {'3/12' if CAC_03 else '2/12'}, hors dividendes") if CAC_27 else ("…", "clôture du 27/11 à confirmer")
@@ -40,7 +40,7 @@ def sgn_pct(x, d=2): return f"{'+' if x >= 0 else '−'}{fmt(abs(x)*100, d)}{P}"
 # ====================================================================
 
 TOP = [("🕊️", "Warren Buffett s'en va à 96 ans"), ("AIR", "Paris : l'aéronautique décolle"), ("EU", "Zone euro : l'inflation recule"),
-       ("🛢️", "Pétrole : tension à Ormuz"), ("US", "Wall Street : le Dow enchaîne"), ("NVDA", "Nvidia : Huang face au Congrès"),
+       ("🛢️", "Pétrole : tension à Ormuz"), ("US", "Wall Street : le Dow s'arrête à 7"), ("NVDA", "Nvidia : Huang face au Congrès"),
        ("CRM", "Salesforce : bon trimestre, action en chute"), ("🛍️", "Cyber Monday : record d'achats en ligne")]
 def puce(cv, key, cx, cy, size):
     if key in LOGOS: logo(cv, key, cx, cy, size)
@@ -86,17 +86,17 @@ TXT = {
  'b1_fait': f"Warren Buffett est mort mardi 1er décembre, à 96{NB}ans. En 61{NB}ans, il a fait d'une filature textile en difficulté un géant valant 1{NB}200{NB}Md$ ({md(1200, 0)}).",
  'b1_lect': f"Environ 9{NB}points d'écart par an pendant 61{NB}ans{NB}: au bout, 132{NB}fois plus. C'est la force des intérêts composés.",
  'b2_b9': f"Pour qui sait analyser les entreprises, Buffett défendait de concentrer ses choix. Pour qui ne sait pas, il conseillait le fonds indiciel (lettre de 1993).",
- 'aer_fait': f"Mercredi, le CAC 40 signe sa plus forte hausse depuis le 4{NB}novembre, porté par Airbus{NB}: 83 à 90{NB}avions livrés en novembre, selon Cirium et La Tribune.",
+ 'aer_fait': f"Mercredi, le CAC 40 signe sa plus forte hausse depuis le 4{NB}novembre, porté par Airbus{NB}: environ 90{NB}avions livrés en novembre selon La Tribune, plus qu'attendu.",
  'aer_lect': f"Le marché anticipe{NB}: l'action monte dès que l'objectif annuel redevient crédible, avant même qu'il soit atteint.",
  'inf_fait': f"Les prix montent de 3,7{P} sur un an en novembre, contre 4,0{P} en octobre. La BCE devrait pourtant relever encore ses taux le 17{NB}décembre.",
  'inf_lect': f"Taux réel = taux du placement moins inflation{NB}: 1,7{P} − 3,2{P}, le Livret A perd environ 1,5{NB}point de pouvoir d'achat.",
- 'pet_fait': f"Mardi, le Brent bondit de 4,81{P}{NB}: les Gardiens de la révolution iraniens affirment que deux pétroliers ont heurté des mines en quittant le détroit d'Ormuz.",
+ 'pet_fait': f"Mardi, le Brent bondit de 4,81{P}{NB}: les Gardiens de la révolution iraniens affirment que deux pétroliers ont heurté des mines à Ormuz. Jeudi, il retombe avec la hausse des stocks américains.",
  'pet_lect': f"Quand une route clé du pétrole est menacée, le marché ajoute au prix du baril une «{NB}prime de risque{NB}».",
- 'ws_fait': f"Mercredi, le Dow Jones signe sa 7e{NB}hausse d'affilée, sa plus longue série depuis mai 2025. L'argent quitte la tech pour la santé.",
+ 'ws_fait': f"Mercredi, le Dow Jones signe sa 7e{NB}hausse d'affilée, sa plus longue série depuis mai 2025. Jeudi, la série s'arrête, pendant que la tech repart.",
  'ws_lect': f"Rotation sectorielle{NB}: quand l'argent change de secteur, un indice peut monter pendant qu'un autre baisse.",
- 'nv_fait': f"Après près de 12{NB}heures d'audition à huis clos mardi, Jensen Huang reconnaît sous serment que des puces Nvidia ont été détournées vers la Chine.",
+ 'nv_fait': f"Jeudi, devant le Sénat, Jensen Huang reconnaît que des ordinateurs équipés de puces Nvidia passent en contrebande vers la Chine, tout en niant toute vente en connaissance de cause.",
  'nv_lect': f"Risque réglementaire{NB}: une enquête politique peut peser sur une action autant que ses résultats.",
- 'crm_fait': f"Mercredi soir, Salesforce annonce un chiffre d'affaires de 11,6{NB}Md$ ({md(11.6)}), au-dessus des attentes. Mais sa prévision pour le trimestre en cours déçoit.",
+ 'crm_fait': f"Mercredi soir, Salesforce annonce un chiffre d'affaires de 11,63{NB}Md$ ({md(11.63, 2)}), au-dessus des attentes. Mais sa prévision pour le trimestre en cours déçoit.",
  'crm_lect': f"Une action regarde devant{NB}: une prévision décevante pèse plus qu'un bon trimestre déjà passé.",
  'cm_fait': f"Les Américains ont dépensé 15,6{NB}Md$ en ligne lundi ({md(15.6)}){NB}: jamais une seule journée n'avait fait autant, selon Adobe.",
  'cm_lect': f"Malgré des taux en hausse, le consommateur américain continue de dépenser{NB}: un chiffre que les distributeurs suivent de près.",
@@ -149,7 +149,7 @@ def s_aero(cv, c):
           [("CAC 40, MERCREDI 2/12", f"+1,72{P}", f"{fmt(CAC_02, 2)}{NB}pts", None, GR),
            ("CAC 40, SUR LA SEMAINE", sem, sem_sub, None, GD),
            ("AIRBUS, MERCREDI 2/12", f"+6,4{P}", f"202,60{NB}€, en tête du CAC 40", None, GR, 'AIR'),
-           ("SAFRAN RACHÈTE THEON", f"47{NB}€", f"par action, prime de 62{P}", None, GD, 'SAF')],
+           ("SAFRAN VEUT RACHETER THEON", f"47{NB}€", f"par action proposés (Theon{NB}: +43,4{P})", None, GD, 'SAF')],
           'bleu', TXT['aer_lect'], 'site_saut_joie', "Décollage|immédiat !", glow='35D6FF', tsize=84, emo='FR', ch='auto')
 def s_inflation(cv, c):
     sujet(cv, c, 4, 4, "ZONE EURO", "L'INFLATION RECULE", TXT['inf_fait'],
@@ -161,26 +161,27 @@ def s_inflation(cv, c):
 def s_petrole(cv, c):
     sujet(cv, c, 5, 5, "PÉTROLE", "TENSION À ORMUZ", TXT['pet_fait'],
           [("BRENT, MARDI 1/12", e2(94.79), f"le baril (94,79{NB}$), +4,81{P}", None, OR),
+           ("BRENT, JEUDI 3/12", e2(92.94), f"le baril (92,94{NB}$), −2,51{P}", None, GR),
            ("SUR LE MOIS DE NOVEMBRE", f"−19{P}", "environ, avant ce rebond", None, RD)],
-          'orange', TXT['pet_lect'], 'inquiet', "À suivre|de près…", tsize=86, emo='🛢️', ch=270)   # taille fixe : les pieds restent sur les rochers de la falaise
+          'orange', TXT['pet_lect'], 'inquiet', "À suivre|de près…", tsize=86, emo='🛢️', ch=250)   # taille fixe : les pieds restent sur les rochers de la falaise
 def s_ws(cv, c):
-    sujet(cv, c, 6, 6, "WALL STREET", "LE DOW ENCHAÎNE", TXT['ws_fait'],
-          [("DOW JONES, MERCREDI 2/12", f"51{NB}257,32", "points", f"+0,63{P}", GR),
-           ("S&P 500, MERCREDI 2/12", f"7{NB}401,26", "points", f"−0,04{P}", RD),
-           ("NASDAQ, MERCREDI 2/12", f"24{NB}689,01", "points", f"−0,45{P}", RD),
-           ("FED, 9 DÉCEMBRE", f"96{P}", "de chances d'une hausse des taux", None, OR)],
-          'bleu', TXT['ws_lect'], 'site_graphique', "Tout le monde|change de voie !", glow='35D6FF', tsize=86, emo='US', ch='auto')
+    sujet(cv, c, 6, 6, "WALL STREET", "LE DOW S'ARRÊTE À 7", TXT['ws_fait'],
+          [("DOW JONES, JEUDI 3/12", f"51{NB}156,87", f"points, +0,75{P} sur la semaine", f"−0,20{P}", RD),
+           ("S&P 500, JEUDI 3/12", f"7{NB}405,98", f"points, +1,49{P} sur la semaine", f"+0,06{P}", GR),
+           ("NASDAQ, JEUDI 3/12", f"24{NB}773,02", f"points, +2,67{P} sur la semaine", f"+0,34{P}", GR),
+           ("FED, 9 DÉCEMBRE", f"94{P}", "de chances d'une hausse des taux (FedWatch, 2/12)", None, OR)],
+          'bleu', TXT['ws_lect'], 'site_graphique', "Tout le monde|change de voie !", glow='35D6FF', tsize=80, emo='US', ch='auto')
 def s_nvidia(cv, c):
     sujet(cv, c, 7, 7, "NVIDIA", "HUANG FACE AU CONGRÈS", TXT['nv_fait'],
-          [("NVIDIA, MERCREDI 2/12", f"−3{P}", "clôture exacte à confirmer", None, RD),
-           ("AUDITION À HUIS CLOS", f"≈{NB}12{NB}h", "mardi 1er décembre, à la Chambre", None, GD),
-           ("AU SÉNAT", "jeudi 3/12", "audition publique", None, GD)],
+          [("NVIDIA, MERCREDI 2/12", f"−3,00{P}", f"{e2(151.72)} (151,72{NB}$), avant l'audition", None, RD),
+           ("NVIDIA, JEUDI 3/12", f"≈{NB}−1{P}", "jusqu'à −4 % le matin, puis reprise", None, RD),
+           ("AUDITION À HUIS CLOS", f"≈{NB}12{NB}h", "mardi 1er décembre, à la Chambre", None, GD)],
           'bleu', TXT['nv_lect'], 'sceptique', "Il va falloir|s'expliquer…", glow='35D6FF', tsize=68, emo='NVDA', ch='auto')
 def s_crm(cv, c):
     sujet(cv, c, 8, 8, "SALESFORCE", "BONS CHIFFRES, ACTION EN CHUTE", TXT['crm_fait'],
-          [("CHIFFRE D'AFFAIRES DU TRIMESTRE", md(11.6), f"+13{P} sur un an", None, GR, 'CRM'),
+          [("CHIFFRE D'AFFAIRES DU TRIMESTRE", md(11.63, 2), f"+13{P} sur un an", None, GR, 'CRM'),
            ("MERCREDI 2/12, À LA CLÔTURE", e2(192.37), f"(192,37{NB}$)", None, GD),
-           ("APRÈS LA SÉANCE", f"−10,9{P}", f"vers 171{NB}$", None, RD)],
+           ("JEUDI 3/12, À LA CLÔTURE", f"−10,13{P}", f"{e2(172.88)} (172,88{NB}$)", None, RD)],
           'bleu', TXT['crm_lect'], 'choc', "Bons chiffres…|et ça chute ?!", glow='35D6FF', tsize=56, emo='CRM', ch='auto')
 def s_cyber(cv, c):
     sujet(cv, c, 9, 9, "ÉTATS-UNIS", "RECORD DU CYBER MONDAY", TXT['cm_fait'],

@@ -17,6 +17,7 @@ Ce fichier garde l'essentiel de ce que Nicolas a validé, refusé ou corrigé, p
 - Panneaux et compteurs : apparition et disparition en fondu, jamais d'un coup.
 
 ## Mise en scène et motion design
+- Plaques de verre « glitchées » (04/12) : le verre recalculé 12 fois par seconde montrait en relief le décor d'une image précédente (et celui de la scène d'avant après une transition), avec un clignotement. Le verre est désormais recalculé à chaque image et par décor (tp_fast et plate dans video_col.py) : ne plus jamais mettre l'effet de verre en cache d'une image à l'autre.
 - Vidéo « Combien tu coûtes à ton patron ? » (04/12) : premier essai de décor dessiné (trieuse de pièces) refusé, « trop cartoon et peu exploitable » (tubes de couleur opaque, façade plate, aucune pièce). Décors réalistes de film d'époque Technicolor validés à la place, Mister Coin cartoon intégré dedans (modèle Miss Minutes). Pour ces décors, agrandissement Lanczos + accentuation (agrandir.py de l'épisode) au lieu de Real-ESRGAN animevideov3, qui lisse le grain du bois et du laiton.
 - Chiffre dit à la voix différent de l'écran (269 contre 270, voix générée avant la correction) : phrase régénérée seule et recollée au même niveau sonore (04/12). Toujours vérifier la transcription de la voix contre le script validé dès réception.
 - Quand la caméra d'un décor monte ou descend beaucoup, la surface sous Mister Coin finit sous les sous-titres ou hors champ : n'utiliser qu'une partie du plan, ralentie, en vérifiant la trajectoire suivie (suivi_sols.py) avant les maquettes.

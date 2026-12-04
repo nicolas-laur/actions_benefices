@@ -235,7 +235,7 @@ def plate(c, x, y, w, h, a, mood='or'):
     """plaque de verre 3D (scenes.tp, notre signature) derrière un texte, apparition et disparition en fondu.
     Le verre est recalculé 12 fois par seconde (assez pour le décor flouté derrière) et posé avec son masque : rendu 4 à 5 fois plus rapide."""
     if a <= 0 or _CV is None: return
-    key = (int(x), int(y), int(w), int(h), mood); b = int(_T*12)
+    key = (int(x), int(y), int(w), int(h), mood); b = (bloc(_T)[2], int(round(_T*60)))
     hit = _PC.get(key)
     if hit is None or hit[0] != b:
         P = 260; x0, y0 = max(0, int(x-w/2-P)), max(0, int(y-h/2-P)); x1, y1 = min(W, int(x+w/2+P)), min(H, int(y+h/2+P))
@@ -562,7 +562,7 @@ FAST = {'tirelire', 'salle_machines'}
 def tp_fast(cv, w, h, draw, cx, cy, mood='or', rx=.05, ry=0.0, bev=30):
     P = bev-10; W2, H2 = w+2*P, h+2*P; m = VE.MARGIN; Wb, Hb = W2+2*m, H2+2*m
     quad = tilt_quad(cx, cy, W2, H2, ry=ry, rx=rx); key = (w, h, int(cx), int(cy), mood, round(rx, 3), round(ry, 3), bev)
-    bk = int(_T*(60 if bloc(_T)[2] in FAST else 12))
+    bk = (bloc(_T)[2], int(round(_T*60)))                                   # verre recalculé à chaque image et par décor (04/12 : fantômes du décor dans les plaques)
     hit = _TPC.get(key)
     if hit is None or hit[0] != bk:
         base = np.asarray(cv.convert('RGB')).astype(np.float32)/255

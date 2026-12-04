@@ -1,0 +1,6 @@
+SMIC net 1501.94 brut 1897.35 cout 2036.54 | ecart 535 | pour100 135.6 | brut/100 126.3 | RGDU 683
+  retraite 531  sante 252  chomage 81  famille 102  atmp 39  csg 181  autres 32  | somme 1218 - RGDU = 535 vs ecart 535
+MED net 2238.00 brut 2827.19 cout 3713.97 | ecart 1476 | pour100 166.0 | brut/100 126.3 | RGDU 339
+  retraite 791  sante 376  chomage 120  famille 151  atmp 59  csg 269  autres 48  | somme 1815 - RGDU = 1476 vs ecart 1476
+3000 net 3000.00 brut 3789.75 cout 5253.95 | ecart 2254 | pour100 175.1 | brut/100 126.3 | RGDU 178
+  retraite 1060  sante 504  chomage 161  famille 203  atmp 79  csg 361  autres 64  | somme 2432 - RGDU = 2254 vs ecart 2254

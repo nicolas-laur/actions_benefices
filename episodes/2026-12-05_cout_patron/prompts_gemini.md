@@ -1,0 +1,62 @@
+# Prompts Gemini : combien tu coûtes vraiment à ton patron ? (vidéo du 05/12/2026)
+
+Fil rouge : une trieuse de pièces Art déco en laiton et en verre. Le patron verse sa pile en haut, les pièces sont aiguillées dans six tubes de verre (une famille de cotisations par tube), une trappe en renvoie une partie (la réduction de cotisations), et seules les pièces restantes tombent dans la tirelire du salarié.
+
+Sept décors vidéo et une image de référence. Aucun texte, aucun chiffre, aucune étiquette dans les décors : les montants sont posés par nos plaques de verre, suivies sur les tubes image par image. Le nom entre crochets est le nom de fichier à me renvoyer. Dépose les décors dès qu'ils sont prêts : l'affinage (Real-ESRGAN puis 60 i/s) prend environ 2 h 30 à 3 h pour sept décors.
+
+Décors jamais utilisés : le hall de banque et le guichet à barreaux (21/11 et 11/11) sont écartés, on ouvre sur un bureau de la paie d'usine.
+
+Mise en page imposée dans chaque décor (leçon du 02/12) : une surface brillante et profonde (bois verni, laiton poli) en bas de l'image, entre 78 % et 92 % de la hauteur, avec une partie libre et bien éclairée pour Mister Coin ; le haut et le milieu de l'image assez calmes pour les plaques ; rien d'important sur le quart droit entre 52 % et 88 % de la hauteur (boutons des applis).
+
+## Étape 0 : image de référence de la trieuse (Gemini image, 9:16)
+
+Premier essai (04/12, 9 h 02) refusé : trop cartoon, peu exploitable. La machine était un meuble plat vu de face, comme une affiche ; les tubes étaient remplis de couleur opaque au lieu d'être en verre, donc impossible d'y voir tomber les pièces ; aucune pièce nulle part ; une petite tirelire perdue au milieu ; aucune profondeur ni matière. On passe à un rendu réaliste de film d'époque, comme les décors de Miss Minutes dans Loki : un vrai plateau Art déco, en vraie matière, filmé en Technicolor, sur lequel notre Mister Coin cartoon s'intègre (ombre, reflet, lumière). Le bloc commun des décors est passé au même rendu pour que toute la vidéo soit cohérente.
+
+Deuxième essai validé par Nicolas (04/12, 9 h 03), rangé dans `decors/ref_trieuse.jpg` : laiton patiné, tubes de verre clair avec bagues de couleur, petites piles de pièces, tirelire de porcelaine à liseré doré, plateau d'acajou. Défaut connu : la goulotte sous les tubes finit en ruban plat, à corriger par la consigne de decor_tirelire.
+
+Elle fixe le dessin de la machine pour tous les décors suivants. Une fois validée, elle sert d'image de départ à decor_trieuse_haut et d'image de référence aux autres décors de la machine.
+
+[ref_trieuse] « Cinematic photorealistic film still, shot on 35 mm film with a 1930s Technicolor look: rich warm saturated colors, soft golden highlights, deep warm shadows, gentle film grain, crisp detail. A magnificent, real 1930s Art Deco coin-sorting machine standing in a wood-paneled workshop, seen from a low camera slightly to the left, three-quarter front view, so that its depth and volume are clearly visible. Real materials: polished brass with subtle patina, light scratches and warm reflections, riveted brass panels with stepped Art Deco ornaments, thick clear glass. At the top, a wide brass funnel with a rolled rim, a few shiny gold coins resting inside it. Below the funnel, a brass gear housing with exposed interlocking cogs and a small round pressure gauge with a blank dial. From the housing, six tall vertical cylinders of thick CLEAR, transparent glass stand side by side, each held by polished brass caps and bases; each tube is identified only by a thin enamel color band on its brass cap (amber, teal, coral, ivory, sky blue, sage green); the glass itself is colorless and transparent, and a small stack of real gold coins already sits at the bottom of each tube, visible through the glass with realistic refraction and highlights. Below the tubes, a curved brass chute leads down to a large glossy white porcelain piggy bank with a gold rim, about as wide as two tubes, sitting on the platform under the chute, slightly right of center. The machine occupies the center of the frame and about seventy percent of its width; the right edge of the frame shows only the soft, out-of-focus wood paneling. LOWER PART OF THE FRAME: the machine stands on a deep, mirror-glossy dark mahogany platform that spans the whole width of the image (from about 78 % to 92 % of the image height), clearly reflecting the brass, the glass and the piggy bank; the left part of this platform, in front of the machine, is empty and well lit, ready for a small character to stand on. Warm practical light from a window on the left, golden rim light on the brass edges, soft dust in the light beams, shallow depth of field on the background. Native vertical 9:16. No people, no characters, no text, no letters, no numbers, no labels, no logos, no cartoon outlines, not an illustration, not a 3D toy render. »
+
+## Décors (vidéo Veo, verticale 9:16 native, 8 s)
+
+Bloc commun, à coller à la fin de chaque prompt de décor :
+
+```
+Style: cinematic photorealistic live-action film, shot on 35 mm film with a 1930s Technicolor look: rich warm saturated colors (honey wood, polished brass with subtle patina, cream, teal, coral, shiny real gold coins), deep warm shadows, golden highlights, gentle film grain, crisp detail, shallow depth of field on the background. Real materials and real light, Art Deco period set. Not a cartoon, no ink outlines, not an illustration, not a 3D toy render. The brass and clear glass coin-sorting machine is the same as in the reference image, the six glass tubes are colorless and transparent and only their brass caps carry a thin color band. Native vertical 9:16 video. No characters, no people, no text, no letters, no numbers, no labels, no logos, no signs, no posters with writing, no banknotes with writing, no screens. Very slow, smooth, continuous camera movement, no cuts, no flicker, no blinking lights, no shaking. Coins move like real coins: they fall, roll and pile up with natural weight, at a steady pace. Keep the upper middle of the frame fairly calm (information panels will be added there). The glossy surface at the bottom of the frame stays free and well lit on one side: a character will stand there.
+```
+
+1. [decor_paie] (accroche et fiche de paie) : « A 1930s factory pay office in warm morning light: a big honey-wood desk seen from the front whose deep, mirror-glossy varnished top spans the whole width of the lower part of the frame. On the left of the desk, a tall, heavy pile of shiny gold coins; on the right, a glossy white porcelain piggy bank with a gold rim; between them, the free and well-lit middle of the desk. Behind, slightly out of focus: a wall of small wooden pigeonholes holding plain brown pay envelopes, a black typewriter, a brass desk lamp, a big round wall clock without numbers, a frosted glass window with soft sunbeams and floating dust motes. The camera very slowly pushes in, then glides slightly down toward a large blank cream sheet of paper lying flat on the desk in front of the piggy bank. »
+
+2. [decor_trieuse_haut] (on verse tout dans la machine), avec ref_trieuse en image de départ : « Close view of the top of the brass coin-sorting machine: the wide polished brass funnel with its rolled rim, seen slightly from above. A big stream of shiny gold coins pours into the funnel from above the frame, swirls around the funnel like water in a sink and disappears into the gears below; cogs turn slowly and steadily, a little steam puffs from a small brass pipe. The rolled brass rim of the funnel forms a broad, mirror-polished ledge in the lower part of the frame, empty and well lit on the left. The camera very slowly pushes in. »
+
+3. [decor_tubes] (les six familles), avec ref_trieuse en référence : « The six tall glass tubes of the brass coin-sorting machine, seen from the front, in thick clear colorless glass, each identified by a thin enamel color band on its brass cap (amber, teal, coral, ivory, sky blue, sage green). The camera very slowly tilts down along the tubes, from their polished brass caps to their brass bases. One after another, from left to right, gold coins drop into each tube and pile up with a pleasant clinking motion: the first tube fills the most, the next ones a little less, each tube stops filling before the next one starts. At the bottom, the brass bases stand on a deep, mirror-glossy polished brass plinth that spans the whole width of the lower part of the frame, empty and well lit on the left. »
+
+4. [decor_trappe] (la réduction de cotisations), avec ref_trieuse en référence : « Close view of the middle of the brass coin-sorting machine, beside the glass tubes: a small round brass hatch with a hinge slowly swings open, and a short, gentle stream of gold coins rolls out of it down a small curved brass slide and back into the main coin flow heading to the bottom chute. Cogs turn slowly. A deep, mirror-polished brass ledge spans the lower part of the frame, empty and well lit on the left. The camera stays almost still, with a very slow push in. »
+
+5. [decor_tirelire] (le bilan, pour 100 € versés), avec ref_trieuse en référence : « The bottom of the brass coin-sorting machine: a round, curved brass pipe chute (a real tube, not a flat ribbon) releases a calm, regular trickle of gold coins that drop one by one into the slot of a large glossy white porcelain piggy bank with a gold rim, standing on a deep, mirror-glossy varnished wooden platform that spans the whole width of the lower part of the frame. Each coin catches a small glint of light as it falls. The left part of the platform stays empty and well lit. The camera very slowly pushes in toward the piggy bank. »
+
+6. [decor_salle_machines] (pourquoi un tel écart), avec ref_trieuse en référence : « A wide view of a grand 1930s Art Deco machine hall with a high ceiling, tall arched windows and warm golden light beams: the brass coin-sorting machine stands in the middle distance, and behind it, large brass pipes carry streams of gold coins away to several big round brass and glass reservoirs along the walls, gently glowing, each a different glass tint (amber, teal, coral, cream, sky blue, soft green). Coins flow slowly and steadily through the transparent sections of the pipes. In the foreground, a deep, mirror-glossy polished wooden railing top spans the whole width of the lower part of the frame. The camera very slowly pulls back. Keep the upper middle of the frame calm (soft light and ceiling). »
+
+7. [decor_paie_soir] (chute et question finale) : même consigne que decor_paie, avec « at dusk, deep blue sky behind the frosted window, the brass desk lamp switched on, warm pool of light on the desk; the tall pile of coins on the left is now smaller and the piggy bank on the right is full; the camera very slowly pushes in toward the piggy bank ». Mets une image de decor_paie en référence pour garder le même bureau.
+
+## Mister Coin
+
+Banque existante, sans répéter le même geste deux fois de suite :
+- accroche : parle_question ;
+- fiche de paie : parle_explique ;
+- trieuse : danse_parle_compte ;
+- tubes : parle_enthousiaste puis parle_compte_doigts, assis au bord du socle de laiton ;
+- bilan : choc dans le silence ;
+- pourquoi : parle_confidence ;
+- chute : danse_parle_prudent.
+
+Surfaces sous ses pieds : bureau verni, rebord de l'entonnoir, socle de laiton, plateau verni, rampe vernie (intégration `lib/coin_integration.py`, reflet partout).
+
+Clip à générer (bloc commun renforcé de `mister_coin/veo/PROMPTS_GEMINI.md`, image `classique_reference_marges_16x9.jpg`, format 16:9), pour le silence après « trois cent trente-neuf » :
+
+[classique_soulage] « Action: he looks at something in front of him with a tense face, then his whole body relaxes with a big relieved sigh: his shoulders drop, he pulls a white handkerchief from behind his back, wipes his forehead once, puts it away and ends with a relieved smile in the neutral pose. His feet stay planted on the ground. He does not talk. »
+
+Si tu as le temps, un second clip facultatif pour la descente des tubes (sinon j'utilise parle_enthousiaste) :
+
+[classique_parle_regarde_bas] « Action: he talks enthusiastically while looking down and to his left, as if watching coins fall into something below him, pointing down with one hand, then looks back at the camera, still talking. His feet stay planted on the ground the whole time, he does not walk or step. He talks continuously from the first to the last second, mouth always moving, no pause. »

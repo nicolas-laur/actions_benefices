@@ -17,6 +17,9 @@ Ce fichier garde l'essentiel de ce que Nicolas a validé, refusé ou corrigé, p
 - Panneaux et compteurs : apparition et disparition en fondu, jamais d'un coup.
 
 ## Mise en scène et motion design
+- Vidéo « Combien tu coûtes à ton patron ? » (04/12) : premier essai de décor dessiné (trieuse de pièces) refusé, « trop cartoon et peu exploitable » (tubes de couleur opaque, façade plate, aucune pièce). Décors réalistes de film d'époque Technicolor validés à la place, Mister Coin cartoon intégré dedans (modèle Miss Minutes). Pour ces décors, agrandissement Lanczos + accentuation (agrandir.py de l'épisode) au lieu de Real-ESRGAN animevideov3, qui lisse le grain du bois et du laiton.
+- Chiffre dit à la voix différent de l'écran (269 contre 270, voix générée avant la correction) : phrase régénérée seule et recollée au même niveau sonore (04/12). Toujours vérifier la transcription de la voix contre le script validé dès réception.
+- Quand la caméra d'un décor monte ou descend beaucoup, la surface sous Mister Coin finit sous les sous-titres ou hors champ : n'utiliser qu'une partie du plan, ralentie, en vérifiant la trajectoire suivie (suivi_sols.py) avant les maquettes.
 - Diapo d'hommage (mort de Buffett, 03/12) : Mister Coin sobre, simplement souriant (pose `assis`), sans bulle ; la pose trophée et une bulle enjouée ont été jugées déplacées.
 - Lumière de Mister Coin identique en l'air et au sol (27/11, saut à 37 s) : pendant un saut, `integrer(..., sol=…)` garde teinte, lueur, light wrap et liseré ; seuls flaque, reflet et ombre de contact s'effacent avec la hauteur.
 - Première couverture du patrimoine par âge refusée (27/11) : couloir trop sombre, décor illisible, gros plan trop grand. Fond où l'objet du fil rouge se reconnaît, Mister Coin à 78 % de la largeur (`couverture.py`, variable TAILLE).

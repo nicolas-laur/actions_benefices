@@ -20,6 +20,7 @@ Effet pellicule : pas d'ondulation de toute l'image, scintillement léger (0,010
 Toute scène avec Mister Coin utilise `lib/coin_integration.py` : `fluidite60` sur les clips Veo (24 → 60 i/s, couleur et alpha), `suivi_surface` pour accrocher ses pieds à la surface du décor pendant les travellings, `integrer` pour la lumière (teinte de la scène, lueur et flaque dorées, reflet coupé au bord de la surface, ombre de contact, light wrap, liseré chaud). `reflet=False` sur les surfaces mates. Exemple : `episodes/2026-11-28_patrimoine_age/test_anim.py`. Dans les prompts de décor, demander une surface brillante (parquet ciré, bois verni, laiton poli) assez profonde sous ses pieds.
 
 ## Rendu
+- Plaques de verre (verre épais) : toujours recalculées à chaque image et par décor, jamais mises en cache d'une image à l'autre (04/12 : le cache à 12 i/s faisait apparaître en relief le décor précédent, avec un clignotement). Modèle : `tp_fast` et `plate` de `episodes/2026-12-05_cout_patron/video_col.py`, à reprendre tels quels. Avant chaque rendu, vérifier une suite d'images consécutives dans une plaque pendant un mouvement de caméra et juste après une transition.
 - Aperçus : `python3 video.py png …` (une image par scène et chaque transition), maquettes envoyées à Nicolas avant tout rendu complet.
 - Tranches de 120 images dans `tmp/chunks/c%06d.mp4` ; supprimer les tranches ou `mix.wav` pour forcer une reprise. Les tâches de fond meurent à 2 h : relancer, le rendu reprend.
 - Mixage : ambiances par bloc (`BLOCS_MIX` de `video_col.py`), voix en 48 kHz mono.

@@ -5,7 +5,8 @@ from donnees import NEWS as OLD
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')) + ''; EP = f'{REPO}/episodes'
 r = json.load(open('/tmp/news.json'))
 FIX = {'Amd': 'AMD', 'Walmart Et Home Depot': 'Walmart et Home Depot', 'Tech Et Ia': 'Tech et IA', 'Bourse De Paris': 'Bourse de Paris',
-       'Inflation Aux États-Unis': 'Inflation aux États-Unis', 'Marchés': 'Wall Street et Paris', 'Droits De Douane': 'Droits de douane'}
+       'Inflation Aux États-Unis': 'Inflation aux États-Unis', 'Marchés': 'Wall Street et Paris', 'Droits De Douane': 'Droits de douane', 'Zone Euro': 'Zone euro'}
+TIT = {'Tension à ormuz': 'Tension à Ormuz', "Le dow s'arrête à 7": "Le Dow s'arrête à 7", 'Huang face au congrès': 'Huang face au Congrès', 'Record du cyber monday': 'Record du Cyber Monday'}
 def nom(u):
     h = re.sub(r'^www\.', '', u.split('/')[2])
     return {'sec.gov': 'SEC', 'cnbc.com': 'CNBC', 'forbes.com': 'Forbes', 'finance.yahoo.com': 'Yahoo Finance', 'kiplinger.com': 'Kiplinger', 'zonebourse.com': 'Zonebourse', 'tradingsat.com': 'BFM Bourse', 'euronews.com': 'Euronews', 'globenewswire.com': 'GlobeNewswire', 'techcrunch.com': 'TechCrunch', 'stocktitan.net': 'Stock Titan', 'newsroom.amd.com': 'AMD', 'corporate.mcdonalds.com': "McDonald's", 'tradingview.com': 'TradingView', 'ecb.europa.eu': 'BCE', 'nvidianews.nvidia.com': 'Nvidia'}.get(h, h)
@@ -18,6 +19,10 @@ def srcs(urls, n=4):
     return out[:n]
 def phrase(s): return s[0].upper() + s[1:].lower() if s.isupper() else s
 SEM = {
+ '2026-12-04_les_news': dict(slug='2026-12-04', date_txt='04/12/2026', semaine='du 30 novembre au 3 décembre 2026', titre='Warren Buffett nous a quittés',
+                             chapo="Mort de Warren Buffett, Airbus qui porte le CAC 40, inflation en recul en zone euro, Salesforce qui chute malgré un bon trimestre : la semaine en 8 news.",
+                             note="Chiffres à la clôture du jeudi 03/12/2026. Montants convertis au taux BCE du 03/12/2026 (1 € = 1,0827 $). Indices hors dividendes.",
+                             sec=[[i] for i in range(8)]),
  '2026-11-27_les_news': dict(slug='2026-11-27', date_txt='27/11/2026', semaine='du 23 au 26 novembre 2026', titre='Le patron de Nvidia est de retour',
                              chapo="Retour de Jensen Huang chez Nvidia, droits de douane sur l'Europe, inflation qui chauffe, Anthropic sous son prix d'entrée : la semaine en 8 news.",
                              note="Chiffres à la clôture du 25/11/2026 pour Wall Street (fermé le 26/11) et du 26/11 pour Paris. Montants convertis au taux BCE du 26/11/2026 (1 € = 1,0975 $). Indices hors dividendes.",
@@ -36,7 +41,7 @@ PAR = {'Paris tient bon': "Deux familles d'actions. Growth (la croissance) : tec
 NEWS = []
 K = 'https://kiplinger.com/investing/stocks/nasdaq-adds-400-points-after-coreweave-earnings-stock-market-today'
 poses = set()
-for d in ['2026-11-27_les_news', '2026-11-20_les_news', '2026-11-13_les_news', '2026-11-06_les_news']:
+for d in ['2026-12-04_les_news', '2026-11-27_les_news', '2026-11-20_les_news', '2026-11-13_les_news', '2026-11-06_les_news']:
     m = SEM[d]; secs = list(r[d]['src'].values()); items = []
     for j, it in enumerate(r[d]['items']):
         urls = sum((secs[k] for k in m['sec'][j]), [])
@@ -44,7 +49,7 @@ for d in ['2026-11-27_les_news', '2026-11-20_les_news', '2026-11-13_les_news', '
         detail = OLD[0]['items'][j][2] if d.startswith('2026-11-20') else PAR.get(phrase(it['titre']), '')
         if d.startswith('2026-11-13') and j in (3, 5): urls = urls + [K]   # Kiplinger du 11/11, cité dans les sources sans lien répété
         src = OLD[0]['items'][j][4] if d.startswith('2026-11-20') else srcs(urls)
-        items.append(dict(sujet=FIX.get(it['sujet'], it['sujet']), titre=phrase(it['titre']), fait=it['fait'], detail=detail,
+        items.append(dict(sujet=FIX.get(it['sujet'], it['sujet']), titre=TIT.get(phrase(it['titre']), phrase(it['titre'])), fait=it['fait'], detail=detail,
                           chiffres=[tuple(c) for c in it['chiffres']], lecture=lect, pose=it['pose'], bulle=it['bulle'], sources=src))
         poses.add((d, it['pose']))
     n = len(os.listdir(f'{REPO}/site/assets/news/{m["slug"]}'))

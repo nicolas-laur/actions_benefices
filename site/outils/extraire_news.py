@@ -17,7 +17,7 @@ def nom_site(u):
     h = re.sub(r'^www\.', '', u.split('/')[2]); return h
 res = {}
 # --- 27/11, 20/11 et 13/11 : on enregistre les appels à sujet()
-for d in ['2026-11-27_les_news', '2026-11-20_les_news', '2026-11-13_les_news']:
+for d in ['2026-12-04_les_news', '2026-11-27_les_news', '2026-11-20_les_news', '2026-11-13_les_news']:
     m = charge(d); rec = []
     def sujet(cv, c, i, num, nom, titre, fait, rows, mood, lect, pose, bul, **kw):
         rec.append(dict(sujet=nom.title() if nom.isupper() else nom, titre=titre, fait=fait, lecture=lect, pose=pose, bulle=bul,

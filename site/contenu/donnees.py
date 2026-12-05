@@ -90,7 +90,8 @@ QUIZ = [
 ]
 
 # ---------- Vidéos publiées : (date, titre, type, id TikTok, chemin Instagram, vignette dans assets/videos/) ; liens relevés dans Metricool le 22/11/2026 ----------
-VIDEOS = [('2026-12-04', 'Les News : Warren Buffett nous a quittés', 'Carrousel', None, None, '2026-12-04_les_news.webp'),
+VIDEOS = [('2026-12-05', 'Combien tu coûtes vraiment à ton patron ?', 'Vidéo', '7715693320135101735', 'reel/DgjsaynBWC8', '2026-12-05_cout_patron.webp'),
+ ('2026-12-04', 'Les News : Warren Buffett nous a quittés', 'Carrousel', '7715348558769163553', 'p/DghKs27kXbx', '2026-12-04_les_news.webp'),
  ('2026-12-03', 'Fiche entreprise n°3 : que vaut Cisco ?', 'Carrousel', '7715019107988507937', 'p/DgeqsQXEdA4', '2026-12-03_fiche_cisco.webp'),
  ('2026-12-02', 'Et si tes parents avaient placé 50 € par mois depuis ta naissance ?', 'Vidéo', '7714600922378145063', 'reel/Dgb-mvJRA8Q', '2026-12-02_naissance.webp'),
  ('2026-12-01', "Fiche entreprise n°9 : que vaut McDonald's ?", 'Carrousel', '7714376336961326375', 'p/DgabLQJkfrr', '2026-12-01_fiche_mcdonalds.webp'),

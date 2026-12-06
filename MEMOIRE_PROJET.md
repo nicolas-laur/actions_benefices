@@ -106,6 +106,11 @@ Le texte complet des 26 prompts Gemini, avec le statut de chaque clip, est dans 
 - Boussole : % vu en entier (TikTok Studio). Cibles phase 2 : médiane 1 000, 50 % vu en entier, 50 abonnés TikTok, 300 Instagram ; phase 3 : 1 500, 60 %, 150, 500.
 - Sujets retirés gardés dans la roadmap (meta/reserve).
 
+## Point d'étape du 06/12
+- Chiffres Metricool : TikTok 50 abonnés (18 au 01/11, cible phase 2 atteinte), vidéos bloquées entre 530 et 970 vues (médiane 712 depuis le 01/11), seuls les carrousels de fiches ont percé (Schneider 2 114, TotalEnergies 1 545). Instagram 1 024 abonnés (193 au 01/11, cible phase 3 dépassée), reels à 710 vues de médiane sur la semaine ; « 50 € depuis ta naissance » 1 389 vues et 27 partages (record), « coût patron » 1 039 vues en un jour. Sujets d'entreprise faibles sur Instagram (roulette 178, McDonald's immobilier 380) ; carrousels Instagram en recul (portée 37 à 59).
+- Angles morts : % vu en entier TikTok absent de Metricool (à demander à Nicolas depuis TikTok Studio) ; promotions Instagram invisibles (Meta Ads non connecté).
+- Décisions de Nicolas : la semaine du 07/12 s'ouvre sur le budget de Noël ; les fiches entreprises continuent sur les deux réseaux (« ça me fait plaisir »), Alstom et Nokia sortent cette semaine ; nouvel essai du format 15 s, sujet à trouver.
+
 ## Novembre (état au 16/11)
 - Dossiers d'épisodes depuis le 01/11 (date du dossier, voir la roadmap pour les dates de publication réelles) : iPhone/actions, Ubisoft, News du 06 et du 13 (carrousels), « Pourquoi tu restes pauvre », pub Instagram, « Comment commencer à s'enrichir », Boeing, actions ou obligations, or, millionnaire, dividendes (style 1930 noir et blanc, gros succès Instagram), Loto (v5, 64 s), lexique des sigles (carrousel du 17).
 - Le style « cartoon 1930 » avec décors Gemini affinés par Real-ESRGAN (13/11) est devenu le standard des vidéos : voir `docs/formats/video_1930.md`.

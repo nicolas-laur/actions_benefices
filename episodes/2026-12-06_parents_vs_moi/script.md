@@ -42,6 +42,6 @@ Silences de réaction au montage : après « un bon choix » (Mister Coin approu
 | 9 | Retour sur la porte | chute | « Et toi, tes parents t'ont appris à épargner comment ? 👇 » ; mentions : « Performances passées non garanties · contenu pédagogique, pas un conseil en investissement » | danse_parle_prudent, pas de blague |
 
 ## Points à vérifier avant la voix
-- « Plus de mille entreprises » : contrôler le nombre de composantes sur la fiche MSCI World du mois.
+- « Plus de mille entreprises » : vérifié, 1 248 au 30/10/2026 (fiche MSCI).
 - Inflation de novembre 2026 : chiffre définitif Insee le 11/12 (provisoire 2,9 %).
 - « Au moins vingt euros » : rétrospective de presse de 2010 sans année précise ; à remplacer par un avis d'opéré réel si Nicolas en retrouve un.

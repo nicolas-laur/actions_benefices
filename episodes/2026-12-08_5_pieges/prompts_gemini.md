@@ -40,7 +40,7 @@ Banque existante, sans répéter le même geste deux fois de suite :
 - accroche (ponton) : parle_question, debout sur les planches, puis classique_choc dans le silence après le 57 % ;
 - faux conseiller : danse_parle_prudent (marche de face le long du ponton) ;
 - formation au trading : parle_compte_doigts, assis au bord du ponton, jambes pendantes au-dessus de l'eau ;
-- rendement garanti : parle_explique, puis le nouveau clip classique_non_tete dans le silence ;
+- rendement garanti : parle_explique, sans silence de réaction (clip classique_non_tete abandonné le 07/12) ;
 - levier : parle_inquiet ;
 - usurpation : loupe_parle ;
 - réflexes (phare) : parle_confidence, puis classique_pouce dans le silence ;

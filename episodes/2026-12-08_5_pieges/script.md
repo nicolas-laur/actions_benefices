@@ -16,7 +16,7 @@ Avant d'envoyer un euro, vérifie : les registres officiels, la liste noire de l
 Et toi, on t'a déjà fait une de ces propositions ?
 
 Environ 225 mots : 68 à 70 s de voix, 74 à 77 s avec les silences.
-Silences de réaction au montage : après « vingt-cinq ans » (Mister Coin inquiet), après « Ça n'existe pas » (il secoue la tête), après « perdre son argent » (soulagé, confiant).
+Silences de réaction au montage : après « vingt-cinq ans » (Mister Coin inquiet), après « perdre son argent » (soulagé, confiant).
 
 ## Découpage
 
@@ -25,7 +25,7 @@ Silences de réaction au montage : après « vingt-cinq ans » (Mister Coin inqu
 | 1 | Vue large : ponton en bois verni, cinq appâts dorés qui brillent au-dessus de l'eau, phare éteint au loin | accroche | « Hier : s'informer, comparer, choisir 📚 », puis « 57 % des victimes d'arnaques crypto ont moins de 35 ans » (petit : « ils sont 1 adulte sur 4 · AMF, déc. 2026 »), puis « 📤 Envoie à ton pote qui suit des traders · 🔖 Enregistre » | debout sur le ponton, parle_question, inquiet dans le silence |
 | 2 | Appât n° 1 : une enveloppe dorée scellée qui pivote et laisse voir l'hameçon | faux conseiller | « 1 · Le faux conseiller », puis « 🚩 Il t'écrit en premier, en privé, et te presse » | marche de face le long du ponton (danse_parle) |
 | 3 | Appât n° 2 : un parchemin « diplôme » doré ; reflets d'une petite pyramide de pièces dans l'eau | formation au trading | « 2 · La formation au trading », « Forex : 89 % des particuliers perdants (étude AMF, 2009-2012) », puis « 🚩 Recruter tes amis = pyramide, comme un Ponzi » | assis au bord du ponton, parle_compte_doigts |
-| 4 | Appât n° 3 : un petit coffre doré estampillé « GARANTI » | rendement garanti | « 3 · Le rendement garanti », puis « 🚩 Haut rendement sans risque : ça n'existe pas » | secoue la tête dans le silence |
+| 4 | Appât n° 3 : un petit coffre doré estampillé « GARANTI » | rendement garanti | « 3 · Le rendement garanti », puis « 🚩 Haut rendement sans risque : ça n'existe pas » | parle_explique, pas de silence de réaction (clip classique_non_tete abandonné le 07/12 : plus de crédits Gemini) |
 | 5 | Appât n° 4 : une balance en laiton qui bascule d'un coup | levier | « 4 · La crypto à effet de levier », « Levier ×100 : −1 % = tout perdu », puis « 🚩 Plateforme non autorisée » | parle_explique |
 | 6 | Appât n° 5 : un masque doré qui se retourne, vide derrière | usurpation | « 5 · L'usurpation », « 2 137 cas relevés par l'AMF en 2025 », puis « 🚩 Site à une lettre près · fausse vidéo · faux agent de l'AMF » | loupe_parle |
 | 7 | Le phare s'allume, son faisceau balaie le ponton | réflexes | « ✅ Vérifie : REGAFI · ORIAS · liste blanche crypto », « 🚫 Listes noires de l'AMF », « 📞 AMF Épargne Info Service : 01 53 45 62 00 · amf-france.org », puis « Il n'est jamais urgent de perdre son argent » | soulagé, pouce levé dans le silence |
@@ -42,3 +42,4 @@ Aucun visuel de jeu d'argent (pas de levier de machine, pas de jetons), aucun fa
 ## Voix
 - voix_src.mp3 (ElevenLabs, Thomas, 79,1 s) accélérée de 7 % (atempo 1,07, validé par Nicolas) : voice_full.wav, 48 kHz mono, 73,9 s.
 - Transcription automatique impossible dans la session (modèle Hugging Face bloqué par le réseau) : Nicolas a réécouté la voix contre le script et l’a validée le 07/12 à 16 h 08.
+- Clip classique_non_tete abandonné (07/12, 16 h 09, plus de crédits Gemini) : pas de silence après « Ça n'existe pas », Mister Coin reste sur parle_explique ; facepalm écarté (lecture moqueuse).

@@ -656,11 +656,17 @@ def chiffre(cv, t, t0, big, line, sub, cy=525, t1=None, w=980, h=250, cx=540, bs
 
 # ---------------- scènes ----------------
 def b_ponton(cv, c, t, k):
-    a = ent(t-.05, .3)*(1-ent(t-(sh(6.40)), .3))                                           # le lien avec la vidéo d'hier
+    a0 = (1 if t < .3 else 1)*(1-ent(t-2.45, .25))                                           # image 0 : le titre de l'épisode
+    if a0 > 0:
+        plate(c, 540, 400, 980, 280, a0)
+        paint(c, "LES 5 PIÈGES", 540, 345, 76, YEL, a=a0)
+        paint(c, "QUI VISENT TA GÉNÉRATION", 540, 440, 46, CREAM, a=a0)
+        EMO.append(('🎣', 905, 300, 70, a0))
+    a = ent(t-2.55, .25)*(1-ent(t-(sh(6.40)), .3))                                          # le lien avec la vidéo d'hier
     if a > 0:
         plate(c, 540, 400, 980, 280, a)
-        pop_text(c, "HIER", 540, 320, 34, t, .1, CREAM, a=a)
-        for i, (ta, e, lab) in enumerate(((2.9, '📚', "S'INFORMER"), (4.35, '⚖️', "COMPARER"), (5.3, '🎯', "CHOISIR"))):
+        paint(c, "HIER", 540, 320, 34, CREAM, a=a)
+        for i, (ta, e, lab) in enumerate(((2.75, '📚', "S'INFORMER"), (4.35, '⚖️', "COMPARER"), (5.3, '🎯', "CHOISIR"))):
             if t > ta:
                 x = 540+(i-1)*320; EMO.append((e, x, 395, 64*back((t-ta)/.35), a)); pop_text(c, lab, x, 470, 40, t, ta, YEL, a=a)
     a2 = ent(t-sh(6.64), .3)*(1-ent(t-sh(9.85), .3))                                       # le revers
@@ -777,7 +783,7 @@ def cap_c(c, t):
             S.caption(c, s_, hl=S.GD, a=al, y=1060); return
 def events():
     ev = list(V.events()) + [(ta-XF/2, 'whoosh') for ta in IRIS]
-    ev += [(.1, 'pop'), (2.9, 'pop'), (4.35, 'pop'), (5.3, 'pop'), (sh(6.64), 'impact'), (sh(9.91), 'impact'), (sh(12.02), 'tick'), (sh(13.75), 'pop'), (sh(13.75)+.8, 'pop')]
+    ev += [(.0, 'impact'), (2.75, 'pop'), (4.35, 'pop'), (5.3, 'pop'), (sh(6.64), 'impact'), (sh(9.91), 'impact'), (sh(12.02), 'tick'), (sh(13.75), 'pop'), (sh(13.75)+.8, 'pop')]
     for ta in (sh(16.14), T_['parchemin']+.05, sh(36.13), sh(43.38), sh(51.57)): ev.append((ta, 'swish'))
     ev += [(sh(x), 'tick') for x in (18.64, 20.56, 21.83, 29.86, 32.82, 34.11, 41.60, 49.27, 53.37, 54.96, 56.77)]
     ev += [(sh(25.91), 'impact'), (sh(38.23), 'glint'), (sh(46.07), 'impact'), (sh(58.45), 'impact')]

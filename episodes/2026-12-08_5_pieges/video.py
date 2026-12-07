@@ -24,7 +24,7 @@ with wave.open(VOICE) as w: DUR_VOIX = w.getnframes()/w.getframerate()
 DUR = round(min(80.0, DUR_VOIX+1.2), 2)
 E = f'{NB}€'; P_ = f'{NB}%'
 # sous-titres mot à mot (voix d'origine), mot clé entre crochets
-_C = [(0.07, 2.62, "Dans notre vidéo d'hier, on disait"),
+_C = [(0.0, 2.62, "Dans notre vidéo d'hier, on disait"),
       (2.66, 4.31, "qu'aujourd'hui, c'est simple de [s'informer],"),
       (4.35, 6.11, "de [comparer] et de [choisir son risque]."),
       (6.64, 7.76, f"Le [revers]{NB}?"),

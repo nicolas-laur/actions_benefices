@@ -1,4 +1,4 @@
-"""Interpolation 60 i/s par flux optique (interp_flow.py) de chaque passage de décor, dès que son affinage Real-ESRGAN est fini ; reprenable.
+"""(5 pièges, 08/12) Interpolation 60 i/s par flux optique (interp_flow.py) de chaque passage de décor, dès que son affinage Real-ESRGAN est fini ; reprenable.
 Chaque passage suit les nœuds video_col.KN (temps vidéo -> image source), convertis en positions dans decors/sr/decor_<nom>.mp4,
 qui ne contient que les images listées dans decors/sr/index.json (parfois une sur deux : position fractionnaire interpolée)."""
 import os, sys, json, subprocess

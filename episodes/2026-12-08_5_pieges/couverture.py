@@ -1,5 +1,5 @@
-"""Couverture de « Comment mes parents investissaient » (style maison, lib/cards_lib.py) : la porte entre deux époques,
-titre, sous-titre et question réglables (TITRE, SOUS, QUESTION), fond FOND (toise ou couloir),
+"""Couverture des « 5 pièges qui visent ta génération » (style maison, lib/cards_lib.py) : un appât doré et son hameçon sur le ponton,
+titre, sous-titre et question réglables (TITRE, SOUS, QUESTION), décor FOND et image IMG,
 gros plan de Mister Coin (lib/gros_plan.py, expression EXPR, largeur TAILLE). SORTIE : chemin du PNG."""
 import cairo, numpy as np, sys, os, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -13,8 +13,8 @@ def still(src, n, dst):
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-vf', f'select=eq(n\\,{n})', '-vframes', '1', dst], check=True)
     return Image.open(dst).convert('RGB')
 def bg(c):
-    src_ = f'{HERE}/decors/sr/decor_porte.mp4'; n_ = int(os.environ.get('IMG', '40'))      # bureau des années 90, porte ouverte sur aujourd'hui
-    d = still(src_, n_, f'{TMP}/porte_couv_{n_}.png').resize((W, H), Image.LANCZOS)
+    src_ = f'{HERE}/decors/sr/decor_' + os.environ.get('FOND', 'appat_coffret') + ".mp4"; n_ = int(os.environ.get('IMG', '110'))      # appât doré et son hameçon
+    d = still(src_, n_, f'{TMP}/couv_{os.environ.get("FOND", "appat_coffret")}_{n_}.png').resize((W, H), Image.LANCZOS)
     from PIL import ImageEnhance
     d = ImageEnhance.Color(d).enhance(1.45); d = ImageEnhance.Contrast(d).enhance(1.12)          # couleurs vives (retour du 27/11 : « couleurs ternes »)
     arr = np.asarray(d.convert('RGB')).astype(np.float32); y = np.arange(H)[:, None, None]
@@ -22,9 +22,9 @@ def bg(c):
     xs = np.arange(W)[None, :, None]; band = np.exp(-((y-910)/150.0)**2)*np.exp(-((xs-540)/600.0)**2); dark = np.clip(dark+.42*band, 0, .9)   # voile sombre seulement sous le texte
     arr *= 1-dark; b = Image.fromarray(arr.astype(np.uint8)).convert('RGBA').tobytes('raw', 'BGRa')
     src = cairo.ImageSurface.create_for_data(bytearray(b), cairo.FORMAT_ARGB32, W, H); c.set_source_surface(src); c.paint()
-EXPR = os.environ.get('EXPR', 'etoiles'); FOND = os.environ.get('FOND', 'porte')
-TITRE = os.environ.get('TITRE', "INVESTIR EN 1994"); SOUS = os.environ.get('SOUS', "CONTRE AUJOURD'HUI")
-QUESTION = os.environ.get('QUESTION', "Et toi, tes parents t'ont appris à épargner ?"); TAILLE = float(os.environ.get('TAILLE', '.78'))
+EXPR = os.environ.get('EXPR', 'choc')
+TITRE = os.environ.get('TITRE', "5 PIÈGES"); SOUS = os.environ.get('SOUS', "QUI VISENT TA GÉNÉRATION")
+QUESTION = os.environ.get('QUESTION', "On t'a déjà fait une de ces propositions ?"); TAILLE = float(os.environ.get('TAILLE', '.78'))
 cards.bg = bg
 _put = cards.put
 def _q(c, s_, y, fam, size, *a, **k):

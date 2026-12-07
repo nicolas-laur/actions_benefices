@@ -1,5 +1,5 @@
-"""Bande son de « Combien tu coûtes vraiment à ton patron ? » : voix montée (silences de réaction), bruitages,
-ambiances (agence et bureau des années 90, salon d'aujourd'hui) ; mix.wav."""
+"""Bande son de « Les 5 pièges qui visent ta génération » : voix montée (silences de réaction), bruitages,
+ambiances (ponton au crépuscule : clapotis, bois qui grince, mouettes lointaines ; la nuit au phare) ; mix.wav."""
 import sys
 sys.argv = ['x', 'info']
 import numpy as np
@@ -347,13 +347,29 @@ def trickle(d):   # pièces qui glissent dans les tubes : tintements doux et irr
     while tk < d-.3:
         m = int(.25*SR); u = tt(m); f = rng.uniform(2500, 4200); add(x, np.sin(2*np.pi*f*u)*np.exp(-u*28)*.006*rng.uniform(.5, 1), tk); tk += rng.exponential(.22)
     return x
-G(_B[0][0], _B[0][1], lambda d: ticktock(d)*.4+hum(d)*.3+birds(d)*.2)    # la porte, côté années 90 : horloge, oiseaux par la porte ouverte
-G(_B[1][0], _B[1][1], lambda d: ticktock(d)*.5+hum(d)*.35)                 # comptoir de l'agence
-G(_B[2][0], _B[2][1], lambda d: ticktock(d)*.6+hum(d)*.3)                  # bureau du conseiller
-G(_B[3][0], _B[3][1], lambda d: birds(d)*.3)                               # passage de la porte
-G(_B[4][0], _B[4][1], lambda d: birds(d)*.35+hum(d)*.15)                   # salon d'aujourd'hui, fenêtre sur la ville
-G(_B[5][0], _B[5][1], lambda d: birds(d)*.15+hum(d)*.25)                   # même salon, le soir
-G(_B[6][0], _B[6][1], lambda d: ticktock(d)*.4+hum(d)*.3)                  # retour à la porte
+def waves(d):   # clapotis contre les pilotis : bruit grave en houle lente, petites vaguelettes
+    n = int(d*SR); t = tt(n); sw = .55+.45*np.sin(2*np.pi*.13*t+1.3)*np.sin(2*np.pi*.07*t)
+    x = lp(rng.standard_normal(n), 700)*.012*sw; tk = .4
+    while tk < d-.3:
+        m = int(.4*SR); u = tt(m); add(x, bp(rng.standard_normal(m), 400, 1800)*np.sin(np.pi*u/.4)**2*.010*rng.uniform(.5, 1), tk); tk += rng.uniform(.9, 2.0)
+    return x
+def creak(d):   # bois du ponton qui grince, rare et discret
+    n = int(d*SR); x = np.zeros(n); tk = rng.uniform(1.5, 3.0)
+    while tk < d-.6:
+        m = int(.45*SR); u = tt(m); f = rng.uniform(180, 320)*(1+.15*u/.45)
+        add(x, bp(np.sign(np.sin(2*np.pi*np.cumsum(f+30*np.sin(2*np.pi*23*u))/SR))*.5, 300, 2000)*np.sin(np.pi*u/.45)*.006, tk); tk += rng.uniform(4, 7)
+    return x
+def gulls(d):   # mouettes très lointaines (création originale) : glissandos courts
+    n = int(d*SR); x = np.zeros(n); tk = rng.uniform(1, 2.5)
+    while tk < d-.8:
+        for k in range(rng.integers(1, 3)):
+            m = int(.3*SR); u = tt(m); f = 1400*(1-.35*u/.3)
+            add(x, np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*u/.3)*.012, tk+k*.35)
+        tk += rng.uniform(3.5, 6.5)
+    return lp(x, 4000)
+for (a_, b_, d_) in _B:
+    if d_ == 'phare': G(a_, b_, lambda d: waves(d)*.9+creak(d)*.6+ticktock(d)*0)      # la nuit au phare : les vagues seules, plus calmes
+    else: G(a_, b_, lambda d: waves(d)+creak(d)+gulls(d)*.6)                           # ponton au crépuscule
 d = int(.08*SR); fL, fR = fx.copy(), fx.copy(); fL[d:] += .15*fx[:-d]; fR[int(1.3*d):] += .12*fx[:-int(1.3*d)]
 sr_v, vo = wavfile.read(V.VOICE); vo = vo.astype(np.float32)/32768
 assert sr_v == SR, f'voice_full.wav doit être en {SR} Hz (trouvé {sr_v} Hz) : sinon la voix est accélérée et plus aiguë'

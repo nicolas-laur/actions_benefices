@@ -3,6 +3,8 @@
 Ce fichier garde l'essentiel de ce que Nicolas a validé, refusé ou corrigé, pour qu'une session neuve ne refasse pas les mêmes erreurs. Une ligne par leçon, la plus récente en haut de chaque section. Ajouter une ligne à chaque retour important.
 
 ## Ce qu'il attend de Claude
+- Clips assis de la banque (07/12) : classique_loupe_parle et classique_parle_compte_doigts montrent Mister Coin assis ; ne les utiliser que s'il y a un rebord ou une marche sous lui, sinon il flotte dans le vide. Vérifier Mister Coin toutes les deux secondes sur les maquettes, pas seulement aux images clés.
+- Pose doigt_leve refusée (07/12) : « pas bien » ; préférer une pose plus simple (neutre) pour un silence de réaction.
 - Versions 15 s (07/12) : ne plus en proposer dans les angles ni les livrables ; c'est une idée de projet pour plus tard, à ressortir seulement s'il la relance.
 - Carrousels (26/11) : un seul rendu, le format Instagram 4:5, qui sert aussi pour TikTok ; ne plus produire les images 9:16 (gain de temps).
 - Vérifier soi-même chaque version (image et son) avant de l'envoyer, et le dire franchement quand une partie n'est pas au niveau.

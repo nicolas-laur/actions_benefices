@@ -9,7 +9,7 @@ from scenes import NB, GD
 from veo_coin import VeoCoin
 FPS = 60; SRC = f'{D}/voix/voice_full.wav'; VOICE = f'{D}/voix/voice_montage.wav'
 # silences ajoutés (temps de la voix d'origine, durée) : choc après « trente-cinq ans », doigt levé après « Ça n'existe pas »
-# (pose fixe, le clip classique_non_tete n'a pas pu être généré), pouce après « perdre son argent »
+# (pose neutre fixe qui respire : clip classique_non_tete impossible, doigt_leve refusé le 07/12), pouce après « perdre son argent »
 INS = [(13.50, 1.3), (43.15, 0.9), (71.30, 1.1)]
 def sh(t): return t+sum(d for (a, d) in INS if t >= a)                     # temps voix d'origine -> temps vidéo
 def _montage():
@@ -67,9 +67,9 @@ CAPS = [(sh(a), sh(b), s_, GD) for (a, b, s_) in _C]
 T = dict(enveloppe=sh(15.80), parchemin=sh(23.43), coffret=sh(35.94), balance=sh(43.20), masque=sh(51.40), phare=sh(60.85), fin=sh(71.45))
 P = 'classique_parle_'
 QU, EX, IQ, EN, CO, CD = P+'question', P+'explique', P+'inquiet', P+'enthousiaste', P+'confidence', P+'compte_doigts'
-DP = 'classique_danse_parle_prudent'; LP = 'classique_loupe_parle'
-PLAN = [(0.0, [QU], 'voix'), (T['enveloppe'], [DP], 'voix'), (T['parchemin'], [CD], 'voix'), (T['coffret'], [EX], 'voix'),
-        (T['balance'], [IQ], 'voix'), (T['masque'], [LP], 'voix'), (T['phare'], [CO], 'voix'), (T['fin'], [QU], 'voix')]
+DP = 'classique_danse_parle_prudent'                                  # loupe_parle et parle_compte_doigts écartés (07/12) : poses assises, il flottait dans le vide
+PLAN = [(0.0, [QU], 'voix'), (T['enveloppe'], [DP], 'voix'), (T['parchemin'], ['classique_danse_parle_compte'], 'voix'), (T['coffret'], [EX], 'voix'),
+        (T['balance'], [IQ], 'voix'), (T['masque'], [EX], 'voix'), (T['phare'], [CO], 'voix'), (T['fin'], [QU], 'voix')]
 FEET = 1650
 class ParScene:
     """une banque VeoCoin par scène : le clip change net au changement de décor (pendant le saut), au lieu d'attendre un silence"""
@@ -99,6 +99,6 @@ class ParScene:
 BORNES = [p[0] for p in PLAN]
 MC = ParScene(BORNES, voix=VOICE, duree=DUR, x=540, pieds=FEET, largeur_piece=170, lisse=True, variete=1.5, silence_min=7, coupe_silence=True)
 # réactions muettes dans les silences ajoutés : (début, clip ou pose fixe, image de départ, image de fin) ; fins dans RX_FIN
-RX = [(sh(13.50)-1.3, 'classique_choc', 62, 138), (sh(43.15)-0.9, 'pose:doigt_leve', 0, 0), (sh(71.30)-1.1, 'classique_pouce', 75, 150)]
+RX = [(sh(13.50)-1.3, 'classique_choc', 62, 138), (sh(43.15)-0.9, 'pose:neutre', 0, 0), (sh(71.30)-1.1, 'classique_pouce', 75, 150)]
 RX_FIN = [sh(13.50), sh(43.15), sh(71.30)]
 def events(): return sorted([(h-.05, 'hop') for h in (MC._global_sequence() and MC.hops)])

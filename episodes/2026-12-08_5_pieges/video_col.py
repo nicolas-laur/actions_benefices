@@ -646,7 +646,7 @@ def alertes(cv, t, t0, rows, cy=525, t1=None, w=980, cx=540, size=40, sub=None):
     card(cv, t, t0, d, cy, w, h, t1, cx)
     a = ent(k, .35)*(1-ent(t-(t1-.3), .3) if t1 else 1); top = cy+30*(1-ent(k, .45))-h/2
     for i, (ta, e, txt) in enumerate(rows):
-        if t > ta and a > .01: EMO.append((e, cx-w/2+62, top+62+i*70, 52*back((t-ta)/.35), a))
+        if t > ta and a > .01: EMO.append((e, cx-w/2+60, top+62+i*70, 42*back((t-ta)/.35), a))
 def chiffre(cv, t, t0, big, line, sub, cy=525, t1=None, w=980, h=250, cx=540, bsize=80, colr='FFE27A', t_line=None):
     def d(kk, ww, hh):
         S.text(kk, big, ww/2, 78, 'k', bsize, colr, 'c', 1)
@@ -725,7 +725,7 @@ def b_phare(cv, c, t, k):
     card(cv, t, sh(63.21), d, 500, 790, 300, t1=sh(68.80), cx=PX)
     kk_ = t-sh(63.21); a2 = ent(kk_, .35)*(1-ent(t-(sh(68.80)-.3), .3)); top = 500+30*(1-ent(kk_, .45))-150
     for i, (ta, e) in enumerate(((sh(63.21), '✅'), (sh(64.54), '🚫'), (sh(66.09), '📱'))):
-        if t > ta and a2 > .01: EMO.append((e, PX-395+54, top+52+i*64, 48*back((t-ta)/.35), a2))
+        if t > ta and a2 > .01: EMO.append((e, PX-395+52, top+52+i*64, 36*back((t-ta)/.35), a2))
     a3 = ent(t-sh(68.87), .3)*(1-ent(t-(T_['fin']-.2), .3))                                  # la règle de l'AMF
     if a3 > 0:
         plate(c, PX, 420, 790, 260, a3)

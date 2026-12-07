@@ -38,3 +38,7 @@ Aucun visuel de jeu d'argent (pas de levier de machine, pas de jetons), aucun fa
 - « Système de Ponzi » : au sens strict, la formation qui rémunère le recrutement est une vente pyramidale (terme de l'AMF) ; la voix dit « une pyramide : comme un système de Ponzi », ce qui reste exact.
 - « Levier ×100 : −1 % = tout perdu » : calcul hors frais (une baisse de 1 % multipliée par 100 efface la mise).
 - « Plus de deux mille » : 2 137 cas d'usurpation relevés par l'AMF en 2025 (rapport annuel, p. 48-49).
+
+## Voix
+- voix_src.mp3 (ElevenLabs, Thomas, 79,1 s) accélérée de 7 % (atempo 1,07, validé par Nicolas) : voice_full.wav, 48 kHz mono, 73,9 s.
+- Transcription automatique impossible dans la session (modèle Hugging Face bloqué par le réseau) : Nicolas a réécouté la voix contre le script et l’a validée le 07/12 à 16 h 08.

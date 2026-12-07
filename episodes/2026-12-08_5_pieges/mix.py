@@ -368,8 +368,7 @@ def gulls(d):   # mouettes très lointaines (création originale) : glissandos c
         tk += rng.uniform(3.5, 6.5)
     return lp(x, 4000)
 for (a_, b_, d_) in _B:
-    if d_ == 'phare': G(a_, b_, lambda d: waves(d)*.9+creak(d)*.6+ticktock(d)*0)      # la nuit au phare : les vagues seules, plus calmes
-    else: G(a_, b_, lambda d: waves(d)+creak(d)+gulls(d)*.6)                           # ponton au crépuscule
+    G(a_, b_, lambda d: waves(d)*(.9 if d_ == 'phare' else 1.0))                     # clapotis seul : grincements et mouettes retirés le 07/12 (entendus comme des couinements)
 d = int(.08*SR); fL, fR = fx.copy(), fx.copy(); fL[d:] += .15*fx[:-d]; fR[int(1.3*d):] += .12*fx[:-int(1.3*d)]
 sr_v, vo = wavfile.read(V.VOICE); vo = vo.astype(np.float32)/32768
 assert sr_v == SR, f'voice_full.wav doit être en {SR} Hz (trouvé {sr_v} Hz) : sinon la voix est accélérée et plus aiguë'

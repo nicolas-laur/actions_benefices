@@ -661,7 +661,7 @@ def b_ponton(cv, c, t, k):
         plate(c, 540, 400, 980, 280, a0)
         paint(c, "LES 5 PIÈGES", 540, 345, 76, YEL, a=a0)
         paint(c, "QUI VISENT TA GÉNÉRATION", 540, 440, 46, CREAM, a=a0)
-        EMO.append(('🎣', 905, 300, 70, a0))
+        EMO.append(('🎣', 915, 350, 70, a0))
     a = ent(t-2.55, .25)*(1-ent(t-(sh(6.40)), .3))                                          # le lien avec la vidéo d'hier
     if a > 0:
         plate(c, 540, 400, 980, 280, a)
@@ -674,7 +674,7 @@ def b_ponton(cv, c, t, k):
         plate(c, 540, 400, 980, 260, a2)
         pop_text(c, f"LE REVERS{NB}?", 540, 360, 80, t, sh(6.64), YEL, a=a2)
         if t > sh(8.20): pop_text(c, "les arnaqueurs l'ont compris aussi", 540, 450, 40, t, sh(8.20), CREAM, a=a2, maxw=900)
-        if t > sh(6.9): EMO.append(('🎣', 905, 300, 70*back((t-sh(6.9))/.35), a2))
+        if t > sh(6.9): EMO.append(('🎣', 915, 360, 70*back((t-sh(6.9))/.35), a2))
     def d(kk, ww, hh):                                                                     # repère choc, tenu pendant le silence
         S.text(kk, f"57{NB}%", ww/2, 92, 'k', 120, 'FFE27A', 'c', 1)
         S.text(kk, "des victimes d'arnaques crypto", ww/2, 192, 'xb', 38, WHITE, 'c', 1)
@@ -744,7 +744,7 @@ def b_phare(cv, c, t, k):
         pop_text(c, f"ET TOI{NB}?", PX, 315, 78, t, T_['fin']+.1, YEL, a=a4)
         pop_text(c, "ON T'A DÉJÀ FAIT", PX, 405, 44, t, sh(72.3), CREAM, a=a4, maxw=760)
         pop_text(c, f"UNE DE CES PROPOSITIONS{NB}?", PX, 465, 44, t, sh(72.8), CREAM, a=a4, maxw=760)
-        if t > sh(73.3): EMO.append(('👇', PX+330, 300, 66*back((t-sh(73.3))/.35), a4))
+        if t > sh(73.3): EMO.append(('👇', PX+290, 318, 62*back((t-sh(73.3))/.35), a4))
     a5 = ent(t-(DUR-3.4), .4)
     if a5 > 0:
         plate(c, PX, 640, 790, 110, a5*.9)

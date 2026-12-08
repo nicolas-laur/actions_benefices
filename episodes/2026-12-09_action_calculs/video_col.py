@@ -440,15 +440,15 @@ T_ = V.T; sh = V.sh; DUR = V.DUR
 SC_ORDER = [(0.0, 'enquete'), (T_['liege_a'], 'liege'), (T_['registre_a'], 'registre'), (T_['liege_b'], 'liege'),
             (T_['registre_b'], 'registre'), (T_['tableau'], 'tableau_noir'), (T_['fin'], 'enquete')]
 NOMS = sorted({d for _, d in SC_ORDER})
-# images source montrées (24 i/s) : bureau 175 → 239 (le plateau reste sous les sous-titres) ; liège 0 → 130 (panoramique lent) ;
+# images source montrées (24 i/s) : bureau 100 → 150 puis 150 → 185 (Mister Coin assis au bord avant du plateau) ; liège 0 → 130 (panoramique lent) ;
 # registre 0 → 60 puis retour 60 → 0 (au-delà, Veo fait disparaître le plateau verni) ; tableau noir 0 → 70 (travelling avant)
-KN = {('enquete', 0.0): [(0.0, 175), (T_['liege_a'], 205)],
+KN = {('enquete', 0.0): [(0.0, 100), (T_['liege_a'], 150)],
       ('liege', T_['liege_a']): [(T_['liege_a'], 0), (T_['registre_a'], 60)],
       ('registre', T_['registre_a']): [(T_['registre_a'], 0), (T_['liege_b'], 60)],
       ('liege', T_['liege_b']): [(T_['liege_b'], 60), (T_['registre_b'], 130)],
       ('registre', T_['registre_b']): [(T_['registre_b'], 60), (T_['tableau'], 0)],
       ('tableau_noir', T_['tableau']): [(T_['tableau'], 0), (T_['fin'], 70)],
-      ('enquete', T_['fin']): [(T_['fin'], 205), (DUR, 239)]}
+      ('enquete', T_['fin']): [(T_['fin'], 150), (DUR, 185)]}
 XOFF = {('liege', T_['liege_a']): 60, ('liege', T_['liege_b']): 183}       # sur l'étagère du liège, il démarre un peu à droite et suit le panoramique
 def bloc(t):
     i = max(j for j, (a, d) in enumerate(SC_ORDER) if t >= a or j == 0); a, d = SC_ORDER[i]
@@ -484,8 +484,18 @@ def _interp_track(P, s):
     P = np.asarray(P); i = int(np.clip(s, 0, len(P)-1.001)); u = s-i; return P[i]*(1-u)+P[min(i+1, len(P)-1)]*u
 REFLET = {d: True for d in NOMS}
 BORD = {'liege': 50, 'tableau_noir': 90, 'enquete': 95, 'registre': 140}      # bord avant de la surface sous ses pieds : le reflet s'arrête là
+BORDS = json.load(open(f'{D}/decors/bords.json'))                                  # bord avant du plateau (y à l'écran) par image source, polynôme
+ASSIS = {'enquete', 'registre'}                                                        # au bord du bureau, jambes pendantes (clips assis)
+SEAT_DY = {'classique_parle_compte_doigts': 136, 'classique_loupe_parle': 154}         # des pieds pendants au bas de la pièce (mesuré le 25/11)
+SEAT_X = {'enquete': 560, 'registre': 540}
+def clip_at(t):
+    try: return V.MC.clip(t)
+    except Exception: return 'classique_loupe_parle'
 def ground(t):
     a, b, d = bloc(t)
+    if d in ASSIS:
+        s = src_f(d, a, t); e = float(np.polyval(BORDS[d], s))
+        return SEAT_X[d], e+SEAT_DY.get(clip_at(t), 145)-12, 1.0, e, False
     s = src_f(d, a, t); tr = _track(d)
     p = _interp_track(tr['p'], s-tr['i0']); sc = float(np.interp(s-tr['i0'], range(len(tr['s'])), tr['s']))
     sc = 1+(sc-1)*.3                                                                      # il grandit à peine avec le travelling : taille quasi constante
@@ -525,7 +535,8 @@ def _rx(t, X, Y):
 def _layer24(t, X, Y):
     r = _rx(t, X, Y)
     if r is not None: return r
-    rgb_, al = V.MC.layer(t, X, Y+V.MC.hop_dy(t)); return rgb_.astype(np.float32), al.astype(np.float32)
+    hop = 0 if bloc(t)[2] in ASSIS else V.MC.hop_dy(t)                         # pas de petit saut quand il est assis
+    rgb_, al = V.MC.layer(t, X, Y+hop); return rgb_.astype(np.float32), al.astype(np.float32)
 def coin_layer(t, X, Y):
     i = math.floor(t*24+1e-6); u = t*24-i
     C0, A0 = _layer24((i+.5)/24, X, Y)
@@ -554,6 +565,8 @@ def coin_col(cv_rgb, t):
         m = np.zeros((H, W), np.float32); k = max(.12, 1-hgt/260)
         cv2.ellipse(m, (int(x), int(sol)), (int(110*k), int(16*k)), 0, 0, 360, .55*k, -1); cv_rgb = cv_rgb*(1-cv2.GaussianBlur(m, (0, 0), 10)[..., None])
         return CI.integrer(cv_rgb, C, A, (x, y), sc, reflet=False, sol=max(0.0, 1-hgt/25))
+    if bloc(t)[2] in ASSIS:                                                    # assis : la pièce repose sur le bord, ombre de contact sur le plateau
+        return CI.integrer(cv_rgb, C, A, (x, bord+2), sc, reflet=False)
     C, A = CI.poser_au_sol(C, A, x, y)
     return CI.integrer(cv_rgb, C, A, (x, y), sc, bord_y=bord, reflet=reflet)
 

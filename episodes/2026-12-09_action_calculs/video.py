@@ -8,7 +8,7 @@ D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); sys.path.
 from scenes import NB, GD
 from veo_coin import VeoCoin
 FPS = 60; SRC = f'{D}/voix/voice_full.wav'; VOICE = f'{D}/voix/voice_montage.wav'
-# silences ajoutés (temps de la voix d'origine, durée) : sceptique après « pas à n'importe quel prix ! », inquiet après « quinze milliards de plus »,
+# silences ajoutés (temps de la voix d'origine, durée) : après « pas à n'importe quel prix ! » et « quinze milliards de plus » (assis, le clip continue),
 # choc après « perd vingt-sept pour cent »
 INS = [(4.30, 0.6), (33.05, 0.6), (64.75, 0.9)]
 def sh(t): return t+sum(d for (a, d) in INS if t >= a)                     # temps voix d'origine -> temps vidéo
@@ -65,8 +65,9 @@ CAPS = [(sh(a), sh(b), s_, GD) for (a, b, s_) in _C]
 T = dict(liege_a=sh(12.70), registre_a=sh(25.40), liege_b=sh(33.20), registre_b=sh(53.50), tableau=sh(58.20), fin=sh(69.70))
 P = 'classique_parle_'
 QU, EX, IQ, EN, CO = P+'question', P+'explique', P+'inquiet', P+'enthousiaste', P+'confidence'
-PLAN = [(0.0, [QU], 'voix'), (T['liege_a'], [EX], 'voix'), (T['registre_a'], [IQ], 'voix'), (T['liege_b'], [EX], 'voix'),
-        (T['registre_b'], [CO], 'voix'), (T['tableau'], [EN], 'voix'), (T['fin'], [QU], 'voix')]
+LOUPE, DOIGTS = 'classique_loupe_parle', 'classique_parle_compte_doigts'      # clips assis (retour du 08/12) : au bord du bureau, jambes pendantes
+PLAN = [(0.0, [LOUPE], 'voix'), (T['liege_a'], [EX], 'voix'), (T['registre_a'], [DOIGTS], 'voix'), (T['liege_b'], [EX], 'voix'),
+        (T['registre_b'], [LOUPE], 'voix'), (T['tableau'], [EN], 'voix'), (T['fin'], [DOIGTS], 'voix')]
 FEET = 1650
 class ParScene:
     """une banque VeoCoin par scène : le clip change net au changement de décor (pendant le saut), au lieu d'attendre un silence"""
@@ -96,6 +97,6 @@ class ParScene:
 BORNES = [p[0] for p in PLAN]
 MC = ParScene(BORNES, voix=VOICE, duree=DUR, x=540, pieds=FEET, largeur_piece=170, lisse=True, variete=1.5, silence_min=7, coupe_silence=True)
 # réactions muettes dans les silences ajoutés : (début, clip ou pose fixe, image de départ, image de fin) ; fins dans RX_FIN
-RX = [(sh(4.30)-0.6, 'pose:sceptique', 0, 0), (sh(33.05)-0.6, 'pose:sueur', 0, 0), (sh(64.75)-0.9, 'classique_choc', 70, 138)]
-RX_FIN = [sh(4.30), sh(33.05), sh(64.75)]
+RX = [(sh(64.75)-0.9, 'classique_choc', 70, 138)]                       # assis sur le bureau aux deux premiers silences : le clip assis continue
+RX_FIN = [sh(64.75)]
 def events(): return sorted([(h-.05, 'hop') for h in (MC._global_sequence() and MC.hops)])

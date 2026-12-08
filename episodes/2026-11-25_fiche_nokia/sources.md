@@ -1,4 +1,10 @@
-# Sources : Fiche entreprise n°6, Nokia (chiffres arrêtés à la clôture du mercredi 02/12/2026, mise à jour du 03/12 ; version initiale du 24/11)
+# Sources : Fiche entreprise n°6, Nokia (chiffres arrêtés à la clôture du lundi 07/12/2026, mise à jour du 08/12 ; versions précédentes du 03/12 et du 24/11)
+
+## Mise à jour du 08/12/2026 (remplace les lignes de cours, de conversion et de ratios des mises à jour précédentes)
+- [RECOUPÉ] Cours NOKIA (Nasdaq Helsinki) du 07/12/2026 : 7,214 € (−1,9 %), dernier cours à 18 h 29 (heure d'Helsinki), après l'enchère de clôture ; clôture précédente 7,352 € (04/12). 6ix (cotation différée, capitalisation 40,82 Md€ = 7,214 × 5,66 Md d'actions) ; cohérent avec Inderes (7,18 € à 14 h 46) et le certificat NOK de New York (7,75 $ à la clôture du 07/12, Yahoo Finance, soit 7,13 € au taux BCE). https://6ix.com/stock/aquiseu-1nokim/nokia-oyj-1 . À reconfirmer sur Nasdaq Nordic avant publication.
+- [OK, calcul] Capitalisation : 7,214 × 5 661,9 M = 40,8 Md€, affiché « ≈ 41 Md€ ». Variation depuis le record de clôture du 03/06 : 7,214 / 14,805 − 1 = −51,3 %, affiché « −51 % ». PER : 7,214 / 0,1397 = 51,6, affiché « 52 ». Rendement : 0,14 / 7,214 = 1,94 %, affiché « 1,9 % ».
+- [OK] Taux BCE du 07/12/2026 : 1 € = 11,2140 SEK ; 1 € = 1,0865 $ (Banque de France). Ericsson : 59,478 / 11,214 = 5,30 Md€ ; Cisco : 18,517 / 1,0865 = 17,04 Md€. https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-de-change-parites-quotidiennes-2026-12-07
+- [OK] Nouvelles depuis le 03/12 sans effet sur la fiche : validation de l'AI-RAN avec Nvidia et T-Mobile (communiqué du 01/12), contrat de centre de données avec Neysa en Inde (01/12). Pas de nouveau relevé 13F de Nvidia.
 
 ## Mise à jour du 03/12/2026 (remplace les lignes de cours, de conversion et de ratios ci-dessous)
 - [RECOUPÉ] Clôture NOKIA (Nasdaq Helsinki) du 02/12/2026 : 7,330 € (−1,80 %). Investing.com, Yahoo Finance (NOKIA.HE, capitalisation 41,48 Md€). https://www.investing.com/equities/nokia-finland-historical-data

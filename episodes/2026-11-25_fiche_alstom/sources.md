@@ -1,4 +1,11 @@
-# Sources : Fiche entreprise n°5, Alstom (chiffres arrêtés à la clôture du mercredi 02/12/2026, mise à jour du 03/12 ; version initiale du 24/11)
+# Sources : Fiche entreprise n°5, Alstom (chiffres arrêtés à la clôture du lundi 07/12/2026, mise à jour du 08/12 ; versions précédentes du 03/12 et du 24/11)
+
+## Mise à jour du 08/12/2026 (remplace les lignes de cours et de conversion des mises à jour précédentes)
+- [RECOUPÉ] Clôture ALO du 07/12/2026 : 9,208 € (−1,14 %), BFM Bourse (marquée « (c) ») ; Boursorama : valorisation 4 260 M€ (= 9,208 × 462,6 M). Clôtures précédentes : 9,500 € le 03/12, 9,314 € le 04/12. https://www.tradingsat.com/alstom-FR0010220475/
+- [OK, calcul] Variation depuis le 1er janvier : 9,208 / 25,17 − 1 = −63,4 %, toujours affiché « −63 % » (cours du 31/12/2025 implicite tiré de Zonebourse, voir plus bas). Capitalisation : 9,208 × 462,6 M = 4,26 Md€, affiché « ≈ 4,3 Md€ ».
+- [OK] Communiqué du 03/12/2026 : contrats d'environ 1,7 Md£ (1,9 Md€) pour 149 rames Adessia Stream de Southeastern (Royaume-Uni), dont environ 1,6 Md£ (1,8 Md€) de matériel roulant et 140 M£ de services sur huit ans, enregistrés au 3e trimestre 2026/27. https://ml-eu.globenewswire.com/Resource/Download/321c1ccb-46fd-46c1-9e53-afef5ce4b549 . Diapo 9 : « Commandes du trimestre, dont 1,2 Md€ le 23/11 et 1,9 Md€ le 03/12. »
+- [OK] Taux BCE du 07/12/2026 : 1 € = 0,9259 CHF (Banque de France) ; carnet de Stadler : 33,3 / 0,9259 = 36,0 Md€. https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-de-change-parites-quotidiennes-2026-12-07
+- [RECOUPÉ] Objectifs de cours abaissés par Exane BNP Paribas (12 €, 04/12) et JP Morgan (11,80 €, 03/12) : non repris dans la fiche (pas d'objectif de cours, règle du format).
 
 ## Mise à jour du 03/12/2026 (remplace les lignes de cours, de conversion et de variation ci-dessous)
 - [RECOUPÉ] Clôture ALO du 02/12/2026 : 9,190 € (+0,70 %). Zonebourse ; Euronext (clôture du 01/12 : 9,126 €). https://www.zonebourse.com/cours/action/ALSTOM-4607/

@@ -6,8 +6,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from carrousel import *
 
 # ---------- paramètres du jour (seul bloc à changer pour mettre la fiche à jour ; voir sources.md, section 0) ----------
-JOUR = "02/12"                    # date de clôture retenue (mise à jour du 03/12)
-P = 7.330                         # clôture NOKIA (€), Nasdaq Helsinki
+JOUR = "07/12"                    # date de clôture retenue (mise à jour du 08/12)
+P = 7.214                         # clôture NOKIA (€), Nasdaq Helsinki
 RECORD = 14.805                   # record de clôture (03/06/2026)
 NA = 5661.925037                  # actions hors autodétention (M) : 5 742 239 696 − 80 314 659 (Nokia, 09/11/2026)
 def e(x): return x                # montants déjà en euros
@@ -165,7 +165,7 @@ def s_div(cv, c):
     rangee(c, 795, [('ok', "Hausse depuis 2022", "0,06 → 0,14 €", ""), ('neutre', "Rendement ("+JOUR+")", fmt(0.14/P*100, 1)+NB+"%", "0,14 € par an")])
     rangee(c, 901, [('ko', "Distribution", "> 100" + NB + "%", "du bénéfice 2025"), ('neutre', "Prochain versement", "Février", "0,03 € au plus")])
     pied(cv, c, "Le dividende remonte depuis 2022, mais Nokia verse plus que son bénéfice de 2025 (environ 0,12 € par action) : "
-         "il puise dans sa trésorerie. Action finlandaise : impôt retenu en Finlande, récupérable en partie.", 'reflechit', "1,9 %|de rendement", 1030)
+         "il puise dans sa trésorerie. Action finlandaise : impôt retenu en Finlande, récupérable en partie.", 'reflechit', fmt(0.14/P*100, 1)+" %|de rendement", 1030)
 
 # ---------- 8. face à ses rivaux ----------
 def s_rivaux(cv, c):
@@ -175,12 +175,12 @@ def s_rivaux(cv, c):
     logo_plein(cv, 'NOKIA', xs[0]-90, 408, 180); logo_plein(cv, 'ERIC', xs[1]-95, 408, 34); text(c, "ERICSSON", xs[1]-50, 408, 'k', 34, '0082F0', 'l')
     logo_plein(cv, 'CSCO', xs[2]-60, 408, 120)
     text(c, "CHIFFRE D'AFFAIRES DU TRIMESTRE (MD€)", 80, 470, 'xb', 21, CL_GREY, 'l', 1, 3)
-    graphique(c, ["", "", ""], [5.154, 59.478/11.228, 18.517/1.0856], 40, 1040, 700, 530, couleur=CL_GOLD, fmt_b=lambda v: fmt(v), bw=150)
+    graphique(c, ["", "", ""], [5.154, 59.478/11.214, 18.517/1.0865], 40, 1040, 700, 530, couleur=CL_GOLD, fmt_b=lambda v: fmt(v), bw=150)
     for lab, vals, cols_, y in [("CROISSANCE SUR UN AN", ["+9" + NB + "%", "+7" + NB + "%", "+24" + NB + "%"], [CL_GREEN]*3, 765),
                                 ("MARGE D'EXPLOITATION PUBLIÉE", ["3,8" + NB + "%", "14,9" + NB + "%", "30,2" + NB + "%"], [CL_INK]*3, 865)]:
         text(c, lab, 80, y, 'xb', 21, CL_GREY, 'l', 1, 3)
         for x, vv, cc in zip(xs, vals, cols_): text(c, vv, x, y+48, 'k', 40, cc, 'c')
-    src(c, "Croissance à change constant (Nokia, Ericsson), publiée (Cisco). Taux BCE du 02/12 : 1 € = 11,228 SEK ; 1 € = 1,0856 $.", 995)
+    src(c, "Croissance à change constant (Nokia, Ericsson), publiée (Cisco). Taux BCE du 07/12 : 1 € = 11,214 SEK ; 1 € = 1,0865 $.", 995)
     src(c, "Nokia : 11,7 % de marge hors restructurations. Sources : résultats publiés.", 1019)
     pied(cv, c, "Face à Ericsson, son jumeau suédois, Nokia vend autant mais gagne beaucoup moins ce trimestre, plombé par ses restructurations. "
          "Cisco, déjà passé en fiche, est trois fois plus gros.", 'site_longue_vue', "Même taille|qu'Ericsson", 1050)

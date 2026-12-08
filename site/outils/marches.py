@@ -66,6 +66,7 @@ SERIES = {
     'cap': ('CAP.PA', 'Capgemini', 'Actions européennes|Tech', 'EUR'),
     'stm': ('STMPA.PA', 'STMicroelectronics', 'Actions européennes|Tech', 'EUR'),
     'ubi': ('UBI.PA', 'Ubisoft', 'Actions européennes|Tech', 'EUR'),
+    'nokia': ('NOKIA.HE', 'Nokia', 'Actions européennes|Tech', 'EUR'),
     'novo': ('NOVO-B.CO', 'Novo Nordisk', 'Actions européennes|Santé', 'DKK'),
     'san': ('SAN.PA', 'Sanofi', 'Actions européennes|Santé', 'EUR'),
     'azn': ('AZN.L', 'AstraZeneca', 'Actions européennes|Santé', 'GBP'),
@@ -108,7 +109,7 @@ BANDEAU = ['cac40', 'sp500', 'nasdaq', 'dow', 'dax', 'stoxx50', 'nikkei', 'eurus
            'nvda', 'aapl', 'msft', 'amzn', 'googl', 'meta', 'tsla', 'mc', 'rms', 'tte', 'air', 'asml', 'novo']
 
 # valeurs dont les fiches entreprises recalculent chaque soir le cours, la capitalisation, le PER et le rendement (site/cours.py)
-COURS = ['nvda', 'amd', 'avgo', 'googl', 'msft', 'aapl', 'amzn', 'meta', 'mu', 'su', 'tte', 'mcd', 'csco']
+COURS = ['nvda', 'amd', 'avgo', 'googl', 'msft', 'aapl', 'amzn', 'meta', 'mu', 'su', 'tte', 'mcd', 'csco', 'nokia']
 
 def taux_bce():
     """taux de référence BCE du jour (1 € = x $), publié vers 16 h ; None si la BCE ne répond pas"""

@@ -1,6 +1,7 @@
-# Comment savoir si une action est intéressante ? (v3, script à valider, 08/12)
+# Comment savoir si une action est intéressante ? (v3.1, validé le 08/12)
 
 Exemple réel : Schneider Electric, chiffres arrêtés à la clôture du lundi 07/12/2026. 1930 Technicolor, Mister Coin tout du long, cible 70 à 75 s.
+Définitions ajoutées (08/12, 10 h 33) : croissance et value définies dans la phrase du PER, et sous chaque curseur de la règle (« Croissance : bénéfices en forte hausse », « Value : entreprise mûre, gros dividende »).
 Réécriture demandée par Nicolas (08/12, 10 h 14) : raconter l'histoire pédagogique de l'analyse d'un titre qui lui fait envie, à la première personne ; Schneider sert de démonstration, l'idée doit valoir pour toute action (« pas à n'importe quel prix »). La comparaison avec l'OAT passe à l'écran seulement (plaque du PER).
 Ajout de Nicolas (08/12, 8 h 23) : graphique animé du cours pour montrer qu'un achat trop cher écrase la performance, en rappelant que personne, même les professionnels, ne sait repérer le point bas.
 Choix de Nicolas (08/12, 8 h 20) : PER passé et attendu, avec la différence entre croissance et value ; dividende comme 5e indicateur (pas de PEG) ; dette avec les obligations nouvelles de PTC ; décor du bureau d'enquêteur (Black Friday, 25/11) ; logo Schneider autorisé ; transparence : Nicolas ne détient pas l'action mais envisage d'en acheter, et le dit.
@@ -9,15 +10,15 @@ Ton : pédagogique, on montre comment lire les chiffres, aucune conclusion « ac
 ## Texte pour la voix (sans balise de silence)
 
 On a tous une action qui nous fait envie. Mais pas à n'importe quel prix ! Moi, c'est Schneider Electric. Je n'en ai pas encore, alors voici les cinq calculs que je fais pour savoir si c'est une bonne affaire. Enregistre-les pour tes actions.
-D'abord : est-ce qu'elle grandit ? Ses ventes passent de vingt-neuf à quarante milliards en quatre ans, plus huit virgule six pour cent par an. C'est une entreprise de croissance.
+D'abord : est-ce qu'elle grandit ? Ses ventes passent de vingt-neuf à quarante milliards en quatre ans, plus huit virgule six pour cent par an.
 Ensuite : est-ce qu'il lui reste du cash ? Sur cent euros de ventes, onze euros cinquante de trésorerie libre.
 Combien elle doit ? Quinze milliards, un peu plus de trois ans de ce cash. Mais pour racheter PTC, elle emprunte environ quinze milliards de plus.
-Et surtout, le prix. Je divise le cours par le bénéfice par action : c'est le P.E.R. Vingt-six fois les bénéfices de l'an dernier, vingt-deux fois ceux attendus cette année. Pour une valeur de croissance, c'est courant : tu paies les bénéfices de demain. Une valeur dite value, comme TotalEnergies, tourne autour de sept.
+Et surtout, le prix. Je divise le cours par le bénéfice par action : c'est le P.E.R. Vingt-six fois les bénéfices de l'an dernier, vingt-deux fois ceux attendus cette année. Pour une valeur de croissance, dont les bénéfices montent vite, c'est courant : tu paies ceux de demain. Une valeur dite value, plus mûre, qui grandit peu mais verse de gros dividendes, comme TotalEnergies, tourne autour de sept.
 Enfin, le dividende : un virgule huit pour cent du cours, la moitié du bénéfice.
 Le prix change tout : celui qui a acheté au plus haut d'août, à trente-six fois les bénéfices, perd vingt-sept pour cent. Même entreprise, mêmes ventes record. Et le point bas, même les pros ne le voient pas venir.
 Moi, ces calculs me disent à quel prix j'accepte d'acheter. Et toi, quelle action te fait envie ? Dis-le-moi en commentaire.
 
-Environ 240 mots : 75 à 77 s de voix, 78 à 80 s avec les silences, au plafond : les silences de réaction seront courts.
+Environ 245 mots : 76 à 78 s de voix, 80 s avec des silences de réaction courts.
 Silences de réaction au montage : après « pas à n'importe quel prix ! » (Mister Coin sceptique, loupe), après « quinze milliards de plus » (sourcils inquiets), après « vingt-sept pour cent » (choc, sobre).
 « P.E.R. » doit être épelé (pé, eu, erre) : à vérifier à l'écoute de la voix.
 
@@ -44,3 +45,4 @@ Pas de jetons, de dés, de cartes ni de roulette ; aucun faux écran d'appli ou 
 - Comparer le rendement bénéficiaire à l'OAT est un repère, pas un rendement garanti de l'action : la plaque dit « bénéfice », jamais « gain ».
 - Graphique du prix : « moins trois pour cent » = 228,05 / 234,90 − 1 = −2,9 % hors dividende (−1,1 % avec les 4,20 € versés en mai) ; « vingt-sept pour cent » = 228,05 / 311,00 − 1 = −26,7 % (plus haut de clôture, 12/08/2026 ; 312,30 € en séance le 13/08). PER à l'achat : 234,90 / 8,32 (BPA ajusté 2024, le seul connu au 31/12/2025) = 28,2 ; 311,00 / 8,59 = 36,2. Série des 240 clôtures du 31/12/2025 au 07/12/2026 dans `cours_su.csv` (fichier Google Sheets fourni par Nicolas le 08/12), recoupée sur quatre points avec Euronext et la presse : 234,90 € (31/12), 303,00 € (02/10), 237,50 € (30/10), 228,05 € (07/12). Plus bas de l'année : 216,65 € le 25/11.
 - « Jamais autant vendu » : chiffre d'affaires du 3e trimestre 2026, 11 460 M€, record trimestriel (communiqué du 16/10/2026).
+- Définitions : Schneider, ventes +8,6 %/an (2021-2025), rendement 1,8 % ; TotalEnergies, ventes −0,6 %/an sur la même période, rendement 4,2 % (3,40 € pour 81,05 € au 07/12).

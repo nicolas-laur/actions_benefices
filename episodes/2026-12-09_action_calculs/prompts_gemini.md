@@ -30,14 +30,14 @@ Le graphique du cours (courbe, points d'achat, flèches) sera dessiné par-dessu
 
 ## Voix à générer (ElevenLabs, voix de Thomas)
 
-Texte v3 du script (réécrit à la première personne le 08/12, à valider avant de générer), à générer d'un seul tenant, sans balise de silence. Les silences de réaction se règlent au montage.
+Texte v3.1 du script (validé le 08/12 à 10 h 33, définitions croissance et value comprises), à générer d'un seul tenant, sans balise de silence. Les silences de réaction se règlent au montage.
 
 ```
 On a tous une action qui nous fait envie. Mais pas à n'importe quel prix ! Moi, c'est Schneider Electric. Je n'en ai pas encore, alors voici les cinq calculs que je fais pour savoir si c'est une bonne affaire. Enregistre-les pour tes actions.
-D'abord : est-ce qu'elle grandit ? Ses ventes passent de vingt-neuf à quarante milliards en quatre ans, plus huit virgule six pour cent par an. C'est une entreprise de croissance.
+D'abord : est-ce qu'elle grandit ? Ses ventes passent de vingt-neuf à quarante milliards en quatre ans, plus huit virgule six pour cent par an.
 Ensuite : est-ce qu'il lui reste du cash ? Sur cent euros de ventes, onze euros cinquante de trésorerie libre.
 Combien elle doit ? Quinze milliards, un peu plus de trois ans de ce cash. Mais pour racheter PTC, elle emprunte environ quinze milliards de plus.
-Et surtout, le prix. Je divise le cours par le bénéfice par action : c'est le P.E.R. Vingt-six fois les bénéfices de l'an dernier, vingt-deux fois ceux attendus cette année. Pour une valeur de croissance, c'est courant : tu paies les bénéfices de demain. Une valeur dite value, comme TotalEnergies, tourne autour de sept.
+Et surtout, le prix. Je divise le cours par le bénéfice par action : c'est le P.E.R. Vingt-six fois les bénéfices de l'an dernier, vingt-deux fois ceux attendus cette année. Pour une valeur de croissance, dont les bénéfices montent vite, c'est courant : tu paies ceux de demain. Une valeur dite value, plus mûre, qui grandit peu mais verse de gros dividendes, comme TotalEnergies, tourne autour de sept.
 Enfin, le dividende : un virgule huit pour cent du cours, la moitié du bénéfice.
 Le prix change tout : celui qui a acheté au plus haut d'août, à trente-six fois les bénéfices, perd vingt-sept pour cent. Même entreprise, mêmes ventes record. Et le point bas, même les pros ne le voient pas venir.
 Moi, ces calculs me disent à quel prix j'accepte d'acheter. Et toi, quelle action te fait envie ? Dis-le-moi en commentaire.

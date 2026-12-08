@@ -23,6 +23,7 @@ Ce fichier garde l'essentiel de ce que Nicolas a validé, refusé ou corrigé, p
 - Panneaux et compteurs : apparition et disparition en fondu, jamais d'un coup.
 
 ## Mise en scène et motion design
+- Vidéo « action intéressante ? » (08/12) : quand le décor a un bureau ou un rebord, exploiter les clips assis (loupe_parle, parle_compte_doigts), bord avant suivi image par image (decors/bords.json) ; les explications se construisent en motion design dans le verre (barres qui montent, division posée, règle graduée, camembert), validé sur un test avant les maquettes. Vérifier chaque plan Gemini sur toute sa durée : Veo peut faire disparaître un élément pendant le travelling (plateau verni du bureau de près), n'en garder alors que la partie saine.
 - Plaques de verre « glitchées » (04/12) : le verre recalculé 12 fois par seconde montrait en relief le décor d'une image précédente (et celui de la scène d'avant après une transition), avec un clignotement. Le verre est désormais recalculé à chaque image et par décor (tp_fast et plate dans video_col.py) : ne plus jamais mettre l'effet de verre en cache d'une image à l'autre.
 - Vidéo « Combien tu coûtes à ton patron ? » (04/12) : premier essai de décor dessiné (trieuse de pièces) refusé, « trop cartoon et peu exploitable » (tubes de couleur opaque, façade plate, aucune pièce). Décors réalistes de film d'époque Technicolor validés à la place, Mister Coin cartoon intégré dedans (modèle Miss Minutes). Pour ces décors, agrandissement Lanczos + accentuation (agrandir.py de l'épisode) au lieu de Real-ESRGAN animevideov3, qui lisse le grain du bois et du laiton.
 - Chiffre dit à la voix différent de l'écran (269 contre 270, voix générée avant la correction) : phrase régénérée seule et recollée au même niveau sonore (04/12). Toujours vérifier la transcription de la voix contre le script validé dès réception.
@@ -58,6 +59,7 @@ Ce fichier garde l'essentiel de ce que Nicolas a validé, refusé ou corrigé, p
 - Retirer les éléments décoratifs du haut et les accessoires qui détournent l'attention (cochon) ; Mister Coin avec les étoiles dans les yeux en bas a été apprécié.
 
 ## Textes et ton
+- Script d'un sujet « méthode » (08/12) : raconter l'histoire pédagogique à la première personne (« Moi, c'est Schneider Electric… voici les calculs que je fais »), l'exemple réel au service de l'idée générale, plutôt qu'une liste de chiffres ; définir chaque notion employée (croissance, value).
 - Invitation « aime, enregistre, partage » : grande, trois pictos en rebond sur toute la plaque, pas une petite pastille (25/11).
 - Chiffre dit à la voix vérifié contre le cours du jour avant le rendu : Netflix était passé sous « plus de 5 000 fois », phrase régénérée en « près de 5 000 fois » et recollée dans le même créneau (25/11).
 - À tester sur les prochaines vidéos (25/11, après le bilan Metricool) : une incitation discrète à aimer, enregistrer ou partager dès le début de la vidéo (pas seulement dans la légende). Sur Instagram, les vidéos qui décollent sont celles qu'on enregistre : un calcul personnel à garder (dividendes, or, millionnaire : 22 à 25 enregistrements, contre 0 à 9 pour les autres).

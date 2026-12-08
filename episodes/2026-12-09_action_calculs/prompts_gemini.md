@@ -43,4 +43,4 @@ Pourquoi le prix compte ? Acheté le trente et un décembre, tu es à moins troi
 Transparence : je n'en ai pas, mais j'envisage d'en acheter. Et toi, tu regardes lequel de ces chiffres avant d'acheter ?
 ```
 
-Attendre ma confirmation du taux de l'OAT (Banque de France) avant de générer : si le TEC 10 du 07/12 diffère de 4,47 %, je corrige « quatre euros quarante-sept » avant.
+Taux de l'OAT confirmé : 4,4738 % à la clôture du 07/12/2026 (Reuters, repris par Boursorama), soit « quatre euros quarante-sept ». La voix peut être générée.

@@ -3,6 +3,7 @@
 Ce fichier garde l'essentiel de ce que Nicolas a validé, refusé ou corrigé, pour qu'une session neuve ne refasse pas les mêmes erreurs. Une ligne par leçon, la plus récente en haut de chaque section. Ajouter une ligne à chaque retour important.
 
 ## Ce qu'il attend de Claude
+- Prompts Gemini et texte de la voix (08/12) : toujours livrés dans un fichier .md dédié, envoyé dans la conversation (pas seulement dans la réponse ni seulement sur le dépôt).
 - Clips assis de la banque (07/12) : classique_loupe_parle et classique_parle_compte_doigts montrent Mister Coin assis ; ne les utiliser que s'il y a un rebord ou une marche sous lui, sinon il flotte dans le vide. Vérifier Mister Coin toutes les deux secondes sur les maquettes, pas seulement aux images clés.
 - Pose doigt_leve refusée (07/12) : « pas bien » ; préférer une pose plus simple (neutre) pour un silence de réaction.
 - Ambiances synthétisées (07/12) : grincement de bois en dents de scie et mouettes en glissando entendus comme des « couinements » ; s'en tenir à des ambiances de souffle (clapotis, vent, rumeur).

@@ -18,7 +18,10 @@ Style: cinematic photorealistic live-action film, shot on 35 mm film with a 1930
 
 ## 1. [decor_porte] : la porte du coffre et la rumeur (accroche, rumeur)
 
-« A huge round 1930s bank vault door made of polished steel and brass, closed, seen from the front in an Art Deco vault hall with cream marble walls and brass fittings; on the door, a large central brass handwheel with spokes, a combination dial without any numbers, and a ring of massive shiny bolts. Several old newspapers with blurred, unreadable columns and no headlines drift slowly through the air and glide across the polished floor, as if pushed by a draft. In the foreground, a wide threshold of polished cream marble, glossy like a mirror, runs across the whole width of the image and reflects the brass and the warm ceiling lamps; its middle part is free and well lit. The camera very slowly pushes in toward the door. »
+v2 du 09/12 à 19 h 25 : le premier essai montrait une porte posée seule au milieu d'un hall, entre deux colonnes. Le prompt impose désormais un mur blindé qui remplit tout le fond, avec la porte encastrée dedans.
+
+
+« The back wall of a 1930s bank vault room fills the whole background from floor to ceiling and from edge to edge: a massive armored wall of riveted polished steel plates framed by cream marble and brass Art Deco moldings. Set flush into the middle of this wall, as its only opening, a huge round vault door of polished steel and brass, closed and sealed into a thick circular steel frame built into the masonry; its giant hinge arm is bolted into the wall on the left. On the door, a large central brass handwheel with spokes, a small combination dial without any numbers, and a ring of massive shiny bolts locked into the frame. The door clearly belongs to the wall: there is no space around it, behind it or beside it, and nothing can be seen through or around it. A few old newspapers with blurred, unreadable columns and no photos drift slowly through the air and glide across the floor, as if pushed by a draft. In the foreground, a wide threshold of polished cream marble, glossy like a mirror, runs across the whole width of the image and reflects the brass and the warm ceiling lamps; its middle part is free and well lit. The camera very slowly pushes in toward the door, at a constant height. »
 
 ## 2. [decor_mecanisme] : la serrure de près (définition du chiffrement)
 
@@ -42,7 +45,7 @@ Style: cinematic photorealistic live-action film, shot on 35 mm film with a 1930
 
 ## 7. [decor_porte_large] : plan large de la salle (noms cités, prix, chute)
 
-« Wide shot of the same Art Deco vault hall, the huge round vault door in the center, closed, slowly turning its brass handwheel by itself as the bolts slide back into place with a heavy, smooth motion; a brand-new brass lock plate gleams on the door. Warm golden light from Art Deco ceiling lamps, cream marble walls, brass railings. In the foreground, the wide polished cream marble threshold, glossy like a mirror, runs across the whole width of the image; its middle part is free and well lit. The camera is almost static, very slow pull back. »
+« Wide shot of the same Art Deco vault room: the massive armored back wall of riveted steel plates fills the whole background from floor to ceiling and edge to edge, and the huge round vault door is set flush into the middle of this wall, in its thick circular steel frame, closed, slowly turning its brass handwheel by itself as the bolts slide back into place with a heavy, smooth motion; a brand-new brass lock plate gleams on the door. Warm golden light from Art Deco ceiling lamps, cream marble walls, brass railings. In the foreground, the wide polished cream marble threshold, glossy like a mirror, runs across the whole width of the image; its middle part is free and well lit. The camera is almost static, very slow pull back. »
 
 Ce plan sert aux scènes 7 et 8 (la porte se referme à la fin) : si Veo fait bouger la porte trop tôt, envoie-moi aussi une version où elle reste immobile.
 

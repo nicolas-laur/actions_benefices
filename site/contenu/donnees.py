@@ -90,7 +90,7 @@ QUIZ = [
 ]
 
 # ---------- Vidéos publiées : (date, titre, type, id TikTok, chemin Instagram, vignette dans assets/videos/) ; liens relevés dans Metricool le 22/11/2026 ----------
-VIDEOS = [('2026-12-08', 'Fiche entreprise n°6 : que vaut Nokia ?', 'Carrousel', '7716988766258285857', None, '2026-12-08_fiche_nokia.webp'),
+VIDEOS = [('2026-12-08', 'Fiche entreprise n°6 : que vaut Nokia ?', 'Carrousel', '7716988766258285857', 'p/DgsjcUNEcBf', '2026-12-08_fiche_nokia.webp'),
  ('2026-12-08', 'Les 5 pièges qui visent ta génération', 'Vidéo', '7716824605872213287', 'reel/DgracE7Rsgr', '2026-12-08_5_pieges.webp'),
  ('2026-12-07', "Comment mes parents investissaient, et comment je peux le faire aujourd'hui", 'Vidéo', '7716458620304641319', 'reel/Dgo35H8hnmf', '2026-12-07_parents_vs_moi.webp'),
  ('2026-12-05', 'Combien tu coûtes vraiment à ton patron ?', 'Vidéo', '7715693320135101735', 'reel/DgjsaynBWC8', '2026-12-05_cout_patron.webp'),

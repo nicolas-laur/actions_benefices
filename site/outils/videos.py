@@ -3,7 +3,7 @@ from PIL import Image
 E = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')) + '/episodes'; O = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'assets', 'videos')); os.makedirs(O, exist_ok=True)
 # (date, titre, type, id TikTok, chemin Instagram, image de couverture)
 V = [
- ('2026-12-08', 'Fiche entreprise n°6 : que vaut Nokia ?', 'Carrousel', '7716988766258285857', None, '2026-11-25_fiche_nokia/out/instagram_1.png'),
+ ('2026-12-08', 'Fiche entreprise n°6 : que vaut Nokia ?', 'Carrousel', '7716988766258285857', 'p/DgsjcUNEcBf', '2026-11-25_fiche_nokia/out/instagram_1.png'),
  ('2026-12-08', 'Les 5 pièges qui visent ta génération', 'Vidéo', '7716824605872213287', 'reel/DgracE7Rsgr', '2026-12-08_5_pieges/couverture.png'),
  ('2026-12-07', "Comment mes parents investissaient, et comment je peux le faire aujourd'hui", 'Vidéo', '7716458620304641319', 'reel/Dgo35H8hnmf', '2026-12-06_parents_vs_moi/couverture.png'),
  ('2026-12-05', 'Combien tu coûtes vraiment à ton patron ?', 'Vidéo', '7715693320135101735', 'reel/DgjsaynBWC8', '2026-12-05_cout_patron/couverture.png'),

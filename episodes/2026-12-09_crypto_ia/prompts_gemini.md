@@ -53,7 +53,7 @@ Ce plan sert aux scènes 7 et 8 (la porte se referme à la fin) : si Veo fait bo
 
 Texte v1 du script (validé le 09/12 à 19 h 16), à générer d'un seul tenant, sans balise de silence. Les silences de réaction se règlent au montage. À l'écoute, vérifier que NSA, AMF et RSA sont bien épelés.
 
-Un seul point peut encore bouger : « treize pour cent » pour CrowdStrike, que je confirme demain matin avec la clôture officielle du Nasdaq du 03/12. Si tu veux générer la voix ce soir, vas-y : en cas d'écart, on régénérera cette seule phrase.
+CrowdStrike confirmé le 10/12 à 0 h 40 : clôture du 03/12 à 271,62 $, +13,53 % (cohérente avec la clôture du 04/12, 267,31 $, −4,31 $) ; d’où « plus de treize pour cent ».
 
 ```
 L'IA a cassé le chiffrement d'Internet ? Fin novembre, Elon Musk relaie la rumeur. Alors j'ai vérifié les faits.
@@ -61,7 +61,7 @@ Le chiffrement, c'est la serrure de tes données : un calcul facile à faire, pr
 La serrure la plus connue, RSA, repose sur un nombre de six cent dix-sept chiffres. Le plus gros jamais cassé en public en compte deux cent soixante-dix. Et chaque chiffre en plus rend la tâche bien plus dure.
 Les faits, maintenant. Le deux décembre, la NSA demande d'accélérer immédiatement le passage à une cryptographie dite post-quantique. Anthropic et OpenAI confirment avoir trouvé des faiblesses dans les mathématiques elles-mêmes, mais sans menace immédiate. Et d'après le Financial Times, RSA n'est pas cassé.
 Ce que ça implique : changer les serrures d'Internet, d'ici deux mille trente pour les systèmes sensibles. Car des données chiffrées sont déjà volées pour être ouvertes plus tard. En France, l'AMF demande aux acteurs financiers d'en faire une priorité.
-La Bourse, elle, a réagi en un jour. Le bitcoin, déjà en baisse, tombe au plus bas depuis août deux mille vingt-quatre. CrowdStrike, une valeur de cybersécurité, prend treize pour cent.
+La Bourse, elle, a réagi en un jour. Le bitcoin, déjà en baisse, tombe au plus bas depuis août deux mille vingt-quatre. CrowdStrike, une valeur de cybersécurité, prend plus de treize pour cent.
 Voici les noms que citent les analystes. Mais ces actions étaient déjà chères, et le prix compte autant que l'histoire.
 Changer une serrure prend des années, un cours s'emballe en un jour. Qu'est-ce que tu penses de tout ça ? Dis-le-moi en commentaire.
 ```

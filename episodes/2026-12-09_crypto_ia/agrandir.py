@@ -5,7 +5,8 @@ import os, sys, json, subprocess, cv2, numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); os.makedirs(f'{D}/decors/sr', exist_ok=True)
 NOMS = ['porte', 'mecanisme', 'cles', 'dossiers', 'serrurier', 'telescripteur', 'porte_large']
 IDX = {}
-ZOOM = {}                                                                         # à régler après suivi_sols (recadrage par le haut)
+ZOOM_BAS = {'porte_large': 1.1}                                                # recadrage par le bas : le plafonnier, qui change de forme pendant le plan, sort du cadre
+ZOOM = {'mecanisme': 1.12, 'cles': 1.15, 'dossiers': 1.15}                                    # recadrage par le haut : le rebord et la table passent sous les sous-titres
 for n in NOMS:
     out = f'{D}/decors/sr/decor_{n}.mp4'; cap = cv2.VideoCapture(f'{D}/decors/decor_{n}.mp4'); nf = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); IDX[n] = list(range(nf))
     if os.path.exists(out): continue
@@ -16,6 +17,8 @@ for n in NOMS:
         if not ok: break
         z = ZOOM.get(n, 1.0)
         if z > 1: h0, w0 = f.shape[:2]; ch, cw = int(h0/z), int(w0/z); x0 = (w0-cw)//2; f = f[:ch, x0:x0+cw]
+        zb = ZOOM_BAS.get(n, 1.0)
+        if zb > 1: h0, w0 = f.shape[:2]; ch, cw = int(h0/zb), int(w0/zb); x0 = (w0-cw)//2; f = f[h0-ch:, x0:x0+cw]
         g = cv2.resize(f, (1080, 1920), interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
         g = g+.45*(g-cv2.GaussianBlur(g, (0, 0), 1.2))
         ff.stdin.write(np.clip(g, 0, 255).astype(np.uint8).tobytes())

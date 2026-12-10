@@ -835,6 +835,12 @@ def b_marches(cv, c, t, k):
     card(cv, t, sh(64.34), d2, 580, 980, 360, T_['porte_large'])
 
 # ---------------- 7. la porte : noms cités, le prix, la question ----------------
+WORDMARK = {'HO', 'IBM', 'OKTA'}
+def logo_w(k, key, x, cy, h, a=1.0):
+    if key not in _LG: p = f'{D}/logos/{key}.png'; _LG[key] = cairo.ImageSurface.create_from_png(p) if os.path.exists(p) else None
+    sf = _LG.get(key)
+    if sf is None or a <= .01: return
+    s_ = h/sf.get_height(); k.save(); k.translate(x, cy-h/2); k.scale(s_, s_); k.set_source_surface(sf, 0, 0); k.paint_with_alpha(a); k.restore()
 US = [('CRWD', 'CrowdStrike'), ('PANW', 'Palo Alto'), ('NET', 'Cloudflare'), ('OKTA', 'Okta'), ('IBM', 'IBM')]
 EU = [('HO', 'Thales'), ('IFX', 'Infineon'), ('ORA', 'Orange'), ('SOP', 'Sopra Steria')]
 def b_fin(cv, c, t, k):
@@ -846,14 +852,15 @@ def b_fin(cv, c, t, k):
             x = 70+j*470; S.text(kk, titre, x, 160, 'xb', 30, YEL2, 'l', ent(t-t0-.3, .3))
             for i, (key, nom) in enumerate(L):
                 ta = t0+.4+.12*(i+j*5); ua = ent(t-ta, .25); y = 218+i*66
-                logo_c(kk, key, x+28, y, 52, ua); S.text(kk, nom, x+70, y, 'xb', 32, WHITE, 'l', ua)
+                if key in WORDMARK: logo_w(kk, key, x+4, y, 30, ua)                     # logo en mot-symbole : il remplace le nom
+                else: logo_c(kk, key, x+28, y, 52, ua); S.text(kk, nom, x+70, y, 'xb', 32, WHITE, 'l', ua)
     card(cv, t, t0, d, 560, 980, 590, t1)
     def d2(kk, ww, hh):                                                                   # déjà chères : le prix compte
         S.text(kk, "Déjà chères", ww/2, 62, 'k', 58, ORANGE, 'c', ent(t-sh(71.95), .3))
         logo_c(kk, 'CRWD', 150, 150, 60, ent(t-sh(72.3), .3))
-        S.text(kk, "CrowdStrike : +132 % depuis janvier", 200, 150, 'xb', 34, WHITE, 'l', ent(t-sh(72.3), .3))
+        S.text(kk, "CrowdStrike : +110 % depuis janvier", 200, 150, 'xb', 34, WHITE, 'l', ent(t-sh(72.3), .3))
         S.text(kk, "Le prix compte autant que l'histoire", ww/2, 232, 'k', 40, YEL2, 'c', ent(t-sh(72.6), .3))
-        S.text(kk, "117,19 $ fin 2025 → 271,62 $ le 03/12 (clôtures)", ww/2, hh-30, 'sb', 21, LAB_C, 'c', .75)
+        S.text(kk, "117,19 $ fin 2025 (après division par 4) → 246,09 $ le 09/12, clôtures", ww/2, hh-30, 'sb', 21, LAB_C, 'c', .75)
     card(cv, t, sh(71.95), d2, 560, 980, 320, sh(74.10))
     def d3(kk, ww, hh):
         S.text(kk, "Une serrure : des années", ww/2, 70, 'k', 52, WHITE, 'c', ent(t-sh(74.26), .3))
@@ -905,7 +912,7 @@ def events():
     ev += [(.0, 'impact'), (sh(2.71), 'swish'), (sh(5.26), 'pop'), (sh(8.9), 'glint'), (sh(10.95), 'tick')]
     ev += [(sh(x), 'pop') for x in (13.44, 14.20, 14.85)] + [(sh(19.65), 'tick'), (sh(23.45), 'tick'), (sh(25.0), 'swish')]
     ev += [(sh(x), 'swish') for x in (29.97, 36.13, 42.11)] + [(sh(48.65), 'pop'), (sh(52.25), 'impact'), (sh(56.45), 'glint')]
-    ev += [(sh(61.95), 'impact'), (sh(64.54), 'tick'), (sh(65.04), 'tick'), (sh(68.19), 'swish'), (sh(71.95), 'impact'), (sh(78.50), 'impact')]
+    ev += [(sh(61.95), 'impact'), (sh(64.54), 'tick'), (sh(65.04), 'tick'), (sh(68.19), 'swish'), (sh(71.95), 'impact'), (sh(78.35), 'bolts')]
     return sorted(ev)
 def main():
     if sys.argv[1] == 'info': print(DUR); return

@@ -1,5 +1,5 @@
-"""Bande son de « Comment savoir si une action est intéressante ? » : voix montée (silences de réaction), bruitages,
-ambiance du bureau d'enquêteur (tic-tac de la montre, rumeur grave ; ni grincement ni oiseau) ; mix.wav."""
+"""Bande son de « L'IA a cassé le chiffrement d'Internet ? » : voix montée (silences de réaction), bruitages,
+ambiance de la salle des coffres (rumeur grave, rouages du mécanisme, cliquetis du téléscripteur ; ni grincement ni oiseau), porte qui se scelle ; mix.wav."""
 import sys
 sys.argv = ['x', 'info']
 import numpy as np
@@ -266,7 +266,13 @@ def glitchoff():   # extinction : grésillement puis note qui chute (écran qui 
     f = 2200*np.exp(-t*11)+40; x += np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-((t-.25)/.18)**2)*.045
     i = int(.36*SR); m = n-i; u = tt(m); x[i:] += np.sin(2*np.pi*60*u)*np.exp(-u*14)*.07+lp(rng.standard_normal(m), 3000)*np.exp(-u*20)*.02
     return x
-MAP = dict(glitch=glitch, glitchbig=glitchbig, glitchoff=glitchoff, drop=drop, zap2=zap2, draw=lambda: whoosh()*1.5, zap=zap, nozzle=nozzle, clack=clack, hop=hop, fill0=lambda: fill(0), fill1=lambda: fill(1), fill2=lambda: fill(2), fill3=lambda: fill(3), tadaa=tadaa, bonk=bonk, shutter=shutter, scream=scream, zoom=zoom, cdbeep=cdbeep, ignite=ignite, cutoff=cutoff, coins=coins, boom=boom, shatter=shatter, proj=proj, bid=bid, gavel=gavel, neon=neon, pop=pop, kiosk=kiosk, printer=printer, key=key, click=click, impact=impact, swish=swish, tick=tick, glint=glint, riser=riser, paid=paid, beep=beep, coin=coin, whoosh=whoosh, trans=trans, hit=hit, thud=thud, crash=crash, low=low, count=count)
+def bolts():   # la porte du coffre se scelle : choc grave et rond, puis les pênes qui glissent en place
+    s = np.zeros(int(1.6*SR)); n = int(1.2*SR); t = tt(n)
+    add(s, (np.sin(2*np.pi*np.cumsum(45+50*np.exp(-t*12))/SR)*np.exp(-t*4)+lp(rng.standard_normal(n), 500)*np.exp(-t*9)*.4)*.30, 0)
+    for k in range(5):
+        m = int(.12*SR); u = tt(m); add(s, (bp(rng.standard_normal(m), 700, 3500)*np.exp(-u*60)*.4+np.sin(2*np.pi*np.cumsum(260+140*np.exp(-u*50))/SR)*np.exp(-u*40)*.2)*.12, .32+k*.09)
+    return s
+MAP = dict(bolts=bolts, glitch=glitch, glitchbig=glitchbig, glitchoff=glitchoff, drop=drop, zap2=zap2, draw=lambda: whoosh()*1.5, zap=zap, nozzle=nozzle, clack=clack, hop=hop, fill0=lambda: fill(0), fill1=lambda: fill(1), fill2=lambda: fill(2), fill3=lambda: fill(3), tadaa=tadaa, bonk=bonk, shutter=shutter, scream=scream, zoom=zoom, cdbeep=cdbeep, ignite=ignite, cutoff=cutoff, coins=coins, boom=boom, shatter=shatter, proj=proj, bid=bid, gavel=gavel, neon=neon, pop=pop, kiosk=kiosk, printer=printer, key=key, click=click, impact=impact, swish=swish, tick=tick, glint=glint, riser=riser, paid=paid, beep=beep, coin=coin, whoosh=whoosh, trans=trans, hit=hit, thud=thud, crash=crash, low=low, count=count)
 fx = np.zeros(N); duck = np.ones(N)
 import video_col as VB
 for t0, k in VB.events():
@@ -367,8 +373,14 @@ def gulls(d):   # mouettes très lointaines (création originale) : glissandos c
             add(x, np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*u/.3)*.012, tk+k*.35)
         tk += rng.uniform(3.5, 6.5)
     return lp(x, 4000)
+def ticker(d):   # téléscripteur : cliquetis réguliers et feutrés du ruban
+    n = int(d*SR); x = lp(rng.standard_normal(n), 200)*.006; tk = .05
+    while tk < d-.05:
+        m = int(.02*SR); u = tt(m); add(x, bp(rng.standard_normal(m), 2500, 6000)*np.exp(-u*240)*.010*rng.uniform(.7, 1), tk); tk += .11
+    return x
+AMB = {'mecanisme': lambda d: gears(d)*.8+hum(d)*.5, 'telescripteur': lambda d: ticker(d)+hum(d)*.5}
 for (a_, b_, d_) in _B:
-    G(a_, b_, lambda d: ticktock(d)*.5+hum(d)*.6)                                  # bureau d'enquêteur : tic-tac discret de la montre à gousset, rumeur grave                     # clapotis seul : grincements et mouettes retirés le 07/12 (entendus comme des couinements)
+    G(a_, b_, AMB.get(d_, lambda d: hum(d)*.7))                                   # salle des coffres : rumeur grave ; rouages et ruban là où on les voit                                  # bureau d'enquêteur : tic-tac discret de la montre à gousset, rumeur grave                     # clapotis seul : grincements et mouettes retirés le 07/12 (entendus comme des couinements)
 d = int(.08*SR); fL, fR = fx.copy(), fx.copy(); fL[d:] += .15*fx[:-d]; fR[int(1.3*d):] += .12*fx[:-int(1.3*d)]
 sr_v, vo = wavfile.read(V.VOICE); vo = vo.astype(np.float32)/32768
 assert sr_v == SR, f'voice_full.wav doit être en {SR} Hz (trouvé {sr_v} Hz) : sinon la voix est accélérée et plus aiguë'

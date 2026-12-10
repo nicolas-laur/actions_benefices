@@ -676,7 +676,7 @@ def b_porte(cv, c, t, k):
         S.text(kk, "le chiffrement", ww/2, 192, 'k', 86, YEL2, 'c', 1)
         S.text(kk, f"d'Internet{NB}?", ww/2, 292, 'k', 86, WHITE, 'c', 1)
     card(cv, t, -1, d0, 470, 960, 380, t1)
-    if t < t1: EMO.append(('🔒', 540, 250, 96*(1+.04*math.sin(t*6)), 1-ent(t-(t1-.3), .3)))
+    if t < t1: EMO.append(('🔒', 905, 372, 84*(1+.04*math.sin(t*6)), 1-ent(t-(t1-.3), .3)))      # dans la plaque, à droite du titre
     def d1(kk, ww, hh):                                                                   # la rumeur, datée, avec son statut
         statut(kk, ww/2, 46, 'rum', ent(t-sh(2.71), .3))
         S.text(kk, "29/11 · Elon Musk relaie", ww/2, 118, 'k', 48, WHITE, 'c', ent(t-sh(2.80), .3))
@@ -800,8 +800,8 @@ def b_serrurier(cv, c, t, k):
         S.text(kk, "ouvert demain", ww/2, 140, 'k', 54, ORANGE, 'c', ent(t-sh(52.25), .3))
         S.text(kk, "des données chiffrées sont copiées pour être lues plus tard", ww/2, 206, 'sb', 26, LAB_C, 'c', .85*ent(t-sh(52.8), .3))
     card(cv, t, sh(50.98), d2, 560, 960, 250, sh(54.05))
-    for e, x, ta in (('📦', 330, 50.98), ('🔓', 750, 52.25)):
-        if sh(ta) <= t < sh(54.05): EMO.append((e, x, 395, 84*back((t-sh(ta))/.35), fade(t, sh(ta), sh(54.05))))
+    for e, x, ta in (('📦', 150, 50.98), ('🔓', 930, 52.25)):                      # dans la plaque, de part et d'autre du titre
+        if sh(ta) <= t < sh(54.05): EMO.append((e, x, 540, 72*back((t-sh(ta))/.35), fade(t, sh(ta), sh(54.05))))
     def d3(kk, ww, hh):                                                                   # en France : l'AMF
         S.text(kk, "04/12", ww-60, 52, 'k', 40, YEL2, 'r', ent(t-sh(54.14), .3)); statut(kk, 150, 52, 'ok', ent(t-sh(54.14), .3))
         S.text(kk, "En France, l'AMF", ww/2, 132, 'k', 50, WHITE, 'c', ent(t-sh(54.14), .3))
@@ -835,7 +835,8 @@ def b_marches(cv, c, t, k):
     card(cv, t, sh(64.34), d2, 580, 980, 360, T_['porte_large'])
 
 # ---------------- 7. la porte : noms cités, le prix, la question ----------------
-WORDMARK = {'HO', 'IBM', 'OKTA'}
+WORDMARK = {'HO', 'IBM', 'OKTA', 'NET', 'IFX'}                                   # logos qui contiennent déjà le nom
+WM_H = {'IFX': 46, 'NET': 34}
 def logo_w(k, key, x, cy, h, a=1.0):
     if key not in _LG: p = f'{D}/logos/{key}.png'; _LG[key] = cairo.ImageSurface.create_from_png(p) if os.path.exists(p) else None
     sf = _LG.get(key)
@@ -852,7 +853,7 @@ def b_fin(cv, c, t, k):
             x = 70+j*470; S.text(kk, titre, x, 160, 'xb', 30, YEL2, 'l', ent(t-t0-.3, .3))
             for i, (key, nom) in enumerate(L):
                 ta = t0+.4+.12*(i+j*5); ua = ent(t-ta, .25); y = 218+i*66
-                if key in WORDMARK: logo_w(kk, key, x+4, y, 30, ua)                     # logo en mot-symbole : il remplace le nom
+                if key in WORDMARK: logo_w(kk, key, x+4, y, WM_H.get(key, 30), ua)                     # logo en mot-symbole : il remplace le nom
                 else: logo_c(kk, key, x+28, y, 52, ua); S.text(kk, nom, x+70, y, 'xb', 32, WHITE, 'l', ua)
     card(cv, t, t0, d, 560, 980, 590, t1)
     def d2(kk, ww, hh):                                                                   # déjà chères : le prix compte

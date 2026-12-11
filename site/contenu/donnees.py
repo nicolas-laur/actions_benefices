@@ -90,7 +90,9 @@ QUIZ = [
 ]
 
 # ---------- Vidéos publiées : (date, titre, type, id TikTok, chemin Instagram, vignette dans assets/videos/) ; liens relevés dans Metricool le 22/11/2026 ----------
-VIDEOS = [('2026-12-09', 'Comment savoir si une action est intéressante ?', 'Vidéo', None, 'reel/Dgudfadh7Y-', '2026-12-09_action_calculs.webp'),
+VIDEOS = [('2026-12-11', "Les News : L'IA fait trembler le bitcoin", 'Carrousel', '7718032391847038241', None, '2026-12-11_les_news.webp'),
+ ('2026-12-10', "L'IA a cassé le chiffrement d'Internet ?", 'Vidéo', '7717634238949952801', 'reel/DgxCBTPRznj', '2026-12-10_crypto_ia.webp'),
+ ('2026-12-09', 'Comment savoir si une action est intéressante ?', 'Vidéo', '7717264899554020647', 'reel/Dgudfadh7Y-', '2026-12-09_action_calculs.webp'),
  ('2026-12-08', 'Fiche entreprise n°6 : que vaut Nokia ?', 'Carrousel', '7716988766258285857', 'p/DgsjcUNEcBf', '2026-12-08_fiche_nokia.webp'),
  ('2026-12-08', 'Les 5 pièges qui visent ta génération', 'Vidéo', '7716824605872213287', 'reel/DgracE7Rsgr', '2026-12-08_5_pieges.webp'),
  ('2026-12-07', "Comment mes parents investissaient, et comment je peux le faire aujourd'hui", 'Vidéo', '7716458620304641319', 'reel/Dgo35H8hnmf', '2026-12-07_parents_vs_moi.webp'),

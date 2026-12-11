@@ -3,7 +3,9 @@ from PIL import Image
 E = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')) + '/episodes'; O = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'assets', 'videos')); os.makedirs(O, exist_ok=True)
 # (date, titre, type, id TikTok, chemin Instagram, image de couverture)
 V = [
- ('2026-12-09', 'Comment savoir si une action est intéressante ?', 'Vidéo', None, 'reel/Dgudfadh7Y-', '2026-12-09_action_calculs/couverture.png'),
+ ('2026-12-11', "Les News : L'IA fait trembler le bitcoin", 'Carrousel', '7718032391847038241', None, '2026-12-11_les_news/out/instagram_1.png'),
+ ('2026-12-10', "L'IA a cassé le chiffrement d'Internet ?", 'Vidéo', '7717634238949952801', 'reel/DgxCBTPRznj', '2026-12-09_crypto_ia/couverture.png'),
+ ('2026-12-09', 'Comment savoir si une action est intéressante ?', 'Vidéo', '7717264899554020647', 'reel/Dgudfadh7Y-', '2026-12-09_action_calculs/couverture.png'),
  ('2026-12-08', 'Fiche entreprise n°6 : que vaut Nokia ?', 'Carrousel', '7716988766258285857', 'p/DgsjcUNEcBf', '2026-11-25_fiche_nokia/out/instagram_1.png'),
  ('2026-12-08', 'Les 5 pièges qui visent ta génération', 'Vidéo', '7716824605872213287', 'reel/DgracE7Rsgr', '2026-12-08_5_pieges/couverture.png'),
  ('2026-12-07', "Comment mes parents investissaient, et comment je peux le faire aujourd'hui", 'Vidéo', '7716458620304641319', 'reel/Dgo35H8hnmf', '2026-12-06_parents_vs_moi/couverture.png'),

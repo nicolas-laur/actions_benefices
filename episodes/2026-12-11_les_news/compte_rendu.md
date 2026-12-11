@@ -1,6 +1,41 @@
 # Compte rendu de veille : Les News du vendredi 11/12/2026
 
-Préparé le jeudi 10/12 au soir (recherche entre 19 h et 20 h, heure de Paris) par la tâche programmée. Semaine couverte : lundi 7 au jeudi 10 décembre 2026.
+Préparé le jeudi 10/12 au soir (recherche entre 19 h et 20 h, heure de Paris) par la tâche programmée, mis à jour le vendredi 11/12 au matin après le retour de Nicolas. Semaine couverte : lundi 7 au jeudi 10 décembre 2026.
+
+## Mise à jour du vendredi 11/12 : sélection retenue par Nicolas
+
+Retour de Nicolas : « pas très sexy cette semaine ». Retenus : la Fed (1), le jeudi rouge à Wall Street et Paris (2), Nvidia (5 de la proposition) et Ubisoft (6 de la proposition), plus une diapo nouvelle sur la cybersécurité, le bitcoin et la cryptographie (fait 11 ci-dessous). Écartés : Livret A et TF1 - M6.
+
+Ordre proposé pour le carrousel (5 sujets) :
+1. Cybersécurité, bitcoin et cryptographie : la semaine où l'IA a fait trembler le chiffrement (`fond_crypto_tour.jpg`). C'est le sujet le plus fort, il ouvre.
+2. La Fed remonte ses taux à 4 % - 4,25 % et en annonce deux autres pour 2027 (`fond_fed_barrage.jpg`).
+3. Jeudi rouge : le Dow Jones perd 1 586,58 points (−3,13 %), le CAC 40 −1,37 % (`fond_funiculaire.jpg`).
+4. Nvidia : rapport en retard, salaire de Huang à 1 $, −9,5 % sur la semaine (`fond_registre.jpg`).
+5. Ubisoft +16,6 % avec Tencent, et la leçon des pourcentages (`fond_atelier_jeux.jpg`).
+
+Couverture revue en conséquence : « L'IA fait trembler le bitcoin 🔐 », kiosque au pied d'une tour de chiffrement Art déco (`fond_couverture.jpg`, prompt remplacé). Question de fin : « Et toi, tu crois que le bitcoin survivra à l'IA ? 👇 » ; variante sans crypto : « Et toi, quelle news t'a le plus surpris cette semaine ? 👇 ».
+
+Chiffres mis à jour ce matin :
+- Wall Street, clôtures du jeudi 10/12 : Dow Jones 49 148,59 (−1 586,58 points, −3,13 %, plus forte baisse depuis le 5 novembre selon Longbridge), S&P 500 7 046,57 (−211,50, −2,91 %), Nasdaq 23 334,34 (−729,04, −3,03 %). Sur la semaine, par rapport au vendredi 4/12 : Dow −3,18 %, S&P 500 −3,43 %, Nasdaq −3,52 % (calcul de notre part, hors dividendes). Le « plus de 1 200 points » de jeudi soir était un cours en séance : à la clôture, c'est 1 586,58 points. Sources : The Library (clôture, 10/12 22 h 14 UTC) https://thelibraryestate.com/united-states-markets-closing-report-dow-falls-1587-points-as-ai-funding-fears-and-a-hawkish-fed-sink-wall-street-dec-10-2026/ ; Longbridge (10/12) https://longbridge.com/en/topics/45722944 ; The Daily Scout https://thedailyscout.com/s/BJjSpNDb52Y
+- Nvidia, clôture du 10/12 : 125,57 $ (environ 115,7 €), −5,46 % ; −9,54 % depuis la clôture du vendredi 4/12 (138,81 $). Environ 174,7 Md$ de valeur boursière perdus jeudi (The Library).
+- Broadcom, clôture du 10/12 : +1,99 % à 322,66 $ (environ 297,3 €). Adobe : pas de clôture trouvée (−2 % en séance selon l'AP, −6 % avant l'ouverture selon StockTitan).
+- Taux de référence BCE : 1 € = 1,0855 $ le 10/12 (8/12 : 1,0846 ; 9/12 : 1,0880), lu sur la page de la BCE dans une partie résumée du tableau, à confirmer d'un coup d'œil. Toutes les conversions de cette mise à jour utilisent 1,0855. https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.fr.html
+
+### 11. Cybersécurité, bitcoin et cryptographie : la semaine d'après l'alerte
+Rappel : le 2/12, la NSA a demandé d'accélérer le passage au chiffrement post-quantique ; le 5/12, Anthropic et OpenAI ont confirmé dans une déclaration commune avoir trouvé, chacun de leur côté, des « faiblesses dans une partie de la cryptographie qui protège Internet », sans menace immédiate pour le public et sans toucher les normes post-quantiques du NIST ; elles ne publient pas leurs méthodes et avancent la migration de leurs propres systèmes au premier semestre 2027.
+Cette semaine :
+- Lundi 7/12 : une dizaine de développeurs de Bitcoin (dont Pieter Wuille et Tim Ruffing) proposent un plan pour protéger le réseau (nouveau type d'adresse et signatures résistantes), avec des propositions officielles (BIP) visées pour fin janvier 2027 ; c'est un calendrier de publication, pas une mise en service. Le même jour, des acteurs de Wall Street et de la crypto (BlackRock, Fidelity Digital Assets, Coinbase, ARK Invest, Strategy…) soutiennent publiquement une feuille de route post-quantique (bitcoin.fr ; communiqué non lu).
+- Mardi 8/12 : Anthropic interdit dans ses conditions d'utilisation de se servir de Claude « pour développer des méthodes nouvelles ou améliorées permettant de casser la cryptographie largement utilisée », avec des garde-fous actifs sur ses modèles ; moins de 0,006 % des sessions seraient concernées (note officielle lue). Le même jour, une prépublication de Google Quantum AI et du KTH modélise une attaque d'une clé bitcoin en 21 secondes avec 13 ordinateurs quantiques reliés : ces machines n'existent pas, c'est une simulation (syskb, prépublication non lue).
+- Mercredi 9/12 : le Royaume-Uni présente un plan national de cybersécurité, avec une échéance au 1er janvier 2031 pour les services prioritaires (syskb, texte gov.uk non lu).
+- Jeudi 10/12 : audition au Congrès américain sur les risques de l'IA pour le chiffrement (« Not If, But When ») (syskb, annonce seulement).
+Le bitcoin : plus bas d'environ 40 800 $ (environ 37 600 €) samedi 5/12, plus bas depuis début 2024 ; remontée à 50 729 $ (environ 46 700 €) mercredi 9/12 vers 18 h (CoinGecko, via syskb) ; puis rechute avec le reste du marché après la Fed et l'inflation : 46 809 $ (environ 43 100 €) vendredi 11/12 à 4 h 42 (heure de Paris), −10,3 % sur sept jours (CoinPaprika, via KuCoin). L'indice « peur et avidité » des cryptos est à 5 sur 100, « peur extrême » (KuCoin). Côté actions, la cybersécurité avait bondi après l'alerte (CrowdStrike +13,53 % le 3/12, Thales +6,6 % en séance le 3/12, chiffres de notre épisode du 09/12) ; cette semaine, aucune variation fiable trouvée pour ces valeurs du 7 au 10/12 hormis CrowdStrike (257,23 $ le 8/12, 246,09 $ le 9/12, épisode du 09/12).
+Pédagogie : le bitcoin repose sur une signature mathématique (courbes elliptiques, pas RSA). Ce n'est pas le réseau qui serait « cassé », ce sont les clés exposées ; d'où les plans de migration. Et rien n'a été cassé publiquement à ce jour : faire la différence entre ce qui est confirmé, ce qui est affirmé et ce qui est rumeur (la rumeur « P = BQP » du 4/12 a été démentie par OpenAI).
+À ne pas affirmer : la part de bitcoins « exposés » (35 %, 36 % ou 33 % selon les sources, chiffres contestés) ; la demande de la NSA aux laboratoires de suspendre leurs recherches (Reuters, deux sources anonymes, non confirmé).
+Sources : déclaration commune Anthropic et OpenAI (5/12) https://www.anthropic.com/news/joint-statement-cryptography ; note Claude (8/12) https://claude.com/changelog/cyber-safeguards-cryptanalysis ; bitcoin.fr (7-8/12) https://bitcoin.fr/ia-et-cryptographie-la-semaine-qui-a-fait-vaciller-le-cours-du-bitcoin/ ; syskb, fil du 9/12 https://syskb.com/cryptographie-ia-fil-2026-12-09/ ; KuCoin, rapport du 11/12 https://www.kucoin.com/news/articles/crypto-daily-market-report-december-11-2026 ; KuCoin flash (11/12, CoinPaprika) https://www.kucoin.com/fr/news/flash/bitcoin-drops-below-48k-after-mixed-november-cpi-report ; épisode `2026-12-09_crypto_ia/sources.md` (NSA, ANSSI, CrowdStrike, Thales)
+
+---
+
+Version du jeudi soir (conservée pour mémoire, les chiffres de Wall Street et de Nvidia ci-dessous sont remplacés par ceux de la mise à jour) :
 
 Cadre des chiffres :
 - Paris : clôtures officielles du jeudi 10/12 (publiées vers 18 h). Base de la semaine : clôture du vendredi 4/12.
@@ -91,10 +126,8 @@ Angle de couverture : « La Fed remonte ses taux 📈 Wall Street tousse 📉 »
 Question d'engagement, liée à la semaine et sans conseil : « Et toi, ton Livret A, tu le gardes ou tu l'as vidé ? 👇 ». Variante plus générale : « Et toi, tu as regardé ton portefeuille jeudi soir ? 👇 ».
 
 ## 3. Chiffres à revérifier vendredi matin
-- Taux de référence BCE du 10/12 (et du 11/12 si tu publies l'après-midi) : remplacer le 1,0865 provisoire du 7/12 et recalculer les montants en euros (Broadcom, Huang, Nvidia, Tesla, DeepSeek, bitcoin).
-- Wall Street, clôtures du jeudi 10/12 : Dow, S&P 500, Nasdaq (ce soir, cours de 13 h 24 à New York seulement) ; recalculer les variations de la semaine par rapport au vendredi 4/12 ; vérifier si le « plus de 1 200 points » tient à la clôture.
-- Nvidia : clôture de jeudi (−4,3 % ou −5,16 % selon les relevés) ; issue de l'audition à huis clos de Jensen Huang.
-- Broadcom et Adobe : variations à la clôture de jeudi.
+- Fait le 11/12 au matin : taux BCE du 10/12 (1,0855, à confirmer d'un coup d'œil sur la page BCE), clôtures de Wall Street du 10/12, Nvidia et Broadcom à la clôture (voir la mise à jour en tête). Restent : Adobe à la clôture, issue de l'audition à huis clos de Jensen Huang.
+- Bitcoin : reprendre le cours au moment de publier (46 809 $ à 4 h 42 vendredi).
 - Inflation française définitive de novembre (Insee, vendredi 11/12 vers 8 h 45) : si elle s'écarte de 2,9 %, mettre à jour la projection du Livret A.
 - CAC 40 : clôtures de lundi (8 347) et mercredi (8 375,78) à recouper ; la variation de la semaine passera de −1,04 % (au jeudi) à la valeur de vendredi soir si tu publies après la clôture.
 - TF1 : +1,70 % ou +2,8 % jeudi selon la source ; garder une seule source nommée.

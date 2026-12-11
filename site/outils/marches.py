@@ -90,6 +90,7 @@ SERIES = {
     'air': ('AIR.PA', 'Airbus', 'Actions européennes|Industrie et défense', 'EUR'),
     'saf': ('SAF.PA', 'Safran', 'Actions européennes|Industrie et défense', 'EUR'),
     'su': ('SU.PA', 'Schneider Electric', 'Actions européennes|Industrie et défense', 'EUR'),
+    'alo': ('ALO.PA', 'Alstom', 'Actions européennes|Industrie et défense', 'EUR'),
     'sie': ('SIE.DE', 'Siemens', 'Actions européennes|Industrie et défense', 'EUR'),
     'rhm': ('RHM.DE', 'Rheinmetall', 'Actions européennes|Industrie et défense', 'EUR'),
     'brent': ('BZ=F', 'Pétrole Brent (baril)', 'Matières premières', 'USD'),
@@ -109,7 +110,7 @@ BANDEAU = ['cac40', 'sp500', 'nasdaq', 'dow', 'dax', 'stoxx50', 'nikkei', 'eurus
            'nvda', 'aapl', 'msft', 'amzn', 'googl', 'meta', 'tsla', 'mc', 'rms', 'tte', 'air', 'asml', 'novo']
 
 # valeurs dont les fiches entreprises recalculent chaque soir le cours, la capitalisation, le PER et le rendement (site/cours.py)
-COURS = ['nvda', 'amd', 'avgo', 'googl', 'msft', 'aapl', 'amzn', 'meta', 'mu', 'su', 'tte', 'mcd', 'csco', 'nokia']
+COURS = ['nvda', 'amd', 'avgo', 'googl', 'msft', 'aapl', 'amzn', 'meta', 'mu', 'su', 'tte', 'mcd', 'csco', 'nokia', 'alo']
 
 def taux_bce():
     """taux de référence BCE du jour (1 € = x $), publié vers 16 h ; None si la BCE ne répond pas"""

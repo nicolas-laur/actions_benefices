@@ -268,7 +268,7 @@ def phrase_(t):
     for sg in SIGLES: m = re.sub(rf'\b{re.escape(sg.lower())}\b', sg, m, flags=re.I) if sg != 'ANT' else m
     for a, b in (('états-unis', 'États-Unis'), ('nasdaq', 'Nasdaq'), ('coreweave', 'CoreWeave'), ('walmart', 'Walmart'), ('home depot', 'Home Depot'),
                  ('dow jones', 'Dow Jones'), ('fed', 'Fed'), ('total /', 'Total /'), ('sanofi', 'Sanofi'), ('schneider electric', 'Schneider Electric'), ('lvmh', 'LVMH'), ('brent', 'Brent'),
-                 ('ftc', 'FTC'), ('ebitda', 'EBITDA'), ('noël', 'Noël'), ('iphone', 'iPhone'), ('wegovy', 'Wegovy')):
+                 ('ftc', 'FTC'), ('ebitda', 'EBITDA'), ('noël', 'Noël'), ('iphone', 'iPhone'), ('wegovy', 'Wegovy'), ('jensen huang', 'Jensen Huang')):
         m = re.sub(rf'\b{a}\b', b, m, flags=re.I)
     return m
 def diapo(n, i): return f'assets/news/{n["slug"]}/{i:02d}.webp'

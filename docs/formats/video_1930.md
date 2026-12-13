@@ -30,3 +30,5 @@ Toute scène avec Mister Coin utilise `lib/coin_integration.py` : `fluidite60` s
 - Décors animés : pas de coupures ni de clignotements brusques (néons, lumières) ; mouvements lents et continus.
 - Objets du réel animés comme dans la réalité (ex. compteur de pompe qui tourne à débit régulier, sans remise à zéro).
 - Graphiques soignés (matière, reflets, dégradés, étiquettes reliées), apparition et disparition en fondu, accompagnés d'un son satisfaisant quand ils évoluent.
+
+Transition « éclat de lumière » (validée le 13/12) : `lib/transition_eclat.py`, pour tout changement de nature entre deux couches calées (matière d'un personnage, objet banal qui devient précieux, « avant / après » d'un graphique, deux plans au même cadrage). `Eclat(avant, apres).image(u)`, u de 0 à 1 sur environ 1,2 s, puis `etincelles` facultatives.

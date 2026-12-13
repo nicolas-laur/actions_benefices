@@ -5,7 +5,7 @@ META = dict(slug='totalenergies', titre='Que vaut TotalEnergies ?', nom='TotalEn
             # comptes : à mettre à jour après chaque publication trimestrielle (site/outils/MAJ_FICHES.md)
             comptes="3e trimestre 2026", comptes_officiel="Comptes du 3e trimestre 2026, publiés le 29/10/2026 (en dollars, convertis en euros au taux BCE du 27/11/2026)", comptes_publies='2026-10-29',
             annee=2026, trimestre=3, version='2026-t3',   # trimestre civil des comptes, sert à l'historique
-            prochains_resultats='2027-02-11', date_confirmee=False, prochains_txt='début février 2027 (résultats annuels 2026)', ticker='tte',
+            prochains_resultats='2027-02-10', date_confirmee=True, prochains_txt='10 février 2027 (résultats annuels 2026)', ticker='tte',
             description="Fiche entreprise TotalEnergies : croissance, rentabilité, solidité, dividende et rivaux (Shell, ExxonMobil), comptes du 3e trimestre 2026, PER recalculé chaque soir, sources en lien.",
             accroche="Un bénéfice multiplié par 2,2 en un an et une action en hausse de 41 % depuis janvier. Le pétrole cher fait ses affaires : que disent vraiment ses comptes ?",
             detient=False, devise='USD', pose='loupe', logo='tte.png')

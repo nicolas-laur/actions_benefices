@@ -7,12 +7,12 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from carrousel import *
 
 # ---------- paramètres du jour (seul bloc à changer pour mettre la fiche à jour ; voir sources.md, section 0) ----------
-JOUR = "10/12"                    # date de clôture retenue
-P = 2.775                         # clôture ARAMI (€), Euronext Paris (Zonebourse, 10/12 17 h 55)
-P_DEBUT = 4.63                    # clôture du 31/12/2025, déduite de la variation depuis le 1er janvier (Zonebourse : −40,06 % à 2,775 €)
+JOUR = "15/12"                    # date de clôture retenue
+P = 2.850                         # clôture ARAMI (€), Euronext Paris (Zonebourse, 15/12 17 h 55)
+P_DEBUT = 4.63                    # clôture du 31/12/2025, déduite de la variation depuis le 1er janvier (Zonebourse : −38,44 % à 2,850 € le 15/12)
 P_IPO = 23.0                      # prix d'introduction, 18/06/2021 (Euronext)
 NA = 82.85                        # actions (M) : capital de 1 657 k€ au nominal de 0,02 €
-R = 1.0855                        # taux BCE du 10/12/2026 : 1 € = 1,0855 $
+R = 1.0754                        # taux BCE du 14/12/2026 (dernier publié à la clôture du 15/12) : 1 € = 1,0754 $
 CAP = NA*P                        # capitalisation (M€)
 def mn(x, d=1): return fmt(x, d)+NB+'M€'
 def md(x, d=1): return fmt(x, d)+NB+'Md€'
@@ -50,7 +50,7 @@ def s_cover(cv, c):
     text(c, "QUE VAUT", 540, 470, 'k', 128, CL_INK, 'c'); text(c, "ARAMIS GROUP ?", 540, 600, 'k', 104, CL_GOLD, 'c')
     carte(c, 90, 700, 900, 300)
     text(c, "N°1 européen de l'occasion en ligne", 540, 772, 'k', 40, CL_INK, 'c')
-    text(c, "Plus de 40" + NB + "% de baisse en 2026", 540, 846, 'k', 46, CL_RED, 'c')
+    text(c, fmt((P/P_DEBUT-1)*100, 0).replace('-', '−')+NB+"% depuis janvier", 540, 846, 'k', 46, CL_RED, 'c')
     text(c, "Et "+fmt((P/P_IPO-1)*100, 0).replace('-', '−')+NB+"% depuis son entrée en bourse à 23 € (2021).", 540, 914, 'sb', 27, CL_GREY, 'c')
     text(c, "Que disent vraiment ses comptes ?", 540, 952, 'sb', 27, CL_GREY, 'c')
     for j, (pc, t) in enumerate([('trending-up', 'Croissance'), ('cash-multiple', 'Rentabilité'), ('bank', 'Dividende'), ('account-group-outline', 'Rivaux')]):
@@ -194,7 +194,7 @@ def s_rivaux(cv, c):
         text(c, lab, 80, y, 'xb', 21, CL_GREY, 'l', 1, 3)
         for x, vv, cc in zip(xs, vals, cols_): text(c, vv, x, y+48, 'k', 40, cc, 'c')
     src(c, "Auto1 : groupe entier, ventes aux particuliers = Autohero. Marge d'Aramis sur l'exercice 2025/26.", 995)
-    src(c, "Carvana (États-Unis) : 8,04 Md$ au taux BCE du 10/12 (1 € = 1,0855 $).", 1019)
+    src(c, "Carvana (États-Unis) : 8,04 Md$ au taux BCE du 14/12 (1 € = 1,0754 $).", 1019)
     pied(cv, c, "L'allemand Autohero (Auto1) a vendu plus de voitures qu'Aramis aux particuliers ce trimestre, "
          "l'américain Carvana sept fois plus, avec une marge cinq fois plus forte.", 'site_longue_vue', "Ça roule|vite en face", 1050)
 

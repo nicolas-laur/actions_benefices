@@ -813,5 +813,99 @@
    ]
   ],
   "silence": []
+ },
+ "classique_danse_boucle_x4": {
+  "format": [
+   1280,
+   720
+  ],
+  "piece": 190,
+  "hauteur": 422,
+  "cx": 645,
+  "pieds": 587,
+  "images": 388,
+  "parle": [],
+  "silence": [
+   [
+    0,
+    387
+   ]
+  ]
+ },
+ "classique_danse_groove_boucle": {
+  "format": [
+   1280,
+   720
+  ],
+  "piece": 190,
+  "hauteur": 422,
+  "cx": 645,
+  "pieds": 587,
+  "images": 97,
+  "parle": [],
+  "silence": [
+   [
+    0,
+    96
+   ]
+  ]
+ },
+ "classique_surf_parle": {
+  "format": [
+   1280,
+   720
+  ],
+  "piece": 182,
+  "hauteur": 489,
+  "cx": 643,
+  "pieds": 655,
+  "images": 240,
+  "parle": [
+   [
+    2,
+    48
+   ],
+   [
+    128,
+    165
+   ]
+  ],
+  "silence": [
+   [
+    102,
+    116
+   ],
+   [
+    216,
+    234
+   ]
+  ]
+ },
+ "classique_surf_reactions": {
+  "format": [
+   1280,
+   720
+  ],
+  "piece": 189,
+  "hauteur": 494,
+  "cx": 641,
+  "pieds": 645,
+  "images": 240,
+  "parle": [
+   [
+    101,
+    164
+   ]
+  ],
+  "silence": [
+   [
+    0,
+    100
+   ],
+   [
+    165,
+    239
+   ]
+  ]
  }
 }

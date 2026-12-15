@@ -1,7 +1,7 @@
 """Test de DA (15/12) : la surchauffe, environ 8,5 s. Vague au fusain sur papier kraft qui gonfle et se trace au rythme de la voix
 (timing estimé tant que la voix n'est pas livrée), rehauts dorés, annotations manuscrites, Mister Coin surfeur à 60 i/s
 avec l'intégration habituelle (lib/coin_integration.py).
-Mister Coin provisoire : clip debout classique_parle_inquiet posé sur une planche dessinée (les clips de surf sont en cours de génération).
+Mister Coin : clip Veo classique_surf_parle (miroir, planche resserrée et verrouillée), voix réelle (voix/voice_full.wav, à partir de T0).
 usage : python3 test_da.py still 0 3 6 8   → images fixes still_<t>.jpg
         python3 test_da.py                 → test_surchauffe.mp4"""
 import sys, os, math, subprocess
@@ -10,7 +10,8 @@ D = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join
 for p in ('lib', 'mister_coin'): sys.path.insert(0, f'{R}/{p}')
 import veo_coin as VC
 from coin_integration import fluidite60, integrer
-W, H, FPS, DUR = 1080, 1920, 60, 8.5
+W, H, FPS, DUR = 1080, 1920, 60, 7.4
+T0 = 21.25                                   # début de la scène dans voix/voice_full.wav
 N = int(DUR*FPS)
 def clamp(x, a=0., b=1.): return max(a, min(b, x))
 def ease(x): x = clamp(x); return x*x*(3-2*x)
@@ -51,7 +52,7 @@ def catmull(P, n=24):
         for u in np.linspace(0, 1, n, endpoint=False):
             out.append(.5*((2*p1)+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u*u+(-p0+3*p1-3*p2+p3)*u**3))
     out.append(P[-2]); return np.array(out)
-XS = 740                                     # Mister Coin surfe au pied de la face, à x = 860 ; ses pieds restent à y = 1650
+XS = 670                                     # Mister Coin surfe au pied de la face, x = 670 avant miroir (410 à l écran) ; ses pieds restent à y = 1650
 K0 = [(-150, 1500), (60, 1290), (220, 960), (330, 820), (430, 770), (540, 785), (620, 830), (665, 900), (650, 945), (625, 950),
       (600, 985), (585, 1100), (615, 1270), (690, 1450), (820, 1600), (1000, 1680), (1250, 1700)]
 K1 = [(-150, 1500), (60, 1250), (220, 860), (330, 680), (420, 610), (560, 620), (680, 690), (740, 800), (700, 845), (640, 830),
@@ -62,7 +63,7 @@ def wave(g):
     K = [(640+(x-640)*1.08, 1700-(1700-y)*1.18) for x, y in K]     # vague plus grande que le surfeur
     P = catmull(K, NSEG)
     i_face = 11*NSEG                                       # début de la face (sous la lèvre)
-    seg = P[i_face:]; j = i_face+int(np.argmin(np.abs(seg[:, 0]-XS))); dy = 1650-P[j, 1]
+    seg = P[i_face:]; j = i_face+int(np.argmin(np.abs(seg[:, 0]-XS))); dy = 1722-P[j, 1]   # dessous de la planche ; ses semelles arrivent vers y = 1650
     P = P.copy(); P[:, 1] += dy; P[:, 0] = W-P[:, 0]       # vague en miroir : elle déferle vers la gauche, l'angle droit (boutons des applis) reste au décor
     ic = int(np.argmin(P[:8*NSEG, 1]))                    # sommet de la crête
     il = 7*NSEG                                            # bout de la lèvre
@@ -110,7 +111,7 @@ def wipe(m, xr, u, soft=60):
     x0, x1 = xr; xe = x0+(x1-x0+soft)*eout(u)
     return m*np.clip((xe-xs)/soft, 0, 1)
 
-T = {'titre': .15, 'demande': 1.9, 'prix': 4.5, 'taux': 6.2, 'or': 1.0, 'hach': 2.2, 'ecume': 5.0}   # secondes, à recaler sur la voix
+T = {'titre': .3, 'demande': 1.75, 'prix': 4.1, 'taux': 6.35, 'or': .9, 'hach': 1.5, 'ecume': 5.2}   # secondes depuis T0, calées sur la voix (mots estimés dans leur segment)
 ANN = [  # (clé, texte, x, y, taille, police, rotation, durée d'écriture)
     ('titre', 'SURCHAUFFE', 90, 330, 104, 'Permanent Marker', -.03, 1.1),
     ('demande', 'demande  >  production', 90, 470, 54, 'Caveat Brush', -.04, 1.4),
@@ -129,42 +130,44 @@ def arrow_up(c, x, y, h, u, seed):
             Q = np.array([[x, y-h], [x+sgn*24, y-h+30]]); Q = np.linspace(Q[0], Q[1], 10)
             stroke(c, Q, 8, 6, .55, prog=v, seed=seed+sgn, passes=3, amp=1)
 
-# ---------------- Mister Coin provisoire (clip debout + planche dessinée) ----------------
-CAT = {'piece': 186, 'cx': 654, 'pieds': 571}
-CX, FY = CAT['cx'], CAT['pieds']; x0c, x1c, y0c, y1c = CX-360, CX+360, 0, FY+30
-S = 170*2.45/409
-cap = cv2.VideoCapture(f'{R}/mister_coin/veo/classique_parle_inquiet.mp4'); raw = []
+# ---------------- Mister Coin surfeur (clip Veo classique_surf_parle, en miroir) ----------------
+CX, DECK, BOT = 643, 561, 637                 # centre, dessus et dessous de la planche dans le clip (mesurés)
+x0c, x1c, y0c, y1c = CX-450, CX+450, 0, 690
+SRC0, SRC1 = 70, 240                          # fin de l'enthousiasme, inquiétude, question, retour au neutre
+SP = (SRC1-SRC0-1)/(DUR*24)                   # vitesse de lecture (un peu moins de 1)
+S = 193/182                                   # pièce à 193 px comme d'habitude
+SQ, KEEP = .42, 115                           # planche trop longue dans le clip : on resserre ses deux bouts (lignes de la planche seulement)
+cap = cv2.VideoCapture(f'{R}/mister_coin/veo/classique_surf_parle.mp4'); COLS, ALPS = [], []; n = 0
+cw = x1c-x0c; mx = np.arange(cw, dtype=np.float32)-cw/2
+srcx = np.where(np.abs(mx) <= KEEP, mx, np.sign(mx)*(KEEP+(np.abs(mx)-KEEP)/SQ))+cw/2
+mapx = np.tile(srcx.astype(np.float32), (y1c-y0c, 1)); gy, gx = np.mgrid[0:y1c-y0c, 0:cw].astype(np.float32)
+rowsq = (gy >= DECK-8)                         # sous les semelles : la planche
+MX = np.where(rowsq, mapx, gx).astype(np.float32)
 while True:
     ok, f = cap.read()
     if not ok: break
-    raw.append(cv2.cvtColor(f, cv2.COLOR_BGR2RGB))
-raw = raw[20:20+int(DUR*24)+3]
-COLS, ALPS = [], []
-for f in raw:
-    cc, aa = VC._key(np.ascontiguousarray(f[y0c:y1c, x0c:x1c][:, ::-1])); COLS.append(np.clip(cc, 0, 255).astype(np.uint8)); ALPS.append((aa*255).astype(np.uint8))
+    if SRC0 <= n < SRC1:
+        f = cv2.cvtColor(f, cv2.COLOR_BGR2RGB)[y0c:y1c, x0c:x1c][:, ::-1]
+        cc, aa = VC._key(np.ascontiguousarray(f)); cc = np.clip(cc, 0, 255).astype(np.float32); aa = aa.astype(np.float32)
+        col_ = aa[:, cw//2-150:cw//2+150] > .5; rws = np.nonzero(col_.any(1))[0]          # planche verrouillée : son dessous au même endroit
+        sh = BOT-rws.max() if len(rws) else 0
+        Mv = np.float32([[1, 0, 0], [0, 1, sh]]); cc = cv2.warpAffine(cc, Mv, (cw, y1c-y0c)); aa = cv2.warpAffine(aa, Mv, (cw, y1c-y0c))
+        cc = cv2.remap(cc, MX, gy, cv2.INTER_LINEAR); aa = cv2.remap(aa, MX, gy, cv2.INTER_LINEAR)
+        COLS.append(cc.astype(np.uint8)); ALPS.append((aa*255).astype(np.uint8))
+    n += 1
 
-def board_layer(fx, fy, ang):
-    """longboard provisoire (bois verni, filet doré), dessus de la planche sur (fx, fy), incliné de ang"""
-    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
-    c.translate(fx, fy); c.rotate(ang); c.scale(-1, 1); L, T_ = 440, 30
-    c.move_to(-L/2+30, 0); c.line_to(L/2-70, 0); c.curve_to(L/2-10, 0, L/2+18, 6, L/2+10, 14)
-    c.curve_to(L/2, T_-2, L/2-60, T_, L/2-90, T_); c.line_to(-L/2+30, T_); c.curve_to(-L/2, T_, -L/2, 0, -L/2+30, 0); c.close_path()
-    g = cairo.LinearGradient(0, 0, 0, T_); g.add_color_stop_rgb(0, .93, .72, .42); g.add_color_stop_rgb(1, .62, .38, .17)
-    c.set_source(g); c.fill_preserve(); c.set_source_rgb(.16, .11, .08); c.set_line_width(5); c.stroke()
-    c.set_source_rgb(1, .80, .35); c.set_line_width(4); c.move_to(-L/2+40, T_*.45); c.line_to(L/2-80, T_*.45); c.stroke()
-    s.flush(); a = np.frombuffer(s.get_data(), np.uint8).reshape(H, W, 4).astype(np.float32)/255
-    return a[..., [2, 1, 0]]*255, a[..., 3]
-
-def coin_layer(k, fx, fy):
-    c, (a,) = fluidite60(COLS, k, (ALPS,)); c = c.astype(np.float32); a = a.astype(np.float32)/255
-    M = np.float32([[S, 0, fx-(CX-x0c)*S], [0, S, fy-(FY-y0c)*S]])
+def coin_layer(k, fx, fy, ang):
+    """planche posée par son dessous (centre) sur (fx, fy), inclinée de ang avec Mister Coin"""
+    c, (a,) = fluidite60(COLS, k, (ALPS,), sp=SP); c = c.astype(np.float32); a = a.astype(np.float32)/255
+    ax, ay = cw/2, BOT-4
+    M = cv2.getRotationMatrix2D((ax, ay), -math.degrees(ang), S); M[0, 2] += fx-ax; M[1, 2] += fy-ay
     return cv2.warpAffine(c, M, (W, H)), cv2.warpAffine(a, M, (W, H))
 
 # ---------------- sous-titres (style maison, timing estimé) ----------------
 sys.path.insert(0, f'{R}/episodes/2026-12-05_cout_patron')
 from nty import text as ntext, rr, col, tw
-SUBS = [(0, 1.5, "Vient la [surchauffe] :"), (1.5, 4.3, "on achète plus vite que l'économie ne peut produire."),
-        (4.3, 5.9, "Les [prix] grimpent,"), (5.9, 8.5, "alors la banque centrale monte ses [taux] pour freiner.")]
+SUBS = [(0, 1.55, "Vient la [surchauffe] :"), (1.55, 3.95, "on achète plus vite que l'économie ne peut produire."),
+        (3.95, 5.0, "Les [prix] grimpent,"), (5.0, 7.4, "alors la banque centrale monte ses [taux] pour freiner.")]
 def caption(c, s, y=1060, size=44):
     NB = ' '; words = []
     for tok in s.split(' '):
@@ -189,7 +192,7 @@ def caption(c, s, y=1060, size=44):
 # ---------------- image ----------------
 GHOSTS = (0.0, .35, .7)
 def frame(k):
-    t = k/FPS; g = ease(t/7.8)*.96+.04*eout(t/1.5)*0
+    t = k/FPS; g = ease(t/DUR)
     P, dy, ic, il = wave(g)
     img = paper.copy()
     # 1. fantômes des crêtes précédentes (repentirs de fusain, gommés à moitié)
@@ -276,11 +279,9 @@ def frame(k):
     # 6. Mister Coin sur sa planche, posé sur la face de la vague
     j = int(np.argmin(np.abs(P[11*NSEG:, 0]-(W-XS))))+11*NSEG
     tg = P[min(j+3, len(P)-1)]-P[max(j-3, 0)]; tg = -tg if tg[0] < 0 else tg; ang = clamp(math.atan2(tg[1], tg[0]), -.16, .16)
-    fx, fy = W-XS, P[j, 1]-18                                # le dessus de la planche affleure l'eau
-    bc, ba = board_layer(fx, fy, ang)
-    cc, ca = coin_layer(k, fx, fy)
-    C = bc*(1-ca[..., None])+cc*ca[..., None]; A = np.maximum(ba, ca)
-    img = integrer(img, C, A, (fx, fy+28), 1.0, reflet=False, lueur=.85)
+    fx, fy = W-XS, P[j, 1]+6                                 # la planche s'enfonce à peine dans l'eau
+    C, A = coin_layer(k, fx, fy, ang)
+    img = integrer(img, C, A, (fx, fy), 1.0, reflet=False, lueur=.85)
     # 7. sous-titres
     sf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); cx = cairo.Context(sf)
     for a_, b_, s_ in SUBS:
@@ -296,7 +297,7 @@ if __name__ == '__main__':
             k = int(float(ts)*FPS); cv2.imwrite(f'essais/still_{ts}.jpg', cv2.cvtColor(frame(min(k, N-1)), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 88])
         sys.exit()
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                           '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', 'essais/test_surchauffe.mp4'], stdin=subprocess.PIPE)
+                           '-ss', str(T0), '-t', str(DUR), '-i', 'voix/voice_full.wav', '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-shortest', 'essais/test_surchauffe_v2.mp4'], stdin=subprocess.PIPE)
     for k in range(N):
         ff.stdin.write(frame(k).tobytes())
         if k % 60 == 0: print(k, flush=True)

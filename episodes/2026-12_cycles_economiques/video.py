@@ -189,11 +189,13 @@ def catmull(K, n=14):
         for u in np.linspace(0, 1, n, endpoint=False): out.append(.5*((2*p1)+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u*u+(-p0+3*p1-3*p2+p3)*u**3))
     out.append(P[-2]); return np.array(out)
 def lip_pts(L, brk=0.0):
-    """lèvre qui se dresse à la crête et s'enroule vers l'avant (L : 0..1) ; brk : elle se brise et retombe"""
+    """lèvre qui se dresse à la crête puis s'enroule vers l'avant en volute ouverte (L : 0..1) ; brk : elle se brise et retombe"""
     b0 = XC+40; y0 = float(model_y(XC+40))-4
-    K = [(b0-80, y0+6), (b0, y0-14), (b0+200*L, y0-150*L), (b0+400*L+80*brk, y0-40*L+170*brk), (b0+360*L+60*brk, y0+90*L+240*brk),
-         (b0+260*L+30*brk, y0+40*L+170*brk)]
-    return catmull(K)
+    rise = catmull([(b0-80, y0+6), (b0+60, y0-20*L), (b0+170*L, y0-150*L)], 10)
+    cx_, cy_ = b0+330*L, y0-40*L; th = np.linspace(-2.5, 2.3+.8*brk, 70); r = 200*L*(1-.62*(th+2.5)/(4.8+.8*brk))
+    sp = np.c_[cx_+r*np.cos(th)*1.1, cy_+r*np.sin(th)]
+    sp[:, 1] += brk*170*np.clip((th+.5)/2.8, 0, 1)**2; sp[:, 0] += brk*60*np.clip((th+1)/3, 0, 1)
+    return np.r_[rise, sp]
 # position de Mister Coin (x monde) : la phase se lit à sa place sur la vague
 KX = [(7.5, -10), (7.9, 0), (15.1, 150), (21.3, 1480), (28.8, 1680), (33.9, 1860), (40.8, 2640), (42.8, 2700)]
 COINX = PchipInterpolator([a for a, _ in KX], [b for _, b in KX])
@@ -392,14 +394,13 @@ def draw_model(t, cl, ch, cf, cg, ca, alpha=1.0, z=1.0, pivot=None, shift=0.0):
     if L > .02:
         Lp = lip_pts(L, brk); Lp[:, 0] -= cx
         if pivot is not None: Lp = (Lp-pivot)*z+pivot+[shift, 0]
-        stroke(cl, Lp, 7, 3.5, .7*alpha, seed=11, passes=3, amp=1.2)
-        cf.move_to(*Lp[1]); [cf.line_to(*p) for p in Lp[2:]]; cf.close_path(); cf.set_source_rgba(0, 0, 0, .55*alpha*min(1, L*1.4)); cf.fill()
-        for h_ in range(10):                                                           # hachures dans le rouleau
-            j0 = 14+h_*4
-            if j0+6 < len(Lp): stroke(ch, offset(Lp[j0:j0+8], 14+h_ % 3*8), 2.4, 1.2, .45*alpha, seed=60+h_, passes=1, amp=.6)
+        stroke(cl, Lp, 6, 3, .7*alpha, seed=11, passes=3, amp=1.2)
+        for h_ in range(14):                                                           # rouleau en hachures fines qui suivent la courbure
+            j0 = 10+h_*3
+            if j0+7 < len(Lp): stroke(ch, offset(Lp[j0:j0+7], 10+(h_ % 4)*7), 1.8, .9, .32*alpha, seed=60+h_, passes=1, amp=.5)
         stroke(cg, offset(Lp[:40], -7), 7, 3, .85*alpha*min(1, L*1.5), seed=12, passes=2, amp=1)
         for f_ in range(9):                                                            # griffes d'écume
-            r_ = np.random.default_rng(900+f_); base = Lp[min(len(Lp)-1, 14+f_*4)]
+            r_ = np.random.default_rng(900+f_); base = Lp[min(len(Lp)-1, 16+f_*3)]
             grow = clamp((t-tS-1-f_*.3)/1.5)*(.75+.25*math.sin(t*2.1+f_))*(1+brk)
             if grow <= 0: continue
             Lf_ = (30+40*r_.uniform(.5, 1))*grow; ang0 = -r_.uniform(.3, 1.0); ss = np.linspace(0, 1, 18); curl = 2.2*ss**1.6

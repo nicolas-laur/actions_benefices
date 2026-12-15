@@ -5,7 +5,8 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
 D = os.path.dirname(os.path.abspath(__file__))
-SR, DUR = 48000, 60.0; SIL0, SIL = 40.8, 2.0
+SR, DUR = 48000, 62.5; SIL0, SIL = 40.8, 2.0
+INS = [(2.45, 1.6), (6.2, 0.9), (SIL0, SIL)]               # v2 : pauses de l'intro (livre plus lent) + silence de réaction
 N = int((DUR+1.0)*SR); rng = np.random.default_rng(7)
 def tt(n): return np.arange(n)/SR
 def lp(x, f): return sosfilt(butter(2, f, 'low', fs=SR, output='sos'), x)
@@ -17,11 +18,13 @@ def add(b, x, t0, g=1.0):
     if i < 0: x = x[-i:]; i = 0
     if i >= len(b): return
     j = min(len(b), i+len(x)); b[i:j] += g*x[:j-i]
-def vt(tv): return tv if tv < SIL0 else tv+SIL
+def vt(tv): return tv+sum(d for s0, d in INS if tv >= s0)
 # ---------- voix ----------
 sr_v, vo = wavfile.read(f'{D}/voix/voice_full.wav'); assert sr_v == SR
 vo = vo.astype(np.float32)/32768; vo = vo.mean(1) if vo.ndim > 1 else vo
-k = int(SIL0*SR); v = np.zeros(N); v[:k] = vo[:k]; rest = vo[k:]; v[k+int(SIL*SR):k+int(SIL*SR)+len(rest)] = rest[:N-k-int(SIL*SR)]
+v = np.zeros(N); cuts = [0.0]+[s0 for s0, _ in INS]+[len(vo)/SR]
+for a_, b_ in zip(cuts[:-1], cuts[1:]):                      # chaque morceau de voix posé à son temps de montage
+    seg = vo[int(a_*SR):int(b_*SR)]; i0 = int(round(vt(a_)*SR)); v[i0:i0+len(seg)] = seg[:N-i0]
 v *= .9/abs(v).max()
 # ---------- musique : Rhodes doux, 80 bpm, accords ouverts ----------
 BPM = 80; BEAT = 60/BPM; BAR = 4*BEAT
@@ -92,6 +95,6 @@ for i in range(0, N, 64):
     e = env[i]; acc += (a_ if e > acc else r_)*64*(e-acc); acc = min(max(acc, 0), 1); sm[i:i+64] = acc
 mg = 1-.45*sm
 mscale = .22*rms(v)/rms((musL+musR)/2); fscale = .45*rms(v)/rms(fx); ascale = .10*rms(v)/rms(amb+room)
-L = v+musL*mg*mscale+fx*fscale+(amb+room)*ascale; R_ = v+musR*mg*mscale+fx*fscale+(amb+room)*ascale
+L = v+musL*mg*mscale; R_ = v+musR*mg*mscale                  # v2 : bruitages et ressac retirés (« pénibles à écouter »)
 st = np.stack([L, R_], 1)[:int(DUR*SR)]; st = np.tanh(st*1.05)/np.tanh(1.05); st *= .9/abs(st).max()
 wavfile.write(f'{D}/mix.wav', SR, (st*32767).astype(np.int16)); print('ok', round(mscale, 3), round(fscale, 3), round(ascale, 3))

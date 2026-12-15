@@ -1,6 +1,6 @@
 # Publication : Les cycles économiques, où en est la vague ?
 
-Nicolas publie à la main sur TikTok et Instagram (Reels), envoi en HD, case « Contenu généré par IA » cochée sur TikTok, sources en premier commentaire (fin de `sources.md`).
+Vidéo de 62,5 s depuis la v2 (intro ralentie, sans bruitages). Nicolas publie à la main sur TikTok et Instagram (Reels), envoi en HD, case « Contenu généré par IA » cochée sur TikTok, sources en premier commentaire (fin de `sources.md`).
 
 À vérifier la veille de la publication (lecture datée du 15/12/2026) : si la vidéo sort après le 23/12, la phrase « Prochaines données le 23 décembre » et la plaque « Prochaines données : 23/12 » sont dépassées (variante de phrase dans `script.md`), et les chiffres de la plaque (PIB du T3, PCE) peuvent avoir été révisés le 23/12. Le calendrier du BEA portait un avis de suspension faute de crédits : publication du 23/12 à confirmer.
 

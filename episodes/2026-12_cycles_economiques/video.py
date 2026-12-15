@@ -11,9 +11,16 @@ import veo_coin as VC
 from coin_integration import fluidite60, integrer
 from nty import text as ntext, rr, col, tw
 from fusain import *
-FPS, DUR = 60, 60.0
+FPS, DUR = 60, 62.5
 SIL0, SIL = 40.8, 2.0                                  # silence de réaction ajouté au montage après « 10 mois en moyenne »
 def vt(tv): return tv if tv < SIL0 else tv+SIL        # temps de la voix → temps du montage
+# v2 (15/12, retour « 5 premières secondes trop rapides ») : deux pauses dans l'intro, la vidéo passe à 62,5 s.
+# Tout le code de dessin reste écrit dans l'ancien temps (vt) ; frame() convertit le temps réel avec warp().
+INS = [(2.45, 1.6), (6.2, 0.9)]                          # (temps de la voix, pause insérée) : après « vagues ? » et après « 12. »
+EXT = sum(d for _, d in INS)
+def vt2(tv): return vt(tv)+sum(d for s0, d in INS if tv >= s0)   # temps de la voix → temps réel du montage v2
+WARP = [(0, 0), (1.0, 1.0), (3.0, 2.5), (5.9, 4.3), (8.85, 6.35), (9.1, 6.6)]   # (temps réel, ancien temps) : livre plus lent, plongée, mer des cycles
+def warp(t): return float(np.interp(t, *zip(*WARP))) if t < WARP[-1][0] else t-EXT
 
 # ======================= sous-titres (en haut, y ≈ 300 ; mot clé surligné) =======================
 SEGS = [(0.02, 2.36, "Savais-tu que l'histoire économique s'écrit en [vagues] ?"), (2.59, 6.1, "Depuis [1948], les États-Unis en ont connu [12]."),
@@ -38,7 +45,7 @@ for a, b, s in SEGS:
         if c0 is None: c0 = tw0
         cur.append(w)
         if len(cur) == 8 or w.endswith((',', '.', ':', '?')) or i == len(words)-1:
-            CHUNKS.append((vt(c0), vt(a+(b-a)*acc/L), ' '.join(cur))); cur = []; c0 = None
+            CHUNKS.append((vt2(c0), vt2(a+(b-a)*acc/L), ' '.join(cur))); cur = []; c0 = None
 for i in range(len(CHUNKS)-1):                          # chaque morceau reste jusqu'au suivant (sauf longue pause)
     a, b, s = CHUNKS[i]; n0 = CHUNKS[i+1][0]
     if n0-b < .6: CHUNKS[i] = (a, n0, s)
@@ -143,11 +150,11 @@ def sea_waves(sx, x0, ytr, hfun):
         else: P = np.c_[xa+u*FUT*sx, ytr-hh*wave_shape(u, .7)]
         out.append(dict(P=P, kind='avenir', h=hh))
     return out
-def hsea_intro(wpx): return min(340, 120+1.0*wpx)
-SX_I, X0_I, YTR_I = 2.0, 60, 1300                                  # panorama plus large que l'écran : la caméra suit le fusain
+def hsea_intro(wpx): return min(470, 230+1.7*wpx)
+SX_I, X0_I, YTR_I = 1.0, 40, 1300                                  # v2 : les 12 vagues tiennent dans l'écran, vue d'ensemble sans travelling
 SEA_W = X0_I+(NOW-M0+2*FUT)*SX_I+40
 def sea_cam(t):
-    prog = clamp((t-4.45)/1.7); head = X0_I+prog*(SEA_W-X0_I); return clamp(head-760, 0, SEA_W-W+20)                                 # vue d'ensemble de la mer des cycles
+    prog = clamp((t-4.45)/1.7); head = X0_I+prog*(SEA_W-X0_I); return 0.0                                 # vue d'ensemble de la mer des cycles
 def sea_scene(c, gold_c, t, prog, fade_others=0.0, keep=10, alpha=1.0, sx=SX_I, x0=X0_I, ytr=YTR_I, hfun=hsea_intro, labels=True, lw=1.0, cf=None):
     waves = sea_waves(sx, x0, ytr, hfun); xmax = waves[-1]['P'][-1, 0]
     for k, wv in enumerate(waves):
@@ -303,10 +310,15 @@ def phase_notes():
 ANN_DONE = False
 
 # ======================= image =======================
+def dive_z(t): return 1+.75*ease((t-3.75)/.55)             # plongée dans la mer au fusain à la fin du livre (ancien temps)
+def dive_M(z, cx=540, cy=1330): return np.float32([[z, 0, cx*(1-z)], [0, z, cy*(1-z)]])
+T_REEL = [0.0]
 def frame(k):
+    T_REEL[0] = k/FPS; return frame_t(warp(k/FPS))
+def frame_t(t):
     global TITLE, ANN_DONE
     if not ANN_DONE: phase_notes(); ANN_DONE = True
-    t = k/FPS; set_boil(t)
+    set_boil(T_REEL[0])
     SWELL['v'] = ease((t-vt(21.36))/(vt(28.8)-vt(21.36)))*(1-ease((t-vt(33.5))/2.0))
     sline, cl = mask_surface(); shatch, ch = mask_surface(); sfill, cf = mask_surface(); sgold, cg = mask_surface(); sann, ca = mask_surface()
     img = None; coin = None
@@ -332,6 +344,8 @@ def frame(k):
                 v = ease((t-(T_PL1-.4))/.4); kp = paper*(1-m[..., None]*.9)+COAL*m[..., None]*.9
                 kw = cv2.warpPerspective(kp, Mw, (W, H)); km = cv2.warpPerspective(FEATHER, Mw, (W, H))[..., None]*v
                 bk = bk*(1-km)+kw*km
+        zd = dive_z(t)
+        if zd > 1.001: bk = cv2.warpAffine(bk, dive_M(zd), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         return finish(bk, t, None, None)
     # ---------- papier ----------
     img = paper.copy()
@@ -339,6 +353,7 @@ def frame(k):
         er = clamp((t-4.3)/.6)
         if er < 1:
             s2, c2 = mask_surface(); s3, c3 = mask_surface(); rough_sea(c2, t, cf=c3); m = np.clip(to_np(s2)*1.1+cv2.GaussianBlur(to_np(s3), (0, 0), 8)*.8, 0, 1); xe = -150+(W+300)*ease(er)
+            m = cv2.warpAffine(m, dive_M(dive_z(t)), (W, H), flags=cv2.INTER_LINEAR)          # on reste plongé dans la mer pendant la gomme
             m = m*np.clip((XS-xe)/150, 0, 1); cl_m = m
             img = img*(1-charcoal(cl_m)[..., None]*.9)+COAL*charcoal(cl_m)[..., None]*.9
             if 0 < er < 1:                                    # traînée d'estompe derrière la gomme
@@ -353,7 +368,8 @@ def frame(k):
                     ca.set_font_size(28); ca.move_to(wv['P'][-1, 0]-26, YTR_I+80+(kk % 2)*36); ca.set_source_rgba(0, 0, 0, .7*(1-fo)); ca.show_text(wv['year'])
             if t > 5.9:
                 xn = waves[12]['crest'][0]; ca.set_source_rgba(0, 0, 0, .8*(1-fo)); ca.select_font_face('Caveat Brush'); ca.set_font_size(32)
-                ca.move_to(xn-70, waves[12]['crest'][1]-110); ca.show_text("aujourd'hui"); ca.set_font_size(54); ca.move_to(waves[-1]['P'][0, 0]+10, YTR_I-170); ca.show_text('?')
+                ya_ = waves[12]['crest'][1]; ca.move_to(min(xn-70, W-185), ya_-130); ca.show_text("aujourd'hui")
+                arrow(ca, min(xn, W-30), ya_-25, '↓', 90, clamp((t-6.0)/.4), 31, .75*(1-fo)); ca.set_font_size(54); ca.move_to(min(waves[-1]['P'][0, 0]+10, W-70), YTR_I-170); ca.show_text('?')
         else:                                                 # une vague se détache et devient la vague type (vue entière puis zoom)
             sea_scene(cl, cg, t, 1.0, fade_others=fo, keep=-1, cf=cf, x0=X0_I-sea_cam(t))
             u = ease((t-6.6)/.5); zt = ease((t-7.1)/.8); z = .34+(1-.34)*zt; shf = -300*(1-zt)
@@ -541,7 +557,7 @@ def plates(img, t):
 def finish(img, t, *_):
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
     for a, b, txt in CHUNKS:
-        if a <= t < b: caption(c, txt)
+        if a <= T_REEL[0] < b: caption(c, txt)
     s.flush(); ov = np.frombuffer(s.get_data(), np.uint8).reshape(H, W, 4).astype(np.float32)/255
     img = img*(1-ov[..., 3:])+ov[..., [2, 1, 0]]*255
     return np.clip(img, 0, 255).astype(np.uint8)

@@ -226,6 +226,22 @@ class Clip:
         if self.name.endswith('reactions'):
             bc, ba = CLP.get(0); y_ = DECK-2
             cc[y_:] = bc[y_:].astype(np.float32); aa[y_:] = ba[y_:].astype(np.float32)/255
+            # la longue planche du clip « réactions » dépasse au-dessus de la planche remplacée (bande claire en travers de l'écran) :
+            # entre DECK-28 et DECK-2, on ne garde que les chaussures (pixels sombres, sous les jambes) et on efface le bois
+            yl = DECK-32; xs = np.nonzero(aa[yl] > .5)[0]
+            xa, xb = (xs.min()-80, xs.max()+80) if len(xs) else (CW//2-130, CW//2+130)
+            band = slice(DECK-28, y_); keep = (cc[band].max(2) < 150).astype(np.float32)
+            keep[:, :max(0, xa)] = 0; keep[:, xb:] = 0
+            keep = cv2.morphologyEx(keep, cv2.MORPH_OPEN, np.ones((7, 1), np.uint8), borderType=cv2.BORDER_CONSTANT, borderValue=0)       # le liseré fin du bois part, les chaussures restent
+            keep = cv2.GaussianBlur(keep, (0, 0), .8); aa[band] *= keep
+            legs = cv2.dilate((aa[DECK-42] > .3).astype(np.uint8)[None], np.ones((1, 13), np.uint8))[0].astype(np.float32)   # au-dessus : seulement les jambes
+            aa[DECK-38:DECK-28] *= legs[None]
+            # pied levé : les semelles de la planche de remplacement restent sur le bois ; on les repeint couleur bois, rangée par rangée
+            foot = aa[y_-6:y_].max(0) > .5; foot = cv2.dilate(foot.astype(np.uint8)[None], np.ones((1, 15), np.uint8))[0] > 0
+            for yy in range(y_, min(y_+34, cc.shape[0])):
+                dk = (cc[yy].max(1) < 165) & (aa[yy] > .5); wood = (~dk) & (aa[yy] > .9)
+                fix = dk & ~foot; fix[:CW//2-260] = False; fix[CW//2+260:] = False
+                if fix.any() and wood.sum() > 20: cc[yy, fix] = np.median(cc[yy, wood], axis=0)
         out = (cc.astype(np.uint8), (aa*255).astype(np.uint8))
         if len(self.cache) > 40: self.cache.clear()
         self.cache[i] = out; return out

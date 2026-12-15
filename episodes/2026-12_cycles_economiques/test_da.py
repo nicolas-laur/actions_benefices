@@ -65,13 +65,20 @@ K0 = [(-150, 1500), (60, 1290), (220, 960), (330, 820), (430, 770), (540, 785), 
 K1 = [(-150, 1500), (60, 1250), (220, 860), (330, 680), (420, 610), (560, 620), (680, 690), (740, 800), (700, 845), (640, 830),
       (575, 880), (560, 1050), (600, 1250), (680, 1450), (820, 1600), (1000, 1680), (1250, 1700)]
 NSEG = 24
-def wave(g):
+def wave(g, t=None):
     K = [(a[0]+(b[0]-a[0])*g, a[1]+(b[1]-a[1])*g) for a, b in zip(K0, K1)]
+    if t is not None:                                      # la lèvre respire : elle avance et recule doucement
+        for i, w_ in ((4, .4), (5, 1.0), (6, 1.0), (7, .8), (8, .5)):
+            x, y = K[i]; K[i] = (x+w_*14*math.sin(t*1.35), y+w_*7*math.sin(t*1.35+.7))
     K = [(640+(x-640)*1.08, 1700-(1700-y)*1.18) for x, y in K]     # vague plus grande que le surfeur
     P = catmull(K, NSEG)
     i_face = 11*NSEG                                       # début de la face (sous la lèvre)
     seg = P[i_face:]; j = i_face+int(np.argmin(np.abs(seg[:, 0]-XS))); dy = 1722-P[j, 1]   # dessous de la planche ; ses semelles arrivent vers y = 1650
     P = P.copy(); P[:, 1] += dy; P[:, 0] = W-P[:, 0]       # vague en miroir : elle déferle vers la gauche, l'angle droit (boutons des applis) reste au décor
+    if t is not None:                                      # houle : une ondulation lente court le long du contour (la planche monte et descend avec)
+        tg_ = np.gradient(P, axis=0); nn = np.c_[-tg_[:, 1], tg_[:, 0]]/(np.hypot(*tg_.T)[:, None]+1e-6)
+        sidx = np.arange(len(P), dtype=float)
+        P = P+nn*(5.5*np.sin(2*math.pi*(sidx/150-t*.42)))[:, None]
     ic = int(np.argmin(P[:8*NSEG, 1]))                    # sommet de la crête
     il = 7*NSEG                                            # bout de la lèvre
     return P, dy, ic, il
@@ -230,7 +237,7 @@ def caption(c, s, y=1060, size=44):
 GHOSTS = (0.0, .35, .7)
 def frame(k):
     t = k/FPS; g = ease(t/DUR); set_boil(t)
-    P, dy, ic, il = wave(g)
+    P, dy, ic, il = wave(g, t)
     img = paper.copy()
     # 1. fantômes des crêtes précédentes (repentirs de fusain, gommés à moitié)
     s, c = mask_surface()
@@ -267,10 +274,26 @@ def frame(k):
         env = math.sin(math.pi*ph)**.3
         Q = offset(Pfa[a0:a1], -r_.uniform(28, 150))
         stroke(c, Q, 3.4, 1.7, .46*env, prog=u, seed=100+h, passes=2, amp=1.4)
-    # mer devant la vague : traits horizontaux
-    for h in range(9):
-        r_ = np.random.default_rng(300+h); y = 1745+dy*0+h*20+r_.uniform(-4, 4); xa = r_.uniform(650, 900); xb = xa+r_.uniform(90, 260)
-        Q = np.c_[np.linspace(xa, xb, 30), y+np.sin(np.linspace(0, 3, 30)+h)*2]; stroke(c, Q, 2.6, 1.2, .26, seed=300+h, passes=2, amp=1)
+    # lignes de courant : traits parallèles au contour, à l'intérieur, qui montent le dos et passent la crête
+    Pb, _ = resample(P[:8*NSEG], 5)
+    poly = np.r_[P, [[-200, H+50], [W+200, H+50]]].astype(np.float32)
+    probe = offset(Pb, 30)[len(Pb)//3]; sg = 1 if cv2.pointPolygonTest(poly, (float(probe[0]), float(probe[1])), False) > 0 else -1
+    for li, dd in enumerate((34, 72, 118, 172, 236)):
+        Ql = offset(Pb, sg*dd*(1+.08*math.sin(t*.9+li))); n_ = len(Ql); dash = 46+li*6; gap = 30+li*8; per = dash+gap
+        ph = (t*(60-li*7)+li*37) % per                     # le motif avance vers la crête
+        st = -per+ph
+        while st < n_:
+            a0, a1 = int(max(0, st)), int(min(n_-1, st+dash))
+            if a1-a0 > 4:
+                mid = (a0+a1)/2/n_; env = math.sin(math.pi*min(1, max(0, mid)))**.7*(1-li*.12)
+                stroke(c, Ql[a0:a1], 3.6-li*.3, 1.8, .52*env*clamp(t/.8), seed=700+li*50+int(st), passes=2, amp=1.2)
+            st += per
+    # mer devant la vague : traits qui défilent vers le rivage (à gauche)
+    for h in range(11):
+        r_ = np.random.default_rng(300+h); y = 1748+h*17+r_.uniform(-4, 4); ln = r_.uniform(90, 240)
+        xa = (r_.uniform(0, 1400)-t*r_.uniform(30, 55)) % 1400-200
+        Q = np.c_[np.linspace(xa, xa+ln, 30), y+np.sin(np.linspace(0, 3, 30)+h+t*2)*2.5]
+        stroke(c, Q, 2.6, 1.2, .26, seed=300+h, passes=2, amp=1)
     hatch = to_np(s)
     # 3. contour principal (déjà tracé) + écume en fin de scène
     s, c = mask_surface()
@@ -297,6 +320,14 @@ def frame(k):
             vx, vy = r_.uniform(-230, -60), r_.uniform(-260, -90)
             x_ = src[0]+vx*age; y_ = src[1]-6+vy*age+300*age*age
             c.set_source_rgba(0, 0, 0, .6*(1-age/1.1)); c.arc(x_, y_, r_.uniform(1.2, 3.4)*(1+age*.6), 0, 2*math.pi); c.fill()
+    for f_ in range(8):                                                  # écume en griffes : doigts qui s'allongent et se recourbent vers l'avant
+        r_ = np.random.default_rng(900+f_); j = min(len(P)-2, int(ic+(il-ic)*(.35+.65*f_/7)))
+        base = P[j]; grow = clamp((t-.6-f_*.25)/1.6)*(.75+.25*math.sin(t*2.1+f_))
+        if grow <= 0: continue
+        Lf_ = (26+34*r_.uniform(.5, 1))*grow*(.6+.6*g); ang0 = math.pi+r_.uniform(.15, .55)       # vers l'avant (gauche) et un peu vers le haut
+        ss = np.linspace(0, 1, 18); curl = 2.4*ss**1.6*(1+.15*math.sin(t*3+f_))
+        Q = np.c_[base[0]+np.cumsum(np.cos(ang0+curl))*Lf_/18, base[1]-6+np.cumsum(np.sin(ang0+curl))*Lf_/18]
+        stroke(c, Q, 3.2, 1.0, .5, seed=900+f_, passes=2, amp=.8)
     line = to_np(s)
     # 4. annotations et flèches
     s, c = mask_surface()
@@ -336,6 +367,13 @@ def frame(k):
     if t > T['titre']+.9:                                  # soulignement doré du titre
         Q = np.c_[np.linspace(90, 640, 50), 352+np.sin(np.linspace(0, 2.5, 50))*5]
         stroke(c, Q, 7, 4, .8, prog=clamp((t-T['titre']-.9)/.6), seed=71, passes=2, amp=1.4)
+    for e in range(int(t*3.2)):                                          # éclats dorés : petites étoiles qui scintillent sur la crête et la face
+        r_ = np.random.default_rng(1200+e); te = e/3.2; age = t-te
+        if age > .55: continue
+        j = int(r_.uniform(2*NSEG, len(P)*.75)); px, py = P[j]+offset(P, 18)[j]-P[j] if False else P[j]
+        px += r_.uniform(-25, 25); py += r_.uniform(5, 60); sz = 11*math.sin(math.pi*age/.55)
+        c.set_source_rgba(0, 0, 0, .95); c.set_line_width(2.2)
+        c.move_to(px-sz, py); c.line_to(px+sz, py); c.stroke(); c.move_to(px, py-sz*1.3); c.line_to(px, py+sz*1.3); c.stroke()
     gm = np.clip(to_np(s)*(.6+.6*G), 0, 1)
     sh = .5+.5*np.cos((xs-(-300+(t*260) % 1700))/90)        # reflet qui glisse sur l'or
     goldc = GOLD_LO[None, None]+(GOLD_HI-GOLD_LO)[None, None]*np.clip(sh, 0, 1)[..., None]**3
@@ -362,7 +400,7 @@ if __name__ == '__main__':
             k = int(float(ts)*FPS); cv2.imwrite(f'essais/still_{ts}.jpg', cv2.cvtColor(frame(min(k, N-1)), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 88])
         sys.exit()
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                           '-ss', str(T0), '-t', str(DUR), '-i', 'voix/voice_full.wav', '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-shortest', 'essais/test_surchauffe_v3.mp4'], stdin=subprocess.PIPE)
+                           '-ss', str(T0), '-t', str(DUR), '-i', 'voix/voice_full.wav', '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-shortest', 'essais/test_surchauffe_v4.mp4'], stdin=subprocess.PIPE)
     for k in range(N):
         ff.stdin.write(frame(k).tobytes())
         if k % 60 == 0: print(k, flush=True)

@@ -40,9 +40,16 @@ G = np.clip(.5+(G-.5)*2.6+cv2.GaussianBlur(fib, (0, 0), 1)*.4, 0, 1)
 COAL = np.array([38, 30, 27], np.float32)
 GOLD_HI, GOLD_LO = np.array([255, 226, 150], np.float32), np.array([200, 138, 40], np.float32)
 
+BOIL = {'k': 0, 'G': G}                       # trait qui frémit : le dessin « respire » à 12 i/s, comme un dessin animé à la main
+def set_boil(t):
+    k = int(t*12)
+    if k != BOIL['k'] or t == 0:
+        r = np.random.default_rng(7000+k); BOIL['k'] = k
+        BOIL['G'] = np.roll(G, (int(r.integers(-3, 4)), int(r.integers(-3, 4))), axis=(0, 1))   # le grain du charbon change à chaque dessin
 def charcoal(m, hard=1.0):
     """masque de tracé (0..1) -> opacité de fusain granuleuse"""
-    return np.clip(m*(.55+.75*G)*hard-(1-G)*.12, 0, 1)
+    Gb = BOIL['G']
+    return np.clip(m*(.55+.75*Gb)*hard-(1-Gb)*.12, 0, 1)
 
 # ---------------- géométrie de la vague (g : gonflement 0..1) ----------------
 def catmull(P, n=24):
@@ -77,6 +84,8 @@ def jitter(P, seed, amp=2.5):
     """déplacement lent le long du trait (stable d'une image à l'autre : pas de tremblement)"""
     s = np.arange(len(P), dtype=float); r = np.random.default_rng(seed); off = np.zeros(len(P))
     for k in range(4): off += np.sin(s/r.uniform(6, 40)+r.uniform(0, 6))*r.uniform(.3, 1)
+    rb = np.random.default_rng(seed*131+BOIL['k'])                 # frémissement : petit écart qui change 12 fois par seconde
+    off += np.sin(s/rb.uniform(10, 30)+rb.uniform(0, 6))*.55/max(amp, .5)*2
     t = np.gradient(P, axis=0); n = np.c_[-t[:, 1], t[:, 0]]/(np.hypot(*t.T)[:, None]+1e-6)
     return P+n*(off*amp/2)[:, None]
 
@@ -107,11 +116,38 @@ def text_mask(txt, x, y, size, fam='Permanent Marker', rot=0.0):
     s, c = mask_surface(); c.select_font_face(fam); c.set_font_size(size)
     e = c.text_extents(txt); c.translate(x, y); c.rotate(rot); c.move_to(0, 0); c.set_source_rgba(0, 0, 0, 1); c.show_text(txt)
     return to_np(s), (x, x+e.x_advance)
+from skimage.morphology import skeletonize
+from scipy import ndimage as ndi
+def prep_write(m):
+    """ordre d'écriture : squelette des lettres, parcouru lettre par lettre de gauche à droite ; chaque pixel prend l'ordre de son point de squelette le plus proche"""
+    b = m > .45; sk = skeletonize(b); lab, n = ndi.label(b, structure=np.ones((3, 3)))
+    comps = sorted(range(1, n+1), key=lambda i: np.nonzero(lab == i)[1].min())
+    order = np.full((H, W), np.inf, np.float32); seq = []; pos = 0
+    for ci in comps:
+        ys, xs = np.nonzero(sk & (lab == ci))
+        if not len(ys): continue
+        pts = set(zip(ys.tolist(), xs.tolist()))
+        def nb(p): return [(p[0]+dy, p[1]+dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (dy or dx) and (p[0]+dy, p[1]+dx) in pts]
+        ends = [p for p in pts if len(nb(p)) == 1] or list(pts)
+        start = min(ends, key=lambda p: (p[1], p[0])); seen = set(); stack = [start]
+        while len(seen) < len(pts):
+            if not stack: stack = [min(pts-seen, key=lambda p: (p[1], p[0]))]
+            p = stack.pop()
+            if p in seen: continue
+            seen.add(p); order[p] = pos; seq.append((p[1], p[0])); pos += 1
+            nbs = [q for q in nb(p) if q not in seen]; nbs.sort(key=lambda q: -q[1]); stack.extend(nbs)
+    L = max(pos, 1); skm = np.isfinite(order)
+    d, (iy, ix) = ndi.distance_transform_edt(~skm, return_indices=True)
+    om = order[iy, ix]/L; om[~b & (m < .02)] = 2
+    return om.astype(np.float32), np.array(seq, np.float32), L
+def write(m, om, u):
+    return m*np.clip((u*1.03-om)/.012, 0, 1)
+
 def wipe(m, xr, u, soft=60):
     x0, x1 = xr; xe = x0+(x1-x0+soft)*eout(u)
     return m*np.clip((xe-xs)/soft, 0, 1)
 
-T = {'titre': .3, 'demande': 1.75, 'prix': 4.1, 'taux': 6.35, 'or': .9, 'hach': 1.5, 'ecume': 5.2}   # secondes depuis T0, calées sur la voix (mots estimés dans leur segment)
+T = {'titre': .3, 'demande': 1.75, 'prix': 4.1, 'taux': 6.35, 'or': .9, 'hach': 1.5, 'ecume': 4.4}   # secondes depuis T0, calées sur la voix (mots estimés dans leur segment)
 ANN = [  # (clé, texte, x, y, taille, police, rotation, durée d'écriture)
     ('titre', 'SURCHAUFFE', 90, 330, 104, 'Permanent Marker', -.03, 1.1),
     ('demande', 'demande  >  production', 90, 470, 54, 'Caveat Brush', -.04, 1.4),
@@ -119,6 +155,7 @@ ANN = [  # (clé, texte, x, y, taille, police, rotation, durée d'écriture)
     ('taux', 'taux', 100, 800, 76, 'Caveat Brush', -.02, .6),
 ]
 MASKS = {k: text_mask(s, x, y, sz, f, r) for k, s, x, y, sz, f, r, d in ANN}
+WRITE = {k: prep_write(m) for k, (m, xr) in MASKS.items()}
 DURW = {k: d for k, s, x, y, sz, f, r, d in ANN}
 
 def arrow_up(c, x, y, h, u, seed):
@@ -192,7 +229,7 @@ def caption(c, s, y=1060, size=44):
 # ---------------- image ----------------
 GHOSTS = (0.0, .35, .7)
 def frame(k):
-    t = k/FPS; g = ease(t/DUR)
+    t = k/FPS; g = ease(t/DUR); set_boil(t)
     P, dy, ic, il = wave(g)
     img = paper.copy()
     # 1. fantômes des crêtes précédentes (repentirs de fusain, gommés à moitié)
@@ -218,15 +255,18 @@ def frame(k):
     # hachures parallèles à la face, qui apparaissent une à une à partir de T['hach']
     s, c = mask_surface()
     Pfa, Lf = resample(P[11*NSEG:], 5)
-    nh = 26
+    nh = 34
     for h in range(nh):
         th = T['hach']+h*.12
         if t < th: break
         u = clamp((t-th)/.22); r_ = np.random.default_rng(h)
-        a0 = int(len(Pfa)*r_.uniform(.02, .55)); a1 = min(len(Pfa)-1, a0+int(r_.uniform(18, 45)))
+        ln = int(r_.uniform(18, 45)); span = len(Pfa)*.62
+        ph = (r_.uniform(0, 1)+(t-th)*r_.uniform(.10, .18)) % 1.0              # l'eau coule : chaque hachure descend la face puis renaît en haut
+        a0 = int(len(Pfa)*.02+ph*span); a1 = min(len(Pfa)-1, a0+ln)
         if a1-a0 < 4: continue
+        env = math.sin(math.pi*ph)**.3
         Q = offset(Pfa[a0:a1], -r_.uniform(28, 150))
-        stroke(c, Q, 3.2, 1.6, .38, prog=u, seed=100+h, passes=2, amp=1.4)
+        stroke(c, Q, 3.4, 1.7, .46*env, prog=u, seed=100+h, passes=2, amp=1.4)
     # mer devant la vague : traits horizontaux
     for h in range(9):
         r_ = np.random.default_rng(300+h); y = 1745+dy*0+h*20+r_.uniform(-4, 4); xa = r_.uniform(650, 900); xb = xa+r_.uniform(90, 260)
@@ -235,15 +275,28 @@ def frame(k):
     # 3. contour principal (déjà tracé) + écume en fin de scène
     s, c = mask_surface()
     Pr, _ = resample(P, 4); stroke(c, Pr, 8, 5, .42, seed=1, passes=4)
-    ne = 16
-    for e in range(ne):
-        te = T['ecume']+e*.16
+    for q, tq in enumerate((.35, 2.4, 4.4, 6.0)):                       # la crête repassée en coups rapides
+        if t < tq: break
+        Qc, _ = resample(P[2*NSEG:8*NSEG], 4); Qc = offset(Qc, (q-1.5)*2.2)
+        stroke(c, Qc, 5, 3, .30, prog=clamp((t-tq)/.28), seed=60+q, passes=2, amp=2)
+    for e in range(14):                                                   # écume : griffures de charbon qui tournent
+        te = T['ecume']+e*.14
         if t < te: break
-        u = clamp((t-te)/.2); r_ = np.random.default_rng(500+e)
-        j = int(ic+(il-ic)*r_.uniform(.25, 1.05)); j = min(j, len(P)-1)
-        cx_, cy_ = P[j][0]+r_.uniform(-14, 14), P[j][1]-r_.uniform(4, 26); rad = r_.uniform(5, 12)
-        A_ = np.linspace(0, 2*math.pi*u, 16); Q = np.c_[cx_+rad*np.cos(A_), cy_+rad*.7*np.sin(A_)]
-        if len(Q) > 1: stroke(c, Q, 2.4, 2.4, .5, seed=500+e, passes=1, amp=.6)
+        r_ = np.random.default_rng(500+e); j = min(len(P)-1, int(ic+(il-ic)*r_.uniform(.2, 1.05)))
+        cx_, cy_ = P[j][0]+r_.uniform(-16, 16), P[j][1]-r_.uniform(4, 30); rad = r_.uniform(8, 17)
+        A_ = np.linspace(0, 2*math.pi*r_.uniform(1.3, 2.2)*clamp((t-te)/.3), 40)+(t-te)*r_.choice([-3, 3])
+        rr_ = rad*(1-.35*np.linspace(0, 1, len(A_)))*(1+.25*np.sin(A_*3+e))
+        Q = np.c_[cx_+rr_*np.cos(A_), cy_+rr_*.7*np.sin(A_)]
+        if len(Q) > 2: stroke(c, Q, 2.6, 1.4, .5, seed=500+e, passes=1, amp=.8)
+    if t > 3.2:                                                           # embruns : poussière de fusain projetée par la lèvre
+        r_ = np.random.default_rng(42)
+        for i in range(int((t-3.2)/.022)):
+            tb = 3.2+i*.022; age = t-tb
+            if age > 1.1: continue
+            j = min(len(P)-1, int(ic+(il-ic)*r_.uniform(0, .75))); src = P[j]          # le long du haut de la lèvre
+            vx, vy = r_.uniform(-230, -60), r_.uniform(-260, -90)
+            x_ = src[0]+vx*age; y_ = src[1]-6+vy*age+300*age*age
+            c.set_source_rgba(0, 0, 0, .6*(1-age/1.1)); c.arc(x_, y_, r_.uniform(1.2, 3.4)*(1+age*.6), 0, 2*math.pi); c.fill()
     line = to_np(s)
     # 4. annotations et flèches
     s, c = mask_surface()
@@ -252,9 +305,21 @@ def frame(k):
     if t > T['demande']+.6:                               # trait sous « demande » qui pointe vers la crête
         u = clamp((t-T['demande']-.6)/.6); Q = np.c_[np.linspace(90, 600, 40), 492+np.linspace(0, 6, 40)]
         stroke(c, Q, 3, 2, .35, prog=u, seed=930, passes=2, amp=1)
+    # pointe de fusain sur le mot en cours d'écriture, avec un peu de poussière de charbon qui tombe
+    for key in MASKS:
+        u = (t-T[key])/DURW[key]
+        if 0 < u < 1:
+            om, seq, L = WRITE[key]; px, py = seq[min(len(seq)-1, int(u*L))]
+            c.set_source_rgba(0, 0, 0, .7); c.arc(px, py, 5.5, 0, 2*math.pi); c.fill()
+            r_ = np.random.default_rng(int(t*60)); 
+            for q in range(5):
+                age = r_.uniform(0, .5); c.set_source_rgba(0, 0, 0, .5*(1-age/.5))
+                c.arc(px+r_.uniform(-8, 8), py+age*90+r_.uniform(0, 6), r_.uniform(.8, 2), 0, 2*math.pi); c.fill()
     anno = to_np(s)
     for key, (m, xr) in MASKS.items():
-        if t > T[key]: anno = np.maximum(anno, wipe(m, xr, (t-T[key])/DURW[key])*.95)
+        if t > T[key]: anno = np.maximum(anno, write(m, WRITE[key][0], (t-T[key])/DURW[key])*.95)
+    rb = np.random.default_rng(8000+BOIL['k'])                        # les mots frémissent aussi
+    anno = cv2.warpAffine(anno, np.float32([[1, 0, rb.uniform(-.7, .7)], [0, 1, rb.uniform(-.7, .7)]]), (W, H))
     # composition fusain
     dark = np.clip(charcoal(body+band*.9, .9)*.85+charcoal(hatch)+charcoal(line, 1.15)+charcoal(ghost)*.7+charcoal(anno, 1.2), 0, 1)
     img = img*(1-dark[..., None])+COAL*dark[..., None]
@@ -297,7 +362,7 @@ if __name__ == '__main__':
             k = int(float(ts)*FPS); cv2.imwrite(f'essais/still_{ts}.jpg', cv2.cvtColor(frame(min(k, N-1)), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 88])
         sys.exit()
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                           '-ss', str(T0), '-t', str(DUR), '-i', 'voix/voice_full.wav', '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-shortest', 'essais/test_surchauffe_v2.mp4'], stdin=subprocess.PIPE)
+                           '-ss', str(T0), '-t', str(DUR), '-i', 'voix/voice_full.wav', '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-shortest', 'essais/test_surchauffe_v3.mp4'], stdin=subprocess.PIPE)
     for k in range(N):
         ff.stdin.write(frame(k).tobytes())
         if k % 60 == 0: print(k, flush=True)

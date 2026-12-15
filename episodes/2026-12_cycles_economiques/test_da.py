@@ -1,0 +1,303 @@
+"""Test de DA (15/12) : la surchauffe, environ 8,5 s. Vague au fusain sur papier kraft qui gonfle et se trace au rythme de la voix
+(timing estimé tant que la voix n'est pas livrée), rehauts dorés, annotations manuscrites, Mister Coin surfeur à 60 i/s
+avec l'intégration habituelle (lib/coin_integration.py).
+Mister Coin provisoire : clip debout classique_parle_inquiet posé sur une planche dessinée (les clips de surf sont en cours de génération).
+usage : python3 test_da.py still 0 3 6 8   → images fixes still_<t>.jpg
+        python3 test_da.py                 → test_surchauffe.mp4"""
+import sys, os, math, subprocess
+import numpy as np, cv2, cairo
+D = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(D, '..', '..'))
+for p in ('lib', 'mister_coin'): sys.path.insert(0, f'{R}/{p}')
+import veo_coin as VC
+from coin_integration import fluidite60, integrer
+W, H, FPS, DUR = 1080, 1920, 60, 8.5
+N = int(DUR*FPS)
+def clamp(x, a=0., b=1.): return max(a, min(b, x))
+def ease(x): x = clamp(x); return x*x*(3-2*x)
+def eout(x): x = clamp(x); return 1-(1-x)**3
+
+# ---------------- papier kraft (calculé une fois) ----------------
+rng = np.random.default_rng(3)
+def _noise(scale, amp):
+    n = rng.normal(0, 1, (H//scale+2, W//scale+2)).astype(np.float32)
+    return cv2.resize(cv2.GaussianBlur(n, (0, 0), 1.2), (W, H), interpolation=cv2.INTER_CUBIC)*amp
+base = np.array([196, 157, 108], np.float32)
+paper = np.ones((H, W, 3), np.float32)*base
+paper += (_noise(64, 9)+_noise(16, 4))[..., None]*np.array([1, .95, .85], np.float32)
+fib = np.zeros((H, W), np.float32)
+for _ in range(2600):
+    x, y = rng.uniform(0, W), rng.uniform(0, H); a = rng.uniform(0, math.pi); l = rng.uniform(6, 30)
+    cv2.line(fib, (int(x), int(y)), (int(x+l*math.cos(a)), int(y+l*math.sin(a))), float(rng.choice([-1, 1])*rng.uniform(.4, 1)), 1, cv2.LINE_AA)
+paper += cv2.GaussianBlur(fib, (0, 0), .7)[..., None]*7
+paper += rng.normal(0, 3.2, (H, W, 1)).astype(np.float32)
+ys, xs = np.mgrid[0:H, 0:W].astype(np.float32)
+vig = 1-.30*np.clip(np.hypot((xs-W/2)/(W*.75), (ys-H/2)/(H*.62))-.45, 0, 1)**1.5
+paper *= vig[..., None]
+# grain du papier pour le fusain : le charbon accroche les bosses, saute les creux
+G = cv2.GaussianBlur(rng.random((H, W)).astype(np.float32), (0, 0), .9); G = (G-G.min())/(G.max()-G.min())
+G = np.clip(.5+(G-.5)*2.6+cv2.GaussianBlur(fib, (0, 0), 1)*.4, 0, 1)
+COAL = np.array([38, 30, 27], np.float32)
+GOLD_HI, GOLD_LO = np.array([255, 226, 150], np.float32), np.array([200, 138, 40], np.float32)
+
+def charcoal(m, hard=1.0):
+    """masque de tracé (0..1) -> opacité de fusain granuleuse"""
+    return np.clip(m*(.55+.75*G)*hard-(1-G)*.12, 0, 1)
+
+# ---------------- géométrie de la vague (g : gonflement 0..1) ----------------
+def catmull(P, n=24):
+    P = np.array(P, float); P = np.vstack([P[0], P, P[-1]]); out = []
+    for i in range(1, len(P)-2):
+        p0, p1, p2, p3 = P[i-1], P[i], P[i+1], P[i+2]
+        for u in np.linspace(0, 1, n, endpoint=False):
+            out.append(.5*((2*p1)+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u*u+(-p0+3*p1-3*p2+p3)*u**3))
+    out.append(P[-2]); return np.array(out)
+XS = 740                                     # Mister Coin surfe au pied de la face, à x = 860 ; ses pieds restent à y = 1650
+K0 = [(-150, 1500), (60, 1290), (220, 960), (330, 820), (430, 770), (540, 785), (620, 830), (665, 900), (650, 945), (625, 950),
+      (600, 985), (585, 1100), (615, 1270), (690, 1450), (820, 1600), (1000, 1680), (1250, 1700)]
+K1 = [(-150, 1500), (60, 1250), (220, 860), (330, 680), (420, 610), (560, 620), (680, 690), (740, 800), (700, 845), (640, 830),
+      (575, 880), (560, 1050), (600, 1250), (680, 1450), (820, 1600), (1000, 1680), (1250, 1700)]
+NSEG = 24
+def wave(g):
+    K = [(a[0]+(b[0]-a[0])*g, a[1]+(b[1]-a[1])*g) for a, b in zip(K0, K1)]
+    K = [(640+(x-640)*1.08, 1700-(1700-y)*1.18) for x, y in K]     # vague plus grande que le surfeur
+    P = catmull(K, NSEG)
+    i_face = 11*NSEG                                       # début de la face (sous la lèvre)
+    seg = P[i_face:]; j = i_face+int(np.argmin(np.abs(seg[:, 0]-XS))); dy = 1650-P[j, 1]
+    P = P.copy(); P[:, 1] += dy; P[:, 0] = W-P[:, 0]       # vague en miroir : elle déferle vers la gauche, l'angle droit (boutons des applis) reste au décor
+    ic = int(np.argmin(P[:8*NSEG, 1]))                    # sommet de la crête
+    il = 7*NSEG                                            # bout de la lèvre
+    return P, dy, ic, il
+
+def resample(P, step=4):
+    d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; s = np.arange(0, d[-1], step)
+    return np.c_[np.interp(s, d, P[:, 0]), np.interp(s, d, P[:, 1])], d[-1]
+
+def jitter(P, seed, amp=2.5):
+    """déplacement lent le long du trait (stable d'une image à l'autre : pas de tremblement)"""
+    s = np.arange(len(P), dtype=float); r = np.random.default_rng(seed); off = np.zeros(len(P))
+    for k in range(4): off += np.sin(s/r.uniform(6, 40)+r.uniform(0, 6))*r.uniform(.3, 1)
+    t = np.gradient(P, axis=0); n = np.c_[-t[:, 1], t[:, 0]]/(np.hypot(*t.T)[:, None]+1e-6)
+    return P+n*(off*amp/2)[:, None]
+
+def mask_surface():
+    s = cairo.ImageSurface(cairo.FORMAT_A8, W, H); c = cairo.Context(s); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); return s, c
+def to_np(s): s.flush(); st = s.get_stride(); return np.frombuffer(s.get_data(), np.uint8).reshape(H, st)[:, :W].astype(np.float32)/255
+
+def stroke(c, P, w0, w1=None, a=.35, prog=1.0, seed=0, passes=3, amp=2.5):
+    """trait de fusain : plusieurs passages décalés, largeur qui varie, tracé jusqu'à prog (0..1)"""
+    if len(P) < 2 or prog <= 0: return
+    n = max(2, int(len(P)*clamp(prog)))
+    w1 = w0 if w1 is None else w1
+    for k in range(passes):
+        Q = jitter(P[:n], seed*7+k, amp)
+        for i in range(0, n-1, 6):
+            u = i/max(1, len(P)-1); ww = (w0+(w1-w0)*u)*(.75+.5*math.sin(i*.07+k*2+seed))
+            c.set_line_width(max(.6, ww)); c.set_source_rgba(0, 0, 0, a)
+            c.move_to(*Q[i]); [c.line_to(*Q[j]) for j in range(i+1, min(n, i+7))]; c.stroke()
+    if prog < 1:                                           # pointe du fusain : petit amas au bout du trait en cours
+        c.set_source_rgba(0, 0, 0, .55); c.arc(*P[n-1], w0*.7, 0, 2*math.pi); c.fill()
+
+def offset(P, d):
+    if len(P) < 3: return P
+    t = np.gradient(P, axis=0); n = np.c_[-t[:, 1], t[:, 0]]/(np.hypot(*t.T)[:, None]+1e-6); return P+n*d
+
+# ---------------- annotations manuscrites ----------------
+def text_mask(txt, x, y, size, fam='Permanent Marker', rot=0.0):
+    s, c = mask_surface(); c.select_font_face(fam); c.set_font_size(size)
+    e = c.text_extents(txt); c.translate(x, y); c.rotate(rot); c.move_to(0, 0); c.set_source_rgba(0, 0, 0, 1); c.show_text(txt)
+    return to_np(s), (x, x+e.x_advance)
+def wipe(m, xr, u, soft=60):
+    x0, x1 = xr; xe = x0+(x1-x0+soft)*eout(u)
+    return m*np.clip((xe-xs)/soft, 0, 1)
+
+T = {'titre': .15, 'demande': 1.9, 'prix': 4.5, 'taux': 6.2, 'or': 1.0, 'hach': 2.2, 'ecume': 5.0}   # secondes, à recaler sur la voix
+ANN = [  # (clé, texte, x, y, taille, police, rotation, durée d'écriture)
+    ('titre', 'SURCHAUFFE', 90, 330, 104, 'Permanent Marker', -.03, 1.1),
+    ('demande', 'demande  >  production', 90, 470, 54, 'Caveat Brush', -.04, 1.4),
+    ('prix', 'prix', 100, 650, 76, 'Caveat Brush', -.02, .6),
+    ('taux', 'taux', 100, 800, 76, 'Caveat Brush', -.02, .6),
+]
+MASKS = {k: text_mask(s, x, y, sz, f, r) for k, s, x, y, sz, f, r, d in ANN}
+DURW = {k: d for k, s, x, y, sz, f, r, d in ANN}
+
+def arrow_up(c, x, y, h, u, seed):
+    P = np.c_[np.full(20, x), np.linspace(y, y-h, 20)]
+    stroke(c, P, 8, 6, .55, prog=u*1.6, seed=seed, passes=3, amp=1.5)
+    if u > .62:
+        v = clamp((u-.62)/.38)
+        for sgn in (-1, 1):
+            Q = np.array([[x, y-h], [x+sgn*24, y-h+30]]); Q = np.linspace(Q[0], Q[1], 10)
+            stroke(c, Q, 8, 6, .55, prog=v, seed=seed+sgn, passes=3, amp=1)
+
+# ---------------- Mister Coin provisoire (clip debout + planche dessinée) ----------------
+CAT = {'piece': 186, 'cx': 654, 'pieds': 571}
+CX, FY = CAT['cx'], CAT['pieds']; x0c, x1c, y0c, y1c = CX-360, CX+360, 0, FY+30
+S = 170*2.45/409
+cap = cv2.VideoCapture(f'{R}/mister_coin/veo/classique_parle_inquiet.mp4'); raw = []
+while True:
+    ok, f = cap.read()
+    if not ok: break
+    raw.append(cv2.cvtColor(f, cv2.COLOR_BGR2RGB))
+raw = raw[20:20+int(DUR*24)+3]
+COLS, ALPS = [], []
+for f in raw:
+    cc, aa = VC._key(np.ascontiguousarray(f[y0c:y1c, x0c:x1c][:, ::-1])); COLS.append(np.clip(cc, 0, 255).astype(np.uint8)); ALPS.append((aa*255).astype(np.uint8))
+
+def board_layer(fx, fy, ang):
+    """longboard provisoire (bois verni, filet doré), dessus de la planche sur (fx, fy), incliné de ang"""
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
+    c.translate(fx, fy); c.rotate(ang); c.scale(-1, 1); L, T_ = 440, 30
+    c.move_to(-L/2+30, 0); c.line_to(L/2-70, 0); c.curve_to(L/2-10, 0, L/2+18, 6, L/2+10, 14)
+    c.curve_to(L/2, T_-2, L/2-60, T_, L/2-90, T_); c.line_to(-L/2+30, T_); c.curve_to(-L/2, T_, -L/2, 0, -L/2+30, 0); c.close_path()
+    g = cairo.LinearGradient(0, 0, 0, T_); g.add_color_stop_rgb(0, .93, .72, .42); g.add_color_stop_rgb(1, .62, .38, .17)
+    c.set_source(g); c.fill_preserve(); c.set_source_rgb(.16, .11, .08); c.set_line_width(5); c.stroke()
+    c.set_source_rgb(1, .80, .35); c.set_line_width(4); c.move_to(-L/2+40, T_*.45); c.line_to(L/2-80, T_*.45); c.stroke()
+    s.flush(); a = np.frombuffer(s.get_data(), np.uint8).reshape(H, W, 4).astype(np.float32)/255
+    return a[..., [2, 1, 0]]*255, a[..., 3]
+
+def coin_layer(k, fx, fy):
+    c, (a,) = fluidite60(COLS, k, (ALPS,)); c = c.astype(np.float32); a = a.astype(np.float32)/255
+    M = np.float32([[S, 0, fx-(CX-x0c)*S], [0, S, fy-(FY-y0c)*S]])
+    return cv2.warpAffine(c, M, (W, H)), cv2.warpAffine(a, M, (W, H))
+
+# ---------------- sous-titres (style maison, timing estimé) ----------------
+sys.path.insert(0, f'{R}/episodes/2026-12-05_cout_patron')
+from nty import text as ntext, rr, col, tw
+SUBS = [(0, 1.5, "Vient la [surchauffe] :"), (1.5, 4.3, "on achète plus vite que l'économie ne peut produire."),
+        (4.3, 5.9, "Les [prix] grimpent,"), (5.9, 8.5, "alors la banque centrale monte ses [taux] pour freiner.")]
+def caption(c, s, y=1060, size=44):
+    NB = ' '; words = []
+    for tok in s.split(' '):
+        k = tok.startswith('[');  words.append((tok.strip('[]'), k))
+    sp = tw(c, ' ', 'b', size); wd = [tw(c, w, 'b', size)+(20 if k else 0) for w, k in words]
+    lines, cur, cw = [], [], 0
+    for i, w in enumerate(wd):
+        need = w+(sp if cur else 0)
+        if cur and cw+need > 760: lines.append((cur, cw)); cur, cw = [], 0; need = w
+        cur.append(i); cw += need
+    lines.append((cur, cw)); y0 = y-(len(lines)-1)*36
+    bw = max(l for _, l in lines)+60; bh = len(lines)*72+28
+    rr(c, 540-bw/2, y0-50, bw, bh, 26); col(c, '0B0E14', .72); c.fill()
+    for li, (idx, lw) in enumerate(lines):
+        x = 540-lw/2; yy = y0+li*72
+        for i in idx:
+            w, k = words[i]
+            if k: rr(c, x, yy-34, wd[i], 64, 14); col(c, 'FFC24A'); c.fill(); ntext(c, w, x+10, yy, 'b', size, '14213D', 'l')
+            else: ntext(c, w, x, yy, 'b', size, 'FFFFFF', 'l')
+            x += wd[i]+sp
+
+# ---------------- image ----------------
+GHOSTS = (0.0, .35, .7)
+def frame(k):
+    t = k/FPS; g = ease(t/7.8)*.96+.04*eout(t/1.5)*0
+    P, dy, ic, il = wave(g)
+    img = paper.copy()
+    # 1. fantômes des crêtes précédentes (repentirs de fusain, gommés à moitié)
+    s, c = mask_surface()
+    for gg in GHOSTS:
+        if gg < g-.12:
+            Q, _, i0, i1 = wave(gg); Q, _ = resample(Q[2*NSEG:9*NSEG])
+            stroke(c, Q, 5, 5, .10, seed=int(gg*100)+50, passes=2)
+    ghost = to_np(s)
+    # 2. corps de la vague : estompe (fond), bande sombre le long de la face, hachures
+    s, c = mask_surface()
+    c.move_to(*P[0]); [c.line_to(*p) for p in P[1:]]; c.line_to(W+200, H+50); c.line_to(-200, H+50); c.close_path()
+    c.set_source_rgba(0, 0, 0, .20); c.fill()
+    body = cv2.GaussianBlur(to_np(s), (0, 0), 6)
+    s, c = mask_surface()
+    c.move_to(*P[0]); [c.line_to(*p) for p in P[1:]]; c.line_to(W+200, H+50); c.line_to(-200, H+50); c.close_path(); c.clip()
+    Pf, _ = resample(P[8*NSEG:], 6); c.set_line_width(110); c.set_source_rgba(0, 0, 0, .30)
+    c.move_to(*Pf[0]); [c.line_to(*p) for p in Pf[1:]]; c.stroke()
+    band = cv2.GaussianBlur(to_np(s), (0, 0), 22)
+    s, c = mask_surface(); Tb = P[7*NSEG:12*NSEG+6]                # creux du tube sous la lèvre : la zone la plus sombre
+    c.move_to(*Tb[0]); [c.line_to(*p) for p in Tb[1:]]; c.close_path(); c.set_source_rgba(0, 0, 0, .62); c.fill()
+    band = band+cv2.GaussianBlur(to_np(s), (0, 0), 12)
+    # hachures parallèles à la face, qui apparaissent une à une à partir de T['hach']
+    s, c = mask_surface()
+    Pfa, Lf = resample(P[11*NSEG:], 5)
+    nh = 26
+    for h in range(nh):
+        th = T['hach']+h*.12
+        if t < th: break
+        u = clamp((t-th)/.22); r_ = np.random.default_rng(h)
+        a0 = int(len(Pfa)*r_.uniform(.02, .55)); a1 = min(len(Pfa)-1, a0+int(r_.uniform(18, 45)))
+        if a1-a0 < 4: continue
+        Q = offset(Pfa[a0:a1], -r_.uniform(28, 150))
+        stroke(c, Q, 3.2, 1.6, .38, prog=u, seed=100+h, passes=2, amp=1.4)
+    # mer devant la vague : traits horizontaux
+    for h in range(9):
+        r_ = np.random.default_rng(300+h); y = 1745+dy*0+h*20+r_.uniform(-4, 4); xa = r_.uniform(650, 900); xb = xa+r_.uniform(90, 260)
+        Q = np.c_[np.linspace(xa, xb, 30), y+np.sin(np.linspace(0, 3, 30)+h)*2]; stroke(c, Q, 2.6, 1.2, .26, seed=300+h, passes=2, amp=1)
+    hatch = to_np(s)
+    # 3. contour principal (déjà tracé) + écume en fin de scène
+    s, c = mask_surface()
+    Pr, _ = resample(P, 4); stroke(c, Pr, 8, 5, .42, seed=1, passes=4)
+    ne = 16
+    for e in range(ne):
+        te = T['ecume']+e*.16
+        if t < te: break
+        u = clamp((t-te)/.2); r_ = np.random.default_rng(500+e)
+        j = int(ic+(il-ic)*r_.uniform(.25, 1.05)); j = min(j, len(P)-1)
+        cx_, cy_ = P[j][0]+r_.uniform(-14, 14), P[j][1]-r_.uniform(4, 26); rad = r_.uniform(5, 12)
+        A_ = np.linspace(0, 2*math.pi*u, 16); Q = np.c_[cx_+rad*np.cos(A_), cy_+rad*.7*np.sin(A_)]
+        if len(Q) > 1: stroke(c, Q, 2.4, 2.4, .5, seed=500+e, passes=1, amp=.6)
+    line = to_np(s)
+    # 4. annotations et flèches
+    s, c = mask_surface()
+    if t > T['prix']: arrow_up(c, 250, 660, 84, clamp((t-T['prix']-.45)/.5), 900)
+    if t > T['taux']: arrow_up(c, 250, 810, 84, clamp((t-T['taux']-.45)/.5), 910)
+    if t > T['demande']+.6:                               # trait sous « demande » qui pointe vers la crête
+        u = clamp((t-T['demande']-.6)/.6); Q = np.c_[np.linspace(90, 600, 40), 492+np.linspace(0, 6, 40)]
+        stroke(c, Q, 3, 2, .35, prog=u, seed=930, passes=2, amp=1)
+    anno = to_np(s)
+    for key, (m, xr) in MASKS.items():
+        if t > T[key]: anno = np.maximum(anno, wipe(m, xr, (t-T[key])/DURW[key])*.95)
+    # composition fusain
+    dark = np.clip(charcoal(body+band*.9, .9)*.85+charcoal(hatch)+charcoal(line, 1.15)+charcoal(ghost)*.7+charcoal(anno, 1.2), 0, 1)
+    img = img*(1-dark[..., None])+COAL*dark[..., None]
+    # 5. rehauts dorés : crête et lèvre, tracés à partir de T['or'] puis reflet qui court
+    s, c = mask_surface()
+    Pg, Lg = resample(P[2*NSEG:il+1], 4); Pg = offset(Pg, 7)
+    stroke(c, Pg, 10, 4, .85, prog=clamp((t-T['or'])/1.4), seed=70, passes=3, amp=1.4)
+    for h in (2, 7, 12, 17, 22):                           # hachures dorées sur la face
+        th = T['hach']+h*.12+.05
+        if t < th: continue
+        r_ = np.random.default_rng(h+40); a0 = int(len(Pfa)*r_.uniform(.05, .5)); a1 = min(len(Pfa)-1, a0+int(r_.uniform(20, 40)))
+        if a1-a0 < 4: continue
+        stroke(c, offset(Pfa[a0:a1], -r_.uniform(20, 90)), 3.4, 1.4, .8, prog=clamp((t-th)/.25), seed=40+h, passes=2, amp=1.2)
+    if t > T['titre']+.9:                                  # soulignement doré du titre
+        Q = np.c_[np.linspace(90, 640, 50), 352+np.sin(np.linspace(0, 2.5, 50))*5]
+        stroke(c, Q, 7, 4, .8, prog=clamp((t-T['titre']-.9)/.6), seed=71, passes=2, amp=1.4)
+    gm = np.clip(to_np(s)*(.6+.6*G), 0, 1)
+    sh = .5+.5*np.cos((xs-(-300+(t*260) % 1700))/90)        # reflet qui glisse sur l'or
+    goldc = GOLD_LO[None, None]+(GOLD_HI-GOLD_LO)[None, None]*np.clip(sh, 0, 1)[..., None]**3
+    glow = cv2.GaussianBlur(gm, (0, 0), 9)*.35
+    img = img*(1-gm[..., None])+goldc*gm[..., None]+glow[..., None]*np.array([255, 190, 80], np.float32)*.5
+    # 6. Mister Coin sur sa planche, posé sur la face de la vague
+    j = int(np.argmin(np.abs(P[11*NSEG:, 0]-(W-XS))))+11*NSEG
+    tg = P[min(j+3, len(P)-1)]-P[max(j-3, 0)]; tg = -tg if tg[0] < 0 else tg; ang = clamp(math.atan2(tg[1], tg[0]), -.16, .16)
+    fx, fy = W-XS, P[j, 1]-18                                # le dessus de la planche affleure l'eau
+    bc, ba = board_layer(fx, fy, ang)
+    cc, ca = coin_layer(k, fx, fy)
+    C = bc*(1-ca[..., None])+cc*ca[..., None]; A = np.maximum(ba, ca)
+    img = integrer(img, C, A, (fx, fy+28), 1.0, reflet=False, lueur=.85)
+    # 7. sous-titres
+    sf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); cx = cairo.Context(sf)
+    for a_, b_, s_ in SUBS:
+        if a_ <= t < b_: caption(cx, s_)
+    sf.flush(); ov = np.frombuffer(sf.get_data(), np.uint8).reshape(H, W, 4).astype(np.float32)/255
+    img = img*(1-ov[..., 3:])+ov[..., [2, 1, 0]]*255
+    return np.clip(img, 0, 255).astype(np.uint8)
+
+if __name__ == '__main__':
+    os.chdir(D)
+    if len(sys.argv) > 1 and sys.argv[1] == 'still':
+        for ts in sys.argv[2:]:
+            k = int(float(ts)*FPS); cv2.imwrite(f'essais/still_{ts}.jpg', cv2.cvtColor(frame(min(k, N-1)), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 88])
+        sys.exit()
+    ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                           '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', 'essais/test_surchauffe.mp4'], stdin=subprocess.PIPE)
+    for k in range(N):
+        ff.stdin.write(frame(k).tobytes())
+        if k % 60 == 0: print(k, flush=True)
+    ff.stdin.close(); ff.wait()

@@ -79,8 +79,8 @@ def veo(name):
     return _V[name]
 def up(f): return cv2.cvtColor(cv2.resize(f, (W, H), interpolation=cv2.INTER_LANCZOS4), cv2.COLOR_BGR2RGB).astype(np.float32)
 T_OPEN0, T_OPEN1, T_PL0, T_PL1 = 1.0, 2.5, 2.5, 4.3       # ouverture puis plongée
-OPEN_A, OPEN_B = 186, 12                                    # fermeture lue à l'envers : image 186 (fermé) → 12 (ouvert)
-PL_A, PL_B = 24, 200                                        # plongée utilisée (accélérée)
+OPEN_A, OPEN_B = 186, 0                                     # fermeture lue à l'envers : image 186 (fermé) → 12 (ouvert)
+PL_A, PL_B = 0, 200                                         # plongée utilisée (accélérée)
 CART = np.float32([[675, 832], [900, 882], [852, 975], [640, 925]])   # cadre doré de la couverture (image tenue)
 FEATHER = np.clip(np.minimum.reduce([XS, W-1-XS, np.arange(H, dtype=np.float32)[:, None].repeat(W, 1), H-1-np.arange(H, dtype=np.float32)[:, None].repeat(W, 1)])/120, 0, 1).astype(np.float32)
 PQ = json.load(open(f'{D}/decors/page_quads.json')); HS = [np.array(h, np.float64) for h in PQ['H']]
@@ -308,7 +308,7 @@ def frame(k):
             bk = bk*(1-tA[..., None]*ta)+tc*tA[..., None]*ta
         if t >= T_PL0:                                       # la mer dessinée sur la page, en perspective (suivi de la page)
             fi = int(PL_A+(PL_B-PL_A)*clamp((t-T_PL0)/(T_PL1-T_PL0))**1.5)
-            s2, c2 = mask_surface(); s3, c3 = mask_surface(); rough_sea(c2, t, cf=c3); m = np.clip(charcoal(to_np(s2), 1.1)+charcoal(cv2.GaussianBlur(to_np(s3), (0, 0), 8), .9)*.8, 0, 1)
+            s2, c2 = mask_surface(); s3, c3 = mask_surface(); rough_sea(c2, t, prog=ease(clamp((t-T_PL0)/.9)), cf=c3); m = np.clip(charcoal(to_np(s2), 1.1)+charcoal(cv2.GaussianBlur(to_np(s3), (0, 0), 8), .9)*.8*ease(clamp((t-T_PL0-.3)/.8)), 0, 1)
             Hrel = HS[fi]@np.linalg.inv(HS[PL_B]); S1 = np.diag([720/W, 1280/H, 1]); Sv = np.diag([W/720, H/1280, 1])
             Mw = Sv@Hrel@S1; mw = cv2.warpPerspective(m, Mw, (W, H))
             bk = bk*(1-mw[..., None]*.85)+COAL*mw[..., None]*.85
@@ -460,18 +460,26 @@ def draw_today(t, cl, ch, cf, cg, ca):
             for q in range(0, len(Q)-8, 18): stroke(cl, Q[q:q+8], 5, 4, .6*v*br, seed=300+k*10+q, passes=2, amp=1)
             continue
         Q, _ = resample(P, 4); stroke(cl, Q, 6.5, 5, .62*v, seed=k, passes=4)
-        cf.move_to(*Q[0]); [cf.line_to(*p) for p in Q[1:]]; cf.line_to(Q[-1, 0], H+60); cf.line_to(Q[0, 0], H+60); cf.close_path(); cf.set_source_rgba(0, 0, 0, .17*v); cf.fill()
+        cf.move_to(*Q[0]); [cf.line_to(*p) for p in Q[1:]]; cf.line_to(Q[-1, 0], H+60); cf.line_to(Q[0, 0], H+60); cf.close_path()
+        if wv['kind'] == 'actuelle':                                                   # pas de bord vertical net sous la crête : le lavis s'estompe
+            gr = cairo.LinearGradient(Q[-1, 0]-260, 0, Q[-1, 0], 0); gr.add_color_stop_rgba(0, 0, 0, 0, .17*v); gr.add_color_stop_rgba(1, 0, 0, 0, 0); cf.set_source(gr)
+        else: cf.set_source_rgba(0, 0, 0, .17*v)
+        cf.fill()
         for xx in np.arange(max(Q[0, 0], -20), min(Q[-1, 0], W+20), 16):
             yy = np.interp(xx, Q[:, 0], Q[:, 1]); stroke(ch, [(xx, yy+8), (xx-12, yy+60)], 1.8, 1, .25*v, seed=int(xx)+k, passes=1, amp=.5)
         if wv['kind'] == 'actuelle': stroke(cg, offset(Q, -8), 7, 4, .85*v, seed=77, passes=2, amp=1)
         if wv['kind'] == 'passe' and wv['year'] in ('2020',):
-            ca.set_source_rgba(0, 0, 0, .6*v); ca.select_font_face('Caveat Brush'); ca.set_font_size(40); ca.move_to(P[-1, 0]-230, YTR_F+90); ca.show_text('2009-2020')
+            ca.set_source_rgba(0, 0, 0, .6*v); ca.select_font_face('Caveat Brush'); ca.set_font_size(40); ca.move_to(max(20, P[-1, 0]-230), YTR_F+90); ca.show_text('2009-2020')
     ca.set_source_rgba(0, 0, 0, .75*v); ca.select_font_face('Caveat Brush'); ca.set_font_size(44); ca.move_to(X_NOW-330, YTR_F+90); ca.show_text("depuis 2020")
     if t > 45.0:                                                                        # repère doré « on est ici »
         u = clamp((t-45.0)/.8); cr = waves[12]['crest']
-        stroke(cg, np.linspace((cr[0]-250, cr[1]+90), (cr[0]-110, cr[1]+30), 20), 6, 5, .9, prog=u, seed=5, passes=2)
-        if u > .5:
-            ca.set_source_rgba(.35, .22, .03, clamp((u-.5)*2)); ca.select_font_face('Caveat Brush'); ca.set_font_size(72); ca.move_to(cr[0]-560, cr[1]+130); ca.show_text('on est ici')
+        A0, A1 = np.array((cr[0]-330, cr[1]-115)), np.array((cr[0]-205, cr[1]-60))      # au-dessus de la vague précédente, pointée vers Mister Coin
+        stroke(cg, np.linspace(A0, A1, 20), 6, 5, .9, prog=u*1.4, seed=5, passes=2)
+        if u > .7:
+            dd = (A1-A0)/np.hypot(*(A1-A0)); nr = np.array([-dd[1], dd[0]]); vv = clamp((u-.7)/.3)
+            for sg in (-1, 1): stroke(cg, np.linspace(A1, A1-dd*34+nr*sg*26, 10), 6, 5, .9, prog=vv, seed=6+sg, passes=2)
+        if u > .3:
+            ca.set_source_rgba(.35, .22, .03, clamp((u-.3)*2)); ca.select_font_face('Caveat Brush'); ca.set_font_size(72); ca.move_to(cr[0]-600, cr[1]-130); ca.show_text('on est ici')
     if t > 46.0:
         ca.set_source_rgba(0, 0, 0, .8); ca.select_font_face('Caveat Brush'); ca.set_font_size(110); ca.move_to(W-190, YTR_F-330); ca.show_text('?')
 
@@ -502,8 +510,8 @@ def plates(img, t):
         def d(c, w, h):
             _txt(c, 'États-Unis · lecture au 15/12/2026', 40, 56, 34, 'FFC24A')
             for i, (l, v) in enumerate((('Croissance T3 (rythme annuel)', '+4,3 %'), ('Inflation de fond (oct.)', '3,3 %'), ('Taux de la Fed (relevé le 09/12)', '4-4,25 %'), ('Emplois créés en novembre', '−6 000'))):
-                _txt(c, l, 40, 108+i*44, 30, 'FFFFFF', 'm'); _txt(c, v, w-40, 108+i*44, 34, 'FFFFFF', 'b', 'r')
-            _txt(c, 'Sources : BEA, BLS, Fed · lecture datée, pas un conseil', 40, h-22, 22, 'C9C2B4', 'm')
+                _txt(c, l, 40, 102+i*42, 30, 'FFFFFF', 'm'); _txt(c, v, w-40, 102+i*42, 34, 'FFFFFF', 'b', 'r')
+            _txt(c, 'Sources : BEA, BLS, Fed · lecture datée, pas un conseil', 40, h-36, 22, 'C9C2B4', 'm')
         img = glass_plate(img, 540, 497, 900, 300, d, a)
     a = fa(vt(53.3), vt(55.3))
     if a > 0:

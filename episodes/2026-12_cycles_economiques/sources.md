@@ -4,6 +4,10 @@ Vérifiées le 15/12/2026 vers 13 h 30 (heure de Paris). Lecture datée, à refa
 
 Cadre de lecture : strategie/cycle_economique.md (cinq phases, horloge Merrill Lynch + phases Fidelity). Point de départ : diagnostic du 13/12, « surchauffe tardive » aux États-Unis.
 
+## Historique des cycles (NBER)
+- Chronologie officielle des cycles américains : 12 récessions depuis 1948 (pics de novembre 1948 à février 2020, creux d'avril 2020). Durée moyenne d'une récession sur 1945-2020 : 10,3 mois ; durée moyenne d'un cycle complet de creux à creux : 75 mois. Largeur de chaque vague dessinée = durée réelle du cycle d'après ces dates. NBER, US Business Cycle Expansions and Contractions : https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions
+- Les cinq phases (reprise, expansion, surchauffe, stagflation, récession) suivent l'horloge d'investissement de Merrill Lynch et les phases du cycle de Fidelity ; c'est une grille de lecture pédagogique, pas une définition officielle.
+
 ## États-Unis
 
 ### Croissance
@@ -55,3 +59,9 @@ Zone euro : profil différent, plus proche d'un choc d'offre énergétique que d
 - 16-17/12 : décision de la BCE (hausse attendue) et inflation définitive de novembre en zone euro.
 - 23/12 : troisième estimation du PIB américain du T3 et PCE de novembre (une page du calendrier du BEA porte un avis de suspension faute de crédits budgétaires, sans date visible : publication à confirmer).
 - Mises à jour du GDPNow (plusieurs par mois).
+
+## Premier commentaire (à publier)
+Sources 📚
+Dates des cycles américains : NBER (12 récessions depuis 1948 ; récession de 10,3 mois en moyenne sur 1945-2020 ; largeur des vagues = durée réelle de chaque cycle).
+Lecture du 15/12/2026 : PIB du T3 +4,3 % en rythme annuel (BEA, 25/11) ; inflation PCE hors alimentation et énergie 3,3 % sur un an en octobre (BEA) ; taux de la Fed relevé à 4-4,25 % le 09/12 (Federal Reserve) ; emplois non agricoles −6 000 en novembre (BLS, 04/12).
+Les 5 phases sont une grille pédagogique (horloge de Merrill Lynch, phases de Fidelity). Lecture datée, pas une prévision ni un conseil en investissement.

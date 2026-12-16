@@ -3,23 +3,20 @@ sans sous-titres ni plaque, titre de la maison en haut sur le kraft. TITRE, SOUS
 import os, sys, cairo, numpy as np, cv2
 D = os.path.dirname(os.path.abspath(__file__)); os.chdir(D)
 import video as V
-T = float(os.environ.get('T', '46.6'))
-TITRE = os.environ.get('TITRE', "OÙ EN EST LA VAGUE ?"); SOUS = os.environ.get('SOUS', "Les 5 phases d'un cycle économique")
-QUESTION = os.environ.get('QUESTION', "Et toi, tu la vois retomber ?")
-V.CHUNKS = []; V.plates = lambda img, t: img
+T = float(os.environ.get('T', '30.2'))                 # v2 (16/12) : Mister Coin en haut de la vague type, pendant la surchauffe
+TITRE = os.environ.get('TITRE', 'Comprendre simplement|les cycles économiques')   # | = retour à la ligne
+V.CHUNKS = []; V.plates = lambda img, t: img; V.ANN_DONE = True; V.NOTES = []
 img = V.frame(int(round(T*V.FPS))).astype(np.float32)
 W, H = V.W, V.H
-y = np.arange(H)[:, None, None]; veil = np.interp(y, [0, 140, 260, 680, 800], [.0, .0, .55, .55, 0])      # voile sombre doux sous le titre
+y = np.arange(H)[:, None, None]; veil = np.interp(y, [0, 120, 300, 520, 720], [.0, .0, .42, .42, 0])      # voile doux derrière le titre
 img = img*(1-veil)
 s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
-def put(txt, yy, fam, size, rgb, maxw=940, a=1.0):
-    c.select_font_face(fam, 0, 0); c.set_font_size(size)
+def put(txt, yy, fam, size, rgb, maxw=940, a=1.0, bold=0):
+    c.select_font_face(fam, 0, bold); c.set_font_size(size)
     while c.text_extents(txt).x_advance > maxw: size -= 2; c.set_font_size(size)
     e = c.text_extents(txt); c.move_to(W/2-e.x_advance/2, yy); c.set_source_rgba(*rgb, a); c.show_text(txt)
-put(TITRE, 410, 'Poppins SemiBold', 100, (1, .76, .29))
-put(SOUS, 495, 'Poppins Light', 48, (1, 1, 1), a=.92)
-c.new_path(); c.move_to(500, 545); c.line_to(580, 545); c.set_source_rgba(1, 1, 1, .5); c.set_line_width(2); c.stroke()
-put(QUESTION, 630, 'Poppins Light', 56, (1, 1, 1))
+l1, l2 = TITRE.split('|')
+put(l1, 370, 'Poppins', 84, (1, .76, .29), bold=1); put(l2, 475, 'Poppins', 84, (1, .76, .29), bold=1)
 s.flush(); ov = np.frombuffer(s.get_data(), np.uint8).reshape(H, W, 4).astype(np.float32)/255
 img = img*(1-ov[..., 3:])+ov[..., [2, 1, 0]]*255
 sys.path.insert(0, os.path.abspath(f'{D}/../../lib'))

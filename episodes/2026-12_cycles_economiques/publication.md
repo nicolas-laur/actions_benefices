@@ -1,17 +1,19 @@
-# Publication : Les cycles économiques, où en est la vague ?
+# Publication : Comprendre simplement les cycles économiques
 
-Vidéo de 62,5 s depuis la v2 (intro ralentie, sans bruitages). Nicolas publie à la main sur TikTok et Instagram (Reels), envoi en HD, case « Contenu généré par IA » cochée sur TikTok, sources en premier commentaire (fin de `sources.md`).
+Vidéo de 62,5 s depuis la v2 (intro ralentie, sans bruitages). Couverture v2 du 16/12 : Mister Coin en haut de la vague type, titre « Comprendre simplement les cycles économiques ». Nicolas publie à la main sur TikTok et Instagram (Reels), envoi en HD, case « Contenu généré par IA » cochée sur TikTok, sources en premier commentaire (fin de `sources.md`).
 
 À vérifier la veille de la publication (lecture datée du 15/12/2026) : si la vidéo sort après le 23/12, la phrase « Prochaines données le 23 décembre » et la plaque « Prochaines données : 23/12 » sont dépassées (variante de phrase dans `script.md`), et les chiffres de la plaque (PIB du T3, PCE) peuvent avoir été révisés le 23/12. Le calendrier du BEA portait un avis de suspension faute de crédits : publication du 23/12 à confirmer.
 
 ## Description TikTok
 
-Depuis 1948, l'économie américaine a connu 12 vagues. Reprise, expansion, surchauffe, stagflation, récession : Mister Coin les surfe une par une 🏄 Et aujourd'hui, on est plutôt en haut de la crête. Et toi, tu la vois retomber en douceur ? 👇
+Comprendre simplement les cycles économiques 🌊 Depuis 1948, l'économie américaine a connu 12 vagues. Reprise, expansion, surchauffe, stagflation, récession : Mister Coin les surfe une par une 🏄 Et aujourd'hui, on est plutôt en haut de la crête. Et toi, tu la vois retomber en douceur ? 👇
 #economie #bourse #cycleeconomique #inflation #fed #recession #investir #apprendresurtiktok
 
 ## Légende Instagram
 
-L'histoire économique s'écrit en vagues 🌊 Depuis 1948, les États-Unis en ont connu 12, chacune dessinée ici à sa vraie durée (dates du NBER).
+Comprendre simplement les cycles économiques 🌊
+
+L'histoire économique s'écrit en vagues. Depuis 1948, les États-Unis en ont connu 12, chacune dessinée ici à sa vraie durée (dates du NBER).
 
 Une vague se lit en cinq phases :
 Reprise : après une crise, l'activité repart, les prix sont calmes et les taux bas.

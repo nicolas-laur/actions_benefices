@@ -90,7 +90,8 @@ QUIZ = [
 ]
 
 # ---------- Vidéos publiées : (date, titre, type, id TikTok, chemin Instagram, vignette dans assets/videos/) ; liens relevés dans Metricool le 22/11/2026 ----------
-VIDEOS = [('2026-12-15', "Les Coin d'Or 2026 : 1 000 € placés le 1er janvier, il t'en resterait combien ?", 'Vidéo', None, 'reel/Dg9ccnTRSJS', None),
+VIDEOS = [('2026-12-16', 'Comprendre simplement les cycles économiques', 'Vidéo', None, 'reel/DhAXWnvRqt1', '2026-12-16_cycles_economiques.webp'),
+ ('2026-12-15', "Les Coin d'Or 2026 : 1 000 € placés le 1er janvier, il t'en resterait combien ?", 'Vidéo', None, 'reel/Dg9ccnTRSJS', None),
  ('2026-12-11', 'Fiche entreprise n°5 : que vaut Alstom ?', 'Carrousel', '7718121625102634279', 'p/Dg0bNOgEXLe', '2026-12-11_fiche_alstom.webp'),
  ('2026-12-11', "Les News : L'IA fait trembler le bitcoin", 'Carrousel', '7718032391847038241', 'p/Dgzy4TokZpO', '2026-12-11_les_news.webp'),
  ('2026-12-10', "L'IA a cassé le chiffrement d'Internet ?", 'Vidéo', '7717634238949952801', 'reel/DgxCBTPRznj', '2026-12-10_crypto_ia.webp'),

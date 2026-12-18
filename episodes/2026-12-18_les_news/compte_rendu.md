@@ -2,6 +2,25 @@
 
 Préparé le jeudi 17/12 au soir (recherche entre 19 h 50 et 20 h 40, heure de Paris) par la tâche programmée. Semaine couverte : lundi 14 au jeudi 17 décembre 2026.
 
+## Mise à jour du vendredi 18/12 au matin
+
+Nicolas garde les six news proposées, dans l'ordre proposé ; carrousel de 8 diapos (couverture, six news, question de fin).
+
+Chiffres mis à jour ce matin :
+- Wall Street, clôtures du jeudi 17/12 : Dow Jones 48 973,79 (+1 057,37 points, +2,21 %), S&P 500 7 196,60 (+222,52, +3,19 %), Nasdaq 24 420,18 (+971,68, +4,14 %). Sur la semaine, par rapport au vendredi 11/12 : Dow −0,04 % (stable), S&P 500 +1,85 %, Nasdaq +3,53 % (calcul de notre part, hors dividendes). Sources : Yahoo Finance (Motley Fool, après la clôture) https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-17-220654811.html ; Longbridge (pourcentages identiques) https://longbridge.com/en/topics/45881130
+- Nvidia, clôture du 17/12 : 137,95 $ (+11,90 %) selon Yahoo, 137,77 $ (+11,75 %) selon Longbridge ; écart non tranché, d'où « près de 12 % » sur la diapo, sans cours.
+- Micron (après la clôture, Longbridge, d'après la presse chinoise, communiqué non lu) : chiffre d'affaires trimestriel 63,61 Md$ contre 62,16 Md$ attendus, prévision de 66,5 à 69,5 Md$ ; l'action recule de 8,51 % après la bourse. Non retenu dans le carrousel.
+- Taux de référence BCE du 17/12 : 1 € = 1,0711 $ (14/12 : 1,0754 ; 15/12 : 1,0733 ; 16/12 : 1,0704), lu dans une partie résumée de la page de la BCE, à confirmer d'un coup d'œil. Toutes les conversions du carrousel utilisent 1,0711. https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html
+- CAC 40 du vendredi 11/12 : 8 230 (arrondi) ; 8 216 / (1 − 0,0017) redonne 8 230,0, cohérent. Semaine : 8 074,45 / 8 230 − 1 = −1,89 %, affiché −1,9 %.
+- Banque du Japon : taux relevé à 1,50 % ce vendredi (vote 7 contre 2), plus haut depuis 1995 ; une seule source (The Nation, Thaïlande) https://www.nationthailand.com/news/world/40074776 . Non retenu dans le carrousel.
+- Budget 2027 : adoption définitive attendue aujourd'hui, pas encore vérifiable ce matin. La diapo 6 dit « doit être adopté définitivement ce vendredi » : à publier tel quel le matin, ou à passer au passé composé si tu publies après le vote.
+
+Logos : aucun logo de Stellantis, Aubay, CGI ni d'EY dans le dépôt ni dans le jeu simple-icons, et le réseau de la session ne permet pas de récupérer les favicons ; les diapos utilisent des émojis (🔨, 🚗, 🚢) et les drapeaux FR, US, UE, plus le logo d'Anthropic déjà dans le dépôt.
+
+---
+
+Version du jeudi soir :
+
 Cadre des chiffres :
 - Paris : clôtures du lundi au mercredi tirées des journaux de bourse de MoneyVox (niveaux arrondis au point) ; jeudi 17/12 : 8 074,45 points selon BFM Bourse (article de 17 h 47) et Trading Economics via ad-hoc-news, MoneyVox parle de « fixing » à 8 074. Base de la semaine : vendredi 11/12 à 8 230 points (Boursier.com via Fortuneo, niveau arrondi). Indices hors dividendes ; les variations « semaine » sont des calculs de notre part.
 - Wall Street : au moment de la recherche, la séance du jeudi n'est pas terminée (clôture à 22 h, heure de Paris). Les cours de jeudi sont des cours en séance (relevé vers 12 h 56 à New York, soit 18 h 56 à Paris). Clôtures sûres : vendredi 11/12 et mardi 15/12 (AP via La Nacion) ; mercredi 16/12 reconstituée à partir des variations de jeudi (seul le S&P 500 est publié tel quel à 6 974,08).

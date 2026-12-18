@@ -109,7 +109,7 @@ def kpi(cv, rows, cx, cy, mood, w=860, h=380):
 def lecture(cv, key, cy, w=860, size=29):
     k0 = cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 4, 4)); L = wrap(k0, LECTURE[key], 'sb', size, w-140); lh = size*1.32; h = int(len(L)*lh+36)
     def dr(k, w, h):
-        rr(k, 18, 18, 6, h-36, 3); col(k, GD, .9); k.fill()
+        # plus de barre d'accent verticale à gauche du texte (retour du 18/12 : « connoté IA »)
         for i, l in enumerate(L): text(k, l, 84, 18+lh*i+lh/2, 'sb', size, WHITE, 'l', .96)
     tp(cv, w, h, dr, 540, cy, 'or', rx=.03, ry=0, bev=20)
     assert len(L) <= 2, (key, L)
@@ -132,7 +132,7 @@ def texte(cv, s_, cy, emo='💡', w=860, size=29, mood='or'):
     k0 = cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 4, 4)); L = wrap(k0, s_, 'sb', size, w-140); lh = size*1.32; h = int(len(L)*lh+36)
     assert len(L) <= 4, (s_, L)
     def dr(k, w, h):
-        rr(k, 18, 18, 6, h-36, 3); col(k, GD if mood == 'or' else CY, .9); k.fill()
+        # plus de barre d'accent verticale à gauche du texte (retour du 18/12 : « connoté IA »)
         for i, l in enumerate(L): text(k, l, 84, 18+lh*i+lh/2, 'sb', size, WHITE, 'l', .96)
     tp(cv, w, h, dr, 540, cy, mood, rx=.03, ry=0, bev=14)
     if emo in LOGOS: logo(cv, emo, 540-w/2+50, cy, 44)

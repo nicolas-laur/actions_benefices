@@ -5,7 +5,7 @@ usage : python3 prep_fonds.py puis python3 carrousel.py [numéros…] [planche]"
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lib'))
 from carrousel import *
-LOGOS |= {'PROFIL', 'US', 'FR', 'EU', 'ANTH'}
+LOGOS |= {'PROFIL', 'US', 'FR', 'EU', 'ANTH', 'STLA', 'GIB'}
 import carrousel as _lib
 _kpi0 = _lib.kpi
 def kpi_logos(cv, rows, cx, cy, mood, w=860, h=380):
@@ -29,7 +29,7 @@ P = NB+'%'
 # =========================================================================
 
 TOP = [("EU", "La BCE remonte ses taux"), ("📈", "Paris plonge, Wall Street rebondit"),
-       ("🔨", "Aubay : une offre à 80 € par action"), ("🚗", "Stellantis : usines à l'arrêt"),
+       ("🔨", "Aubay : une offre à 80 € par action"), ("STLA", "Stellantis : usines à l'arrêt"),
        ("FR", "Budget 2027 : ce qui change"), ("🚢", "Bourse : l'année des géants")]
 def pill_emoji(cv, s_, emo, cx, cy, size, esz):
     """pastille dorée avec l'émoji DANS la plaque, à droite du texte (retour du 07/12)"""
@@ -93,16 +93,16 @@ def s_marches(cv, c):
           'bleu', TXT['mk_lect'], 'site_graphique', "Ascenseur|émotionnel !", glow='35D6FF', tsize=86, emo='📈', ch='auto')
 def s_aubay(cv, c):
     sujet(cv, c, 3, 3, "AUBAY", "UNE OFFRE À 80 €", TXT['au_fait'],
-          [("PRIX PROPOSÉ PAR CGI", f"80{NB}€", f"par action, prime de 42,6{P}", None, GD),
+          [("PRIX PROPOSÉ PAR CGI", f"80{NB}€", f"par action, prime de 42,6{P}", None, GD, 'GIB'),
            ("AUBAY, JEUDI 17/12", f"78,35{NB}€", "à la clôture, juste sous l'offre", f"+39,66{P}", GR),
            ("VALEUR DE L'OPÉRATION", f"≈{NB}1{NB}Md€", "finalisation visée mi-2027", None, GD)],
           'or', TXT['au_lect'], 'etoiles', "80 € ?|Adjugé !", tsize=86, emo='🔨', ch='auto')
 def s_stellantis(cv, c):
     sujet(cv, c, 4, 4, "STELLANTIS", "USINES À L'ARRÊT", TXT['st_fait'],
-          [("STELLANTIS, MERCREDI 16/12", f"2,58{NB}€", "après l'arrêt de Melfi", f"−8,99{P}", RD),
+          [("STELLANTIS, MERCREDI 16/12", f"2,58{NB}€", "après l'arrêt de Melfi", f"−8,99{P}", RD, 'STLA'),
            ("DEPUIS JANVIER", f"−73{P}", "selon MoneyVox", None, RD),
            ("VENTES AUX ÉTATS-UNIS", f"−19{P}", "en novembre, sur un an", None, RD)],
-          'bleu', TXT['st_lect'], 'sueur', "Ça cale…", glow='35D6FF', tsize=86, emo='🚗', ch='auto')
+          'bleu', TXT['st_lect'], 'sueur', "Ça cale…", glow='35D6FF', tsize=86, emo='STLA', ch='auto')
 def s_budget(cv, c):
     sujet(cv, c, 5, 5, "BUDGET 2027", "CE QUI CHANGE", TXT['bu_fait'],
           [("DONS EN FAMILLE EXONÉRÉS", f"70{NB}000{NB}€", f"en 2027, en plus de 100{NB}000{NB}€ par enfant", None, GR, 'FR'),

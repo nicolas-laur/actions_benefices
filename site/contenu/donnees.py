@@ -90,7 +90,8 @@ QUIZ = [
 ]
 
 # ---------- Vidéos publiées : (date, titre, type, id TikTok, chemin Instagram, vignette dans assets/videos/) ; liens relevés dans Metricool le 22/11/2026 ----------
-VIDEOS = [('2026-12-16', 'Fiche entreprise n°12 : que vaut Aramis Group ?', 'Carrousel', '7719971736556555559', 'p/DhBQ8Q6kdUH', '2026-12-16_fiche_aramis.webp'),
+VIDEOS = [('2026-12-18', 'Les News : la BCE serre la vis', 'Carrousel', None, 'p/DhGMG01kWEw', '2026-12-18_les_news.webp'),
+ ('2026-12-16', 'Fiche entreprise n°12 : que vaut Aramis Group ?', 'Carrousel', '7719971736556555559', 'p/DhBQ8Q6kdUH', '2026-12-16_fiche_aramis.webp'),
  ('2026-12-16', 'Comprendre simplement les cycles économiques', 'Vidéo', '7719844429648973095', 'reel/DhAXWnvRqt1', '2026-12-16_cycles_economiques.webp'),
  ('2026-12-15', "Les Coin d'Or 2026 : 1 000 € placés le 1er janvier, il t'en resterait combien ?", 'Vidéo', '7719423545863982375', 'reel/Dg9ccnTRSJS', None),
  ('2026-12-11', 'Fiche entreprise n°5 : que vaut Alstom ?', 'Carrousel', '7718121625102634279', 'p/Dg0bNOgEXLe', '2026-12-11_fiche_alstom.webp'),
@@ -117,7 +118,7 @@ VIDEOS = [('2026-12-16', 'Fiche entreprise n°12 : que vaut Aramis Group ?', 'Ca
  ('2026-11-24', 'Fiche entreprise n°2 : que vaut Alphabet ?', 'Carrousel', '7711635169848954145', 'p/DgHZsfPkSYJ', '2026-11-24_07.webp'),
  ('2026-11-23', 'Combien il faut gagner pour faire partie des 10 % les mieux payés ?', 'Vidéo', '7711267087779368225', 'reel/DgE2MuVxFaM', '2026-11-23_08.webp'),
  ('2026-11-21', "Buy, borrow, die : vivre comme un milliardaire sans presque payer d'impôt", 'Vidéo', None, 'reel/DgArlrFxBNN', '2026-11-21_09.webp'),
- ('2026-11-21', 'Fiche entreprise n°1 : que vaut Nvidia ?', 'Carrousel', '7710547145409056032', 'p/Df_2BH0Ef5Z', '2026-11-21_10.webp'),
+ ('2026-11-21', 'Fiche entreprise n°1 : que vaut Nvidia ?', 'Carrousel', '7710547145409056032', 'p/Df_2BH0Ef5Z', '2026-11-21_fiche_nvidia.webp'),
  ('2026-11-20', 'Les News : Nvidia, Anthropic, GTA 6, Walmart, Wall Street', 'Carrousel', '7710154619095092513', 'p/Df9GqsdEUOK', '2026-11-20_11.webp'),
  ('2026-11-19', "GTA 6 sort aujourd'hui : et si tu avais acheté des actions Take-Two plutôt que GTA 5 ?", 'Vidéo', '7709778351606484257', 'reel/Df6gLndxqzh', '2026-11-19_12.webp'),
  ('2026-11-17', 'Le lexique de la bourse', 'Carrousel', '7709038655997873441', 'p/Df1YHfjEVxa', '2026-11-17_13.webp'),

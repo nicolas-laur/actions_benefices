@@ -5,7 +5,7 @@ META = dict(slug='schneider-electric', titre='Que vaut Schneider Electric ?', no
             # comptes : à mettre à jour après chaque publication (site/outils/MAJ_FICHES.md) ; Schneider publie des comptes complets par semestre et son chiffre d'affaires chaque trimestre
             comptes="1er semestre 2026 (ventes au 30/09)", comptes_officiel="Comptes semestriels au 30/06/2026 (publiés le 30/07/2026) et chiffre d'affaires du 3e trimestre 2026 (publié le 16/10/2026)", comptes_publies='2026-10-16',
             annee=2026, trimestre=3, version='2026-t3',   # trimestre civil des derniers chiffres publiés, sert à l'historique
-            prochains_resultats='2027-02-18', date_confirmee=False, prochains_txt='18 février 2027 (résultats annuels 2026)', ticker='su',
+            prochains_resultats='2027-02-18', date_confirmee=True, prochains_txt='18 février 2027 (résultats annuels 2026)', ticker='su',
             description="Fiche entreprise Schneider Electric : croissance, rentabilité, solidité, dividende, rachat de PTC et rivaux (ABB, Eaton), comptes du 1er semestre 2026, PER recalculé chaque soir, sources en lien.",
             accroche="Des ventes record, le plus gros rachat de son histoire, et une action en baisse depuis l'annonce. Schneider parie sur PTC et les centres de données : on remet les chiffres à plat.",
             detient=False, pose='loupe', logo='su.png')

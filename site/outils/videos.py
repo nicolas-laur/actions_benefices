@@ -3,7 +3,7 @@ from PIL import Image
 E = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')) + '/episodes'; O = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'assets', 'videos')); os.makedirs(O, exist_ok=True)
 # (date, titre, type, id TikTok, chemin Instagram, image de couverture)
 V = [
- ('2026-12-18', 'Les News : la BCE serre la vis', 'Carrousel', None, 'p/DhGMG01kWEw', '2026-12-18_les_news/out/instagram_1.png'),
+ ('2026-12-18', 'Les News : la BCE serre la vis', 'Carrousel', '7720683439132871969', 'p/DhGMG01kWEw', '2026-12-18_les_news/out/instagram_1.png'),
  ('2026-12-16', 'Fiche entreprise n°12 : que vaut Aramis Group ?', 'Carrousel', '7719971736556555559', 'p/DhBQ8Q6kdUH', '2026-12-10_fiche_aramis/out/instagram_1.png'),
  ('2026-12-16', 'Comprendre simplement les cycles économiques', 'Vidéo', '7719844429648973095', 'reel/DhAXWnvRqt1', '2026-12_cycles_economiques/couverture.png'),
  ('2026-12-15', "Les Coin d'Or 2026 : 1 000 € placés le 1er janvier, il t'en resterait combien ?", 'Vidéo', '7719423545863982375', 'reel/Dg9ccnTRSJS', None),

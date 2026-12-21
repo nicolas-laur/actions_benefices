@@ -90,7 +90,7 @@ QUIZ = [
 ]
 
 # ---------- Vidéos publiées : (date, titre, type, id TikTok, chemin Instagram, vignette dans assets/videos/) ; liens relevés dans Metricool le 22/11/2026 ----------
-VIDEOS = [('2026-12-18', 'Les News : la BCE serre la vis', 'Carrousel', None, 'p/DhGMG01kWEw', '2026-12-18_les_news.webp'),
+VIDEOS = [('2026-12-18', 'Les News : la BCE serre la vis', 'Carrousel', '7720683439132871969', 'p/DhGMG01kWEw', '2026-12-18_les_news.webp'),
  ('2026-12-16', 'Fiche entreprise n°12 : que vaut Aramis Group ?', 'Carrousel', '7719971736556555559', 'p/DhBQ8Q6kdUH', '2026-12-16_fiche_aramis.webp'),
  ('2026-12-16', 'Comprendre simplement les cycles économiques', 'Vidéo', '7719844429648973095', 'reel/DhAXWnvRqt1', '2026-12-16_cycles_economiques.webp'),
  ('2026-12-15', "Les Coin d'Or 2026 : 1 000 € placés le 1er janvier, il t'en resterait combien ?", 'Vidéo', '7719423545863982375', 'reel/Dg9ccnTRSJS', None),

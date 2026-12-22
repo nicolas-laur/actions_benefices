@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garder ou vendre ?</title>
+<meta name="claude:search" content="Jeu interactif en français : tu reçois 100 actions Nvidia à Noël 2012 et, à chaque date clé jusqu'en décembre 2026, tu choisis de garder ou de vendre. La valeur du cadeau, la courbe et le résultat s'affichent au fil des choix. Décor peint d'une maison sous la neige. Simulateur boursier pédagogique, quiz de patience.">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--nuit:#152f5c;--fond:#1d4079;--neige:#f1f6ff;--encre:#14233f;--rouge:#c42f2c;--or:#ffc95c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nuit);color:var(--neige);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Limelight,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}button{font:700 17px/1 Poppins,sans-serif;min-height:56px;border:0;border-radius:14px;cursor:pointer;padding:0 20px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:3px}a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.jeu{display:grid;min-height:100svh}
+.pic{background:url(hero.jpg) 50% 62%/cover;min-height:44svh;position:relative}
+.pic::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,var(--nuit))}
+.pic h1{position:absolute;z-index:1;top:18px;left:20px;right:20px;font-size:clamp(32px,7vw,52px);text-shadow:0 2px 14px #0a1838}
+.carte{padding:0 20px 32px;max-width:640px;width:100%;margin:-64px auto 0;position:relative;z-index:2}
+.env{background:var(--neige);color:var(--encre);border-radius:20px;padding:20px;box-shadow:0 14px 40px #0a183880}
+.env .d{font-weight:600}.val{font:400 clamp(42px,12vw,64px)/1.05 Limelight,serif;font-variant-numeric:tabular-nums;margin:2px 0 6px;white-space:nowrap}
+.act{color:#4b5c7c}.txt{margin-top:12px;min-height:4.7em}
+.btn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.g{background:var(--encre);color:#fff}.v{background:var(--rouge);color:#fff}.r{background:var(--encre);color:#fff;grid-column:1/-1}
+@media(min-width:900px){.jeu{grid-template-columns:1fr 1fr}.pic{min-height:100svh}.pic::after{display:none}.carte{margin:auto;padding:32px}}
+</style>
+<main class="jeu"><div class="pic" role="img" aria-label="Une petite maison sous la neige, un sapin brille derrière la fenêtre éclairée"><h1>Garder ou vendre ?</h1></div>
+<section class="carte"><div class="env" aria-live="polite"><p class="d" id="d">24 décembre 2012</p><p class="val" id="v">1 225 $</p><p class="act" id="a">100 actions à 12,25 $</p><p class="txt" id="t">Papa Coin t'offre 100 actions Nvidia. Tu espérais une console.</p><div class="btn" id="b"></div></div></section></main>
+<style>
+.bas{background:var(--fond);padding:40px 20px 48px}.bas>*{max-width:1000px;margin-inline:auto}
+.bas h2{font-size:32px;margin-bottom:6px}.bas svg{display:block;width:100%;height:340px;margin-top:18px}
+.lire{display:grid;gap:14px;margin-top:28px;max-width:1000px}.lire p{max-width:68ch}
+@media(min-width:800px){.lire{grid-template-columns:1fr 1fr;gap:32px}}
+.src{font-size:14px;margin-top:28px!important;color:#d5e2f8}
+</style>
+<section class="bas"><h2 id="ht">Le chemin du cadeau</h2><p id="hs">La courbe se dévoile à chaque choix.</p><svg id="c" role="img" aria-label="Valeur des 100 actions de départ, de 2012 à 2026"></svg>
+<div class="lire"><p>Tu connais déjà la fin de l'histoire, Papa Coin ne la connaissait pas. Nvidia est une exception repérée après coup : d'autres actions tombées de moitié ne sont jamais remontées.</p><p>Chaque marche de l'échelle vaut dix fois la précédente. Une chute de moitié y garde la même hauteur en 2018 et en 2026, alors que le montant perdu n'a rien à voir.</p></div>
+<p class="src">Cours de clôture, en dollars, hors dividendes, frais et impôts. Les droites relient des dates choisies, pas chaque séance. 4 000 actions × 141,44 $ = 565 760 $ le 21/12/2026, soit 528 402 € au taux BCE du jour (1,0707). Divisions : 4 pour 1 en juillet 2021, 10 pour 1 en juin 2024. Sources : Yahoo Finance, Nvidia, StockAnalysis, MarketScreener, FXStreet, TechCrunch, Benzinga. Les performances passées ne préjugent pas des performances futures. Contenu pédagogique, pas un conseil en investissement.</p></section>
+<script>{
+const P=[
+["2012-12-24","24 décembre 2012",100,12.25,"Papa Coin t'offre 100 actions Nvidia. Tu espérais une console."],
+["2015-12-24","24 décembre 2015",100,33.17,"Trois ans plus tard, le cadeau vaut 2,7 fois plus. La console de tes copains, elle, prend la poussière."],
+["2016-12-23","23 décembre 2016",100,109.78,"Plus que triplé en un an. Tout le monde te dit de prendre tes gains."],
+["2018-10-01","1er octobre 2018",100,289.36,"Record historique. Ça ne peut que continuer, non ?"],
+["2018-12-21","21 décembre 2018",100,129.57,"Moins 55 % en moins de trois mois. Joyeux Noël quand même."],
+["2021-11-29","29 novembre 2021",400,333.76,"Nouveau record. L'action a été divisée par 4 en juillet : tu en as 400."],
+["2022-10-14","14 octobre 2022",400,112.27,"Moins 66 % depuis le record. Près de 89 000 $ envolés."],
+["2026-10-06","6 octobre 2026",4000,239.24,"Record absolu. Avec la division par 10 de 2024, tu as 4 000 actions."],
+["2026-12-15","15 décembre 2026",4000,119.22,"La moitié s'est évaporée en dix semaines : 480 000 $ de moins."],
+["2026-12-21","21 décembre 2026",4000,141.44,""]].map(p=>({t:Date.parse(p[0]),d:p[1],n:p[2],p:p[3],x:p[4],v:Math.round(p[2]*p[3])}));
+const $=i=>document.getElementById(i),f=n=>n.toLocaleString("fr-FR").replace(/\s/g,"\u00a0"),L=P.length-1;let i=0,s=-1,run=0;
+const count=(a,b)=>{const id=++run,t0=performance.now();if(matchMedia("(prefers-reduced-motion:reduce)").matches){$("v").textContent=f(b)+" $";return}
+ const k=t=>{if(id!==run)return;const u=Math.min(1,(t-t0)/800),e=1-(1-u)**3;$("v").textContent=f(Math.round(a+(b-a)*e))+" $";if(u<1)requestAnimationFrame(k)};requestAnimationFrame(k)};
+const fin=()=>i===L||s>=0;
+const show=prev=>{const p=P[i],end=P[L];count(prev??p.v,p.v);$("d").textContent=(s>=0?"Vendu le ":"")+p.d;$("a").textContent=f(p.n)+" actions à "+p.p.toLocaleString("fr-FR",{minimumFractionDigits:2})+" $";
+ let x=p.x;if(s>=0){const r=end.v-p.v;x=r>0?`Tu repars avec ${f(p.v)} $. Papa Coin, qui n'a rien vendu, en a ${f(end.v)} $ aujourd'hui. Tu as aussi dormi tranquille.`:`Tu as vendu au sommet : ${f(-r)} $ de mieux que Papa Coin. Mais ce jour-là, rien ne disait que c'était le sommet.`}
+ else if(i===L)x="Tu n'as rien vendu, comme Papa Coin : 462 fois la mise, soit 528\u00a0402 €. Il a fallu traverser trois chutes de moitié.";
+ $("t").textContent=x;$("b").innerHTML=fin()?'<button class="r" id="re">Recommencer</button>':'<button class="g" id="ga">'+'Garder'+'</button><button class="v" id="ve">Vendre</button>';
+ $("ht").textContent=fin()?"Toute l'histoire, avec ton choix":"Le chemin du cadeau";$("hs").textContent=fin()?"De 1 225 $ à 565 760 $, en passant par trois chutes de moitié.":"La courbe se dévoile à chaque choix.";draw()};
+$("b").addEventListener("click",e=>{const id=e.target.id,o=P[i].v;if(id==="ga")i++;else if(id==="ve")s=i;else if(id==="re"){i=0;s=-1}else return;show(o)});
+const draw=()=>{const w=$("c").clientWidth,h=340,l=66,r=26,t=30,b=34,X=q=>l+(q-P[0].t)/(P[L].t-P[0].t)*(w-l-r),Y=v=>h-b-(Math.log10(v)-3)/3.05*(h-t-b);let o="";
+ [[1e3,"1 000 $"],[1e4,"10 000 $"],[1e5,"100 000 $"],[1e6,"1 million"]].forEach(([v,n])=>o+=`<path d="M${l} ${Y(v)}H${w-r}" stroke="#ffffff30"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end" font-size="13" fill="#d5e2f8">${n.replace(" $","$").replace("100 000$","100 k$").replace("10 000$","10 k$").replace("1 000$","1 k$").replace("1 million","1 M$")}</text>`);
+ (w<560?[2013,2018,2022,2026]:[2013,2015,2017,2019,2021,2023,2026]).forEach(y=>o+=`<text x="${X(Date.UTC(y,0,1))}" y="${h-10}" text-anchor="middle" font-size="13" fill="#d5e2f8">${y}</text>`);
+ const m=fin()?L:i,pt=(a,z)=>P.slice(a,z+1).map((p,j)=>(j?"L":"M")+X(p.t).toFixed(1)+" "+Y(p.v).toFixed(1)).join("");
+ const k=s>=0?s:m;if(s>=0)o+=`<path d="${pt(s,L)}" fill="none" stroke="#f1f6ff" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>`;
+ o+=`<path d="${pt(0,k)}" fill="none" stroke="#ffc95c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
+ P.slice(0,m+1).forEach((p,j)=>o+=`<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="${j===k?9:5}" fill="${j===k?(s>=0?"#ff6a5c":"#ffc95c"):j<k?"#ffc95c":"#f1f6ff"}" stroke="#1d4079" stroke-width="2"/>`);
+ if(s>=0){const x=X(P[s].t);o+=`<text x="${x>w*.7?x-14:x+14}" y="${Y(P[s].v)+24}" text-anchor="${x>w*.7?"end":"start"}" font-size="15" font-weight="700" fill="#fff" stroke="#1d4079" stroke-width="5" paint-order="stroke">Tu vends ici</text>`}
+ $("c").setAttribute("viewBox",`0 0 ${w} ${h}`);$("c").innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe($("c"));const H=window.claude?.hot;H?.snapshot?.(()=>({i,s}));const start=d=>{if(d&&P[d.i]){i=d.i;s=d.s}show()};H?.ready?H.ready(start):start(H?.data);
+}</script></body></html>

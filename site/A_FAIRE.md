@@ -32,3 +32,7 @@ Nicolas aime l'UX et le fonctionnement de ce site et veut s'en inspirer. À étu
 
 ## Données de marché
 `site/outils/marches.py`, lancé chaque nuit par le workflow ; dernier relevé sur la branche `donnees` (secours si Yahoo ne répond pas). Pour travailler en local : `git fetch origin donnees && git show origin/donnees:marches.json > site/donnees/marches.json`.
+
+## Idée à intégrer : « Garder ou vendre ? » (22/12, « a du potentiel pour une intégration sur le site »)
+Jeu interactif : 100 actions Nvidia reçues à Noël 2012, garder ou vendre à chaque date clé, puis la courbe avec son choix. Code gardé dans `site/idees/garder_ou_vendre/` (index.html et hero.jpg), pas encore branché au site.
+Avant l'intégration : reprendre le thème du site (variables de theme.css, clair et sombre), mettre à jour le dernier cours et le taux BCE (données de `marches.py`), vérifier en 390 et 360 px et avec contraste.py. Autres actions possibles, y compris une qui n'est jamais remontée.

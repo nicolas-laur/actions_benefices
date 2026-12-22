@@ -158,31 +158,6 @@ def d_fore(c):
     hill(c,[(-300,1560),(80,1500),(420,1590),(800,1580),(1100,1490),(1380,1530)],2400)
     c.set_source(lin(0,1490,0,1950,(0,'#a9c0e2'),(.25,'#6c8dc0'),(1,'#2f4b7c'))); c.fill()
     pine(c,-20,1640,1050,r,'#0d2136','#1b3f56','#9db9dc','#4a6b9c'); pine(c,1115,1650,1180,r,'#0d2136','#1b3f56','#9db9dc','#4a6b9c')
-INK=hexc('#3a1a12')
-def coin_bebe(c,x,y,R,look,sq,blink,arms):
-    c.save(); c.translate(x,y); c.scale(1/ sq**.5,sq); lw=R*.055
-    for k in (-1,1):
-        c.set_line_cap(C.LINE_CAP_ROUND)
-        ex,ey=k*R*1.42,-R*(.15+.75*arms)
-        for col,w in ((INK,R*.27),(hexc('#f6b233'),R*.16)):
-            c.set_source_rgb(*col); c.set_line_width(w); c.move_to(k*R*.9,R*.15); c.curve_to(k*R*1.3,R*.35,k*R*1.5,R*.1,ex,ey); c.stroke()
-        for a,l in ((0,.0),(-.7,.2),(0,.24),(.7,.2)):
-            c.arc(ex+math.sin(a)*R*l,ey-R*.08-math.cos(a)*R*l,R*(.2 if l==0 else .1),0,7); c.set_source_rgb(*hexc('#fff6e2')); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(lw*.7); c.stroke()
-        c.arc(ex,ey-R*.08,R*.17,0,7); c.set_source_rgb(*hexc('#fff6e2')); c.fill()
-    c.arc(0,0,R,0,7); c.set_source_rgb(*hexc('#f3a62a')); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(lw*1.5); c.stroke()
-    c.arc(0,0,R*.84,0,7); c.set_source(lin(-R,-R,R,R,(0,'#ffe07a'),(.5,'#ffc53d'),(1,'#f0a52a'))); c.fill_preserve(); c.set_source_rgba(*hexc('#a8621b'),.9); c.set_line_width(lw*.7); c.stroke()
-    c.save(); c.arc(0,0,R*.82,0,7); c.clip(); c.set_source_rgba(1,1,.9,.28); poly(c,[(-R*.75,R*.3),(R*.15,-R),(R*.5,-R),(-R*.5,R*.7)]); c.fill(); c.restore()
-    for k in (-1,1):
-        c.save(); c.translate(k*R*.3,-R*.14); c.scale(R*.2,R*.31*(1 if not blink else .08)); c.arc(0,0,1,0,7); c.restore(); c.set_source_rgb(*hexc('#fffaf0')); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(lw); c.stroke()
-        if not blink:
-            c.save(); c.translate(k*R*.3+look*R*.06,-R*.08); c.scale(R*.12,R*.21); c.arc(0,0,1,0,7); c.restore(); c.set_source_rgb(*INK); c.fill()
-            c.arc(k*R*.3+look*R*.06+R*.04,-R*.17,R*.045,0,7); c.set_source_rgb(1,1,1); c.fill()
-        c.arc(k*R*.56,R*.2,R*.13,0,7); c.set_source_rgba(*hexc('#f2703f'),.5); c.fill()
-        c.move_to(k*R*.42,-R*.6); c.curve_to(k*R*.36,-R*.68,k*R*.24,-R*.68,k*R*.18,-R*.6); c.set_source_rgb(*INK); c.set_line_width(lw); c.stroke()
-    c.move_to(-R*.36,R*.26); c.curve_to(-R*.2,R*.72,R*.2,R*.72,R*.36,R*.26); c.close_path(); c.set_source_rgb(*hexc('#6e1f1c')); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(lw); c.stroke()
-    c.save(); c.translate(0,R*.52); c.scale(R*.16,R*.08); c.arc(0,0,1,0,7); c.restore(); c.set_source_rgb(*hexc('#f08a78')); c.fill()
-    c.move_to(-R*.8,R*.66); c.curve_to(-R*.3,R*1.05,R*.3,R*1.05,R*.8,R*.66); c.line_to(R*.7,R*.95); c.curve_to(R*.3,R*1.28,-R*.3,R*1.28,-R*.7,R*.95); c.close_path()
-    c.set_source_rgb(*hexc('#d5352f')); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(lw); c.stroke(); c.restore()
 def d_room(c):
     c.set_source(lin(0,FY-150,0,FY+150,(0,'#f2b35a'),(.6,'#e8953f'),(1,'#a9552d'))); c.paint()
     for i in range(14): c.set_source_rgba(*hexc('#c9742f'),.35); c.rectangle(FX-190+i*30,FY-170,12,330); c.fill()
@@ -200,9 +175,6 @@ def room_live(c,t):
         c.arc(x0+dx,y0+dy,5.2,0,7); c.set_source_rgb(*hexc(col)); c.fill()
         c.set_source(rad(x0+dx,y0+dy,17,(0,'#fff2b8',.75*g),(1,'#ffd070',0))); c.arc(x0+dx,y0+dy,17,0,7); c.fill()
     c.set_source_rgb(*hexc('#ffe27a')); st=[(x0+52+(13 if k%2==0 else 5.5)*math.sin(k*math.pi/5),y0-82-(13 if k%2==0 else 5.5)*math.cos(k*math.pi/5)) for k in range(10)]; poly(c,st); c.fill()
-    # Bebe Coin sautille d'impatience (0,62 s par saut, ecrasement au contact)
-    p=(t/.62)%1; hop=max(0,math.sin(p*math.pi))**.8; land=max(0,1-p/.14)+max(0,(p-.9)/.1)
-    coin_bebe(c,x0-38,y0+46-hop*30,31,.9+.2*math.sin(t*1.3),1+.10*hop-.09*min(1,land),(t%2.7)>2.58,hop)
 def ease(u): return u*u*(3-2*u)
 def comp(bg,l):
     inv=cv2.cvtColor(255-l[:,:,3],cv2.COLOR_GRAY2BGR); return cv2.add(cv2.multiply(bg,inv,scale=1/255),l[:,:,:3])

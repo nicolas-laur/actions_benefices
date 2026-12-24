@@ -86,5 +86,15 @@ Sound: soft rustling and tearing of paper, gentle crackling fire. No music, no v
 No text, no letters, no numbers, no logos, no subtitles anywhere.
 ```
 
+### B4. Plan 4, l'enveloppe en gros plan (image fixe, 9:16), B2 et planche A3 jointes
+
+```
+Using the attached images as references for the character, the room and the drawing style, draw a new shot of the same scene: an extreme close-up of one plain brown kraft envelope held by the two small white-gloved hands of Bébé Coin, the little golden child coin.
+Vertical 9:16 image. The envelope is large, seen from its smooth front side (the side without the flap), almost facing the camera and tilted very slightly, centered horizontally and placed in the middle of the image; it fills about three quarters of the width. Its front is completely blank and empty: a clean, evenly lit surface, because a label will be added later. One gloved hand holds the left edge, the other holds the right edge, with only the thumbs in front; the thin golden rubber-hose arms go out of frame at the bottom. Exactly two hands, nothing else holding the envelope.
+The character's face is not visible at all. The top quarter of the image shows only the blurred warm background of the same living room (glow of the fireplace, small lights of the Christmas tree). The bottom third is calm: a softly blurred dark red patterned rug with a few pieces of torn red wrapping paper and a bit of golden ribbon.
+Same early 1930s Technicolor cartoon style as the attached images: thick dark brown outlines on the hands and the envelope, soft painted shading, gouache background, warm firelight.
+No text, no letters, no numbers, no stamp, no address, no logo, no wax seal anywhere.
+```
+
 ## C. Ce que je regarderai sur le plan test
 Cohérence des deux visages avec les planches pendant les 8 s, mains et papier (déformations), enveloppe restée vierge, moue lisible, Papa Coin qui ne bouge pas trop, aucune lettre, aucune bande noire au début, et si le style « gouache 1930 » tient la comparaison avec nos décors Technicolor validés. Si le rendu est bon, je t'écris les prompts des 12 autres plans dans la foulée, en reprenant B1 comme image de référence du salon.

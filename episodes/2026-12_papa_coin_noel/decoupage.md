@@ -37,7 +37,7 @@ Scène 1 : Noël 2012
 - Plan 2 (6 s), le salon : sapin, cheminée, Papa Coin dans son fauteuil, Bébé Coin à genoux sur le tapis devant un gros paquet rouge, il trépigne d'impatience. Voix : « Bébé Coin n'attendait qu'une chose : une console de jeux. »
 - Plan 3 (7 s), PLAN TEST : même salon, plan un peu plus serré. Bébé Coin déchire le papier, découvre une enveloppe kraft vierge, son sourire s'efface, moue, « Ohhh… ». Papa Coin sourit derrière lui. Pas de voix du narrateur.
 - Plan 4 (4 s), insert : l'enveloppe dans ses petites mains gantées. L'étiquette « 100 actions Nvidia » est posée au montage, en écriture manuscrite lisible. Voix : « Mais son père lui avait offert… cent actions Nvidia. »
-- Montage proposé le 24/12 (à valider) pour les plans 3 et 4 : clip `plans/p03.mp4` de 0 à 3,6 s, puis l'enveloppe en gros plan (plan 4) avec la voix, puis retour au clip de 4,9 à 8 s pour la moue. Le gros plan cache le passage où Papa Coin prend l'enveloppe et où la main de Bébé Coin devient la sienne (3,7 à 4,8 s).
+- Décision de Nicolas (24/12) : le clip `plans/p03.mp4` est gardé en entier, sans coupe, avec son petit « oh » ; le gros plan de l'enveloppe (plan 4) vient après.
 - Plan 5 (5 s), Papa Coin se penche vers son fils, une main sur sa petite épaule, et dit sa réplique. Plan rapproché sur Papa Coin, bouche lisible. « Ne t'en fais pas, fils. Tu me remercieras plus tard. »
 
 Scène 2 : la patience

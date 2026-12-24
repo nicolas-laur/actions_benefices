@@ -3,7 +3,7 @@
 Flow : Image, Nano Banana Pro, x2. Garde la meilleure des deux et renomme-la avec le nom du titre.
 Quand il est écrit « retouche », pars de l'image indiquée avec la boîte d'édition ; clique « Save to projects » sur chaque version à garder.
 
-## 1. planche_papa_2026 (16:9)
+## 1. (FAIT) planche_papa_2026 (16:9)
 
 À joindre : papa_v1_moustache_grise.jpg
 
@@ -11,7 +11,7 @@ Quand il est écrit « retouche », pars de l'image indiquée avec la boîte d'�
 Edit the attached character sheet. Keep exactly the same character, the same layout, the same poses, the same drawing style and the same cream background. Change only his age: he is now a grandfather, fourteen years older. His moustache and eyebrows are now white, the patina on his bronze-gold coin body is a little deeper, with a few more tiny scratches on the rim. Same round wire-rimmed spectacles, same forest-green knitted wool scarf, same white gloves and brown leather slippers. In the three full-body views he now leans lightly on a simple wooden walking cane held in his right hand. Expressions row: proud smile, moved smile with a small tear, laughing softly, tender look. No text, no letters, no numbers, no names, no labels anywhere on the sheet.
 ```
 
-## 2. planche_enfant (16:9)
+## 2. (FAIT) planche_enfant (16:9)
 
 À joindre : mister_coin_reference.jpg
 
@@ -140,7 +140,7 @@ The same attic as the first attached image, closer shot. Mister Coin (the adult 
 À joindre : p03_debut + planches Papa Coin 2026 et enfant + mister_coin_reference.jpg
 
 ```
-Exactly the same living room, same Christmas tree, same fireplace, same green armchair and same framing as the first attached image, fourteen years later. Papa Coin as a grandfather (bronze-gold coin with round spectacles, white moustache, white eyebrows, green scarf, white gloves, brown slippers) sits in the armchair on the left, a wooden cane leaning against the armrest, hands on his knees, smiling tenderly. On the rug on the right, Mister Coin (the adult golden coin with brown top hat, brown bow tie, white gloves, brown shoes) kneels on one knee, facing the toddler (the tiny pale rosy-gold coin with sky-blue beanie with white pompom, sky-blue mittens, white socks), who sits on the rug in front of him, in the middle. Mister Coin holds out one plain blank cream envelope with both hands. All three faces are clearly visible. Exactly three characters. No red present in the foreground. Early 1930s Technicolor cartoon style, exactly the same drawing as the attached images: thick dark brown outlines, soft painted shading on the characters, richly painted gouache background with depth, warm light. Vertical 9:16 image. The bottom quarter of the image stays calm, with nothing important. No text, no letters, no numbers, no logos anywhere.
+Exactly the same living room, same Christmas tree, same fireplace, same green armchair and same framing as the first attached image, fourteen years later. Papa Coin as a grandfather (bronze-gold coin with black top hat, round spectacles, big white moustache, white eyebrows, green scarf, no bow tie, white gloves, brown slippers) sits in the armchair on the left, a wooden cane leaning against the armrest, hands on his knees, smiling tenderly. On the rug on the right, Mister Coin (the adult golden coin with brown top hat, brown bow tie, no moustache, no spectacles, no scarf, white gloves, brown shoes) kneels on one knee, facing the toddler (the tiny pale rosy-gold coin with sky-blue beanie with white pompom, sky-blue mittens, white socks), who sits on the rug in front of him, in the middle. Mister Coin holds out one plain blank cream envelope with both hands. All three faces are clearly visible. Exactly three characters. No red present in the foreground. Early 1930s Technicolor cartoon style, exactly the same drawing as the attached images: thick dark brown outlines, soft painted shading on the characters, richly painted gouache background with depth, warm light. Vertical 9:16 image. The bottom quarter of the image stays calm, with nothing important. No text, no letters, no numbers, no logos anywhere.
 ```
 
 ## 18. p12 (9:16)
@@ -148,6 +148,6 @@ Exactly the same living room, same Christmas tree, same fireplace, same green ar
 À joindre : p11 + planche enfant
 
 ```
-The same scene as the first attached image, closer shot at the toddler's height: the toddler (the tiny pale rosy-gold coin with sky-blue beanie with white pompom, sky-blue mittens, white socks) sits on the rug in the middle and holds the plain blank cream envelope, almost as big as himself, with both mittens, laughing with delight. Behind him, slightly out of focus but recognizable, Mister Coin (the adult golden coin with brown top hat, brown bow tie, white gloves, brown shoes) and Papa Coin as a grandfather (bronze-gold coin with round spectacles, white moustache, white eyebrows, green scarf, white gloves, brown slippers) look at each other and smile. Exactly three characters. Early 1930s Technicolor cartoon style, exactly the same drawing as the attached images: thick dark brown outlines, soft painted shading on the characters, richly painted gouache background with depth, warm light. Vertical 9:16 image. The bottom quarter of the image stays calm, with nothing important. No text, no letters, no numbers, no logos anywhere.
+The same scene as the first attached image, closer shot at the toddler's height: the toddler (the tiny pale rosy-gold coin with sky-blue beanie with white pompom, sky-blue mittens, white socks) sits on the rug in the middle and holds the plain blank cream envelope, almost as big as himself, with both mittens, laughing with delight. Behind him, slightly out of focus but recognizable, Mister Coin (the adult golden coin with brown top hat, brown bow tie, no moustache, no spectacles, no scarf, white gloves, brown shoes) and Papa Coin as a grandfather (bronze-gold coin with black top hat, round spectacles, big white moustache, white eyebrows, green scarf, no bow tie, white gloves, brown slippers) look at each other and smile. Exactly three characters. Early 1930s Technicolor cartoon style, exactly the same drawing as the attached images: thick dark brown outlines, soft painted shading on the characters, richly painted gouache background with depth, warm light. Vertical 9:16 image. The bottom quarter of the image stays calm, with nothing important. No text, no letters, no numbers, no logos anywhere.
 ```
 

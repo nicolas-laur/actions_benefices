@@ -29,6 +29,8 @@ Tous dans le style exact de Mister Coin : rubber hose 1930, contour épais brun 
 4. L'enfant de Mister Coin (un tout-petit, 2026) : minuscule pièce (environ 0,4 fois), or un peu plus pâle et rosé pour ne pas le confondre avec Bébé Coin, grands yeux curieux ; bonnet à pompon et moufles bleu ciel à la place des gants ; démarche de tout-petit.
 5. Mister Coin adulte : notre référence `mister_coin/veo/classique_reference_marges_16x9.jpg`, sans changement.
 
+Décision de Nicolas (24/12) : Papa Coin 2026 garde le haut-de-forme de sa planche (`planche_papa_2026.jpg`). On le distingue de Mister Coin par la moustache blanche, les lunettes, l'écharpe verte et la canne.
+
 ## Les plans (13 plans de 4 à 8 s, environ 75 à 80 s au total)
 Les durées sont indicatives ; je les recale sur la voix réelle. Chaque plan Veo dure 8 s, je n'en garde que la partie propre.
 

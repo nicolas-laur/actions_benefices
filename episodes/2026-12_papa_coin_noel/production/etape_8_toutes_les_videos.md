@@ -13,15 +13,15 @@ The camera moves forward very slowly and smoothly towards the glowing window. Sn
 
 ## 2. p02 (6 s)
 
-Start : p02. End : rien.
+Start : p02_bebe_impatient.jpg (l'image que Claude a recadrée). End : rien.
 
 ```
-Static camera. Bébé Coin wriggles with impatience, bounces lightly on his knees, looks at the present, then looks up dreamily. A small white cloud-shaped thought bubble puffs up above his head, in the free space, with a simple generic grey game controller inside, without any brand. He giggles, the bubble pops into little stars, and he looks at the present again with sparkling eyes. He does not open the present. One single continuous shot, no cut. Early 1930s Technicolor cartoon short, classic hand-drawn rubber-hose animation, smooth and expressive, exactly the drawing style of the image. Each character keeps exactly the same face, size, proportions and colors; each body is one single rigid round coin that never bends or melts; each has exactly two arms and two hands. The room and the furniture do not change. No text, no letters, no numbers, no logos, no subtitles. No music.
+Static camera. Bébé Coin wriggles with impatience, bounces lightly on his knees, his hands on the ribbon, looks at the present, then looks up dreamily. Papa Coin, partly visible on the left edge, stays still. A small white cloud-shaped thought bubble puffs up above his head, in the free space, with a simple generic grey game controller inside, without any brand. He giggles, the bubble pops into little stars, and he looks at the present again with sparkling eyes. He does not open the present. One single continuous shot, no cut. Early 1930s Technicolor cartoon short, classic hand-drawn rubber-hose animation, smooth and expressive, exactly the drawing style of the image. Each character keeps exactly the same face, size, proportions and colors; each body is one single rigid round coin that never bends or melts; each has exactly two arms and two hands. The room and the furniture do not change. No text, no letters, no numbers, no logos, no subtitles. No music.
 ```
 
 ## 3. p05 (6 s)
 
-Start : p05. End : rien.
+Start : p05 retouchée (étape 7c). End : rien.
 
 ```
 Static camera. Papa Coin gently pats his son and speaks to him calmly and tenderly in French, in a warm deep voice, his mouth moving clearly under his moustache: "Ne t'en fais pas, fils. Tu me remercieras plus tard." Then he closes his mouth and winks. Bébé Coin listens, still, and tilts slightly. The envelope stays blank. One single continuous shot, no cut. Early 1930s Technicolor cartoon short, classic hand-drawn rubber-hose animation, smooth and expressive, exactly the drawing style of the image. Each character keeps exactly the same face, size, proportions and colors; each body is one single rigid round coin that never bends or melts; each has exactly two arms and two hands. The room and the furniture do not change. No text, no letters, no numbers, no logos, no subtitles. No music.
@@ -40,7 +40,7 @@ Static camera. Time passes quickly only behind the window: snow on the tree, the
 Start : p07_debut. End : p07_fin.
 
 ```
-Static camera. 0 to 3 seconds: the storm blows hard behind the window, the lamp flickers, Papa Coin looks at the window, worried, holding the envelope. 3 to 6 seconds: he breathes, calms down, puts the envelope into the metal tin on the table and closes the lid. 6 to 8 seconds: he takes the closed tin onto his knees with both hands and smiles serenely, the lamp glows warmly again. He does not speak. One single continuous shot, no cut. Early 1930s Technicolor cartoon short, classic hand-drawn rubber-hose animation, smooth and expressive, exactly the drawing style of the image. Each character keeps exactly the same face, size, proportions and colors; each body is one single rigid round coin that never bends or melts; each has exactly two arms and two hands. The room and the furniture do not change. No text, no letters, no numbers, no logos, no subtitles. No music.
+Static camera. 0 to 3 seconds: the storm blows hard behind the window, the lamp flickers, Papa Coin looks at the window, worried, holding the envelope. 3 to 6 seconds: he breathes, calms down, slides the envelope into the metal biscuit tin on the small table on the left and closes the lid. 6 to 8 seconds: he takes the closed tin onto his knees with both hands and smiles serenely, the lamp glows warmly again. He does not speak. One single continuous shot, no cut. Early 1930s Technicolor cartoon short, classic hand-drawn rubber-hose animation, smooth and expressive, exactly the drawing style of the image. Each character keeps exactly the same face, size, proportions and colors; each body is one single rigid round coin that never bends or melts; each has exactly two arms and two hands. The room and the furniture do not change. No text, no letters, no numbers, no logos, no subtitles. No music.
 ```
 
 ## 6. p08 (4 s)

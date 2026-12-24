@@ -31,6 +31,8 @@ Tous dans le style exact de Mister Coin : rubber hose 1930, contour épais brun 
 
 Décision de Nicolas (24/12) : Papa Coin 2026 garde le haut-de-forme de sa planche (`planche_papa_2026.jpg`). On le distingue de Mister Coin par la moustache blanche, les lunettes, l'écharpe verte et la canne.
 
+Images reçues le 24/12 : p02 est un recadrage de p03_debut (même salon que le plan test). Le salon de 2012 est celui du plan test (p02 à p05) ; le salon en rondins sert ensuite (p06, p07, p11, p12). La toise a trois âges au lieu de quatre : 2012, 2019, 2026 (p08_a, p08_b, p08_d). À retoucher : bonnet bleu sur p08_a et p08_b, salon de p04 et p05.
+
 ## Les plans (13 plans de 4 à 8 s, environ 75 à 80 s au total)
 Les durées sont indicatives ; je les recale sur la voix réelle. Chaque plan Veo dure 8 s, je n'en garde que la partie propre.
 

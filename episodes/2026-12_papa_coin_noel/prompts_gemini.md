@@ -7,7 +7,7 @@ Ordre de travail :
 2. Le plan test (plan 3 : Bébé Coin ouvre son cadeau) : image de début B1, image de fin B2 tirée de B1, puis la vidéo B3.
 3. Tu m'envoies les planches, B1, B2 et la vidéo : je les vérifie image par image avant qu'on lance les autres plans.
 
-Où générer : de préférence dans Flow (labs.google/flow), qui utilise Nano Banana Pro pour les images et Veo 3.1 pour les vidéos, et permet de fixer l'image de début et l'image de fin d'un plan (« Frames »). Tout marche aussi dans l'application Gemini, avec les mêmes textes.
+Où générer : de préférence dans Flow (labs.google/flow), qui utilise Nano Banana Pro pour les images, Omni Flash 1.2 ou Veo 3.1 Lite pour les vidéos, et permet de fixer l'image de début et l'image de fin d'un plan (« Frames »). Tout marche aussi dans l'application Gemini, avec les mêmes textes.
 
 Nommage à me renvoyer : `planche_papa_2012.png`, `planche_bebe_coin.png`, `planche_papa_2026.png`, `planche_enfant.png`, `p03_debut.png`, `p03_fin.png`, `p03.mp4`.
 
@@ -67,16 +67,23 @@ Change only this, a few seconds later in the same scene: the red wrapping paper 
 The lower third of the image stays an empty area of rug and wooden floor, except for one or two small pieces of red paper. Nobody else appears. No text, no letters, no numbers, no stamp, no logo anywhere, especially not on the envelope or on the box.
 ```
 
-### B3. Vidéo Veo (8 s, 9:16), image de début B1 et image de fin B2
+### B3. Vidéo (8 s, 9:16), image de début B1 et image de fin B2
 
-Dans Flow : Vidéo, puis « Frames » ; B1 en image de début, B2 en image de fin ; format 9:16. Dans l'application Gemini : joindre B1 seule et coller le même texte (la fin sera moins sûre).
+Dans Flow (web) : Vidéo, Frames, 9:16, 8 s, x1. Veo 3.1 Fast et Quality ont été retirés de Flow le 05/12/2026 ; il reste Omni Flash 1.2 (3 crédits par seconde en 720p, soit 24 pour 8 s) et Veo 3.1 Lite (10 crédits, 720p). Test sur les deux, puis on garde le meilleur.
 
 ```
-Use the first attached image as the first frame and the second attached image as the last frame. One single continuous shot, native vertical 9:16, static locked-off camera, no camera movement at all. An early 1930s three-strip Technicolor cartoon short: characters in classic rubber-hose animation with thick dark brown outlines and flat cel colors, exactly as in the frames; hand-painted gouache background with depth. Smooth classic hand-drawn animation, lively but readable.
-Action, in this order over 8 seconds: (1) Bébé Coin, the small golden child coin kneeling on the rug, wiggles with excitement and grabs the ribbon of the big red present; (2) he tears the red wrapping paper open in two or three big, joyful gestures, pieces of paper flying gently to the rug; (3) he lifts the lid and finds, inside the empty box, a single plain kraft envelope; he picks it up with both hands; (4) his big smile slowly fades into a very disappointed pout, his shoulders and his little scarf drop, his mouth forms a small round "oh"; (5) he stays still, looking down at the envelope, sulking. Meanwhile Papa Coin, the larger bronze-gold coin with spectacles and moustache, sits in his green armchair in the background and watches with a warm smile that grows into a tender, amused smile; he moves only a little (a slow nod, a small chuckle). The fire crackles softly and the candle lights on the tree glow steadily, without flicker. The snow falls slowly behind the window.
-Keep the characters exactly the same from the first to the last frame: same faces, same proportions, same colors, same scarves, same spectacles; their bodies never stretch or melt; hands keep the same white cartoon gloves and the same number of fingers as on the character sheets. The envelope stays plain and blank. Nothing else appears or disappears.
-Audio: only the soft rustle and tear of wrapping paper and a gentle crackle of the fire. No music, no voices, no speech.
-No text, no letters, no numbers, no logos, no labels, no readable writing anywhere, not on the envelope, not on the box. No cuts, no flicker, no camera shake, no black frames.
+One single continuous shot of 8 seconds, vertical 9:16, from the start image to the end image. Static locked-off camera: no zoom, no pan, no camera movement at all, no cut. An early 1930s Technicolor cartoon short, classic hand-drawn rubber-hose animation, smooth, lively and expressive, exactly in the drawing and painting style of the two images.
+Action over time:
+0 to 1.5 seconds: Bébé Coin, the small golden child coin kneeling on the rug, wiggles with excitement, eyes sparkling, and grabs the golden ribbon of the red present.
+1.5 to 3.5 seconds: he pulls the ribbon off and tears the red wrapping paper away with two or three big joyful gestures; pieces of red paper fall onto the rug around a plain cardboard box.
+3.5 to 5 seconds: he opens the flaps of the box, leans over it, looks inside, puts both hands in and lifts out one single plain brown envelope.
+5 to 6.5 seconds: he looks at the envelope, puzzled; his big smile slowly fades, his eyebrows rise in the middle, his mouth becomes a small round "oh".
+6.5 to 8 seconds: he stays almost still, holding the envelope in both hands, looking down at it, sad and disappointed; his coin sinks a little, like a small sigh.
+Meanwhile Papa Coin, the larger bronze coin with spectacles and moustache, stays seated in his green armchair with his hands on his knees and moves very little: he watches his son, blinks once, then his eyes half close and his smile becomes tender and amused. He does not speak and does not stand up.
+The fire flickers gently, the candle flames move softly, snow falls slowly behind the window. The room, the furniture, the tree and the rug do not move or change.
+Both characters keep exactly the same faces, sizes, proportions and colors during the whole shot; each body is one single rigid round coin with thin arms and legs, it never bends, stretches or melts; each has two arms and two hands in white gloves. There is only one envelope and only one box. The envelope stays completely blank.
+Sound: soft rustling and tearing of paper, gentle crackling fire. No music, no voices, no speech.
+No text, no letters, no numbers, no logos, no subtitles anywhere.
 ```
 
 ## C. Ce que je regarderai sur le plan test

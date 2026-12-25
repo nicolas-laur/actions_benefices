@@ -35,6 +35,11 @@ Troisième chute, cet automne (scène 4, Mister Coin adulte) :
 - Multiplication : 565 760 / 1 225 = × 462 (en dollars, hors dividendes).
 - À la voix : « environ un demi-million d'euros ». La formule reste juste entre 450 000 et 550 000 €, soit, au taux du 21/12, un cours compris entre 120,45 $ et 147,22 $. Seuil de « plus d'un demi-million » : 133,84 $ au même taux. Le pré-marché du 22/12 indiquait environ 135,7 $ : trop près du seuil pour dire « plus de », d'où « environ ».
 
+## Mise à jour du 25/12/2026 (valeurs utilisées dans la vidéo)
+- Clôture du 24/12/2026 : 141,83 $ (Nvidia, https://investor.nvidia.com/stock-info/stock-quote-and-chart/default.aspx ; StockAnalysis, https://stockanalysis.com/stocks/nvda/). Marchés fermés le 25.
+- Taux BCE du 24/12/2026 : 1 € = 1,0695 $ (https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html).
+- 4 000 × 141,83 = 567 320 $ ; 567 320 / 1,0695 = 530 453 € ; × 463 en dollars. « Environ un demi-million » reste juste. À refaire si la vidéo sort après l'ouverture du lundi 28/12.
+
 ## Mentions à l'écran
 - « Hors dividendes. Les performances passées ne préjugent pas des performances futures. Contenu pédagogique, pas un conseil en investissement. »
 - Nvidia est citée par son nom seulement, aucun logo.

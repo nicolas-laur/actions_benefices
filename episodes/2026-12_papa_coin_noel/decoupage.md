@@ -37,6 +37,8 @@ Décision de Nicolas (25/12) : le plan 8 n'est pas une vidéo. Les trois photos 
 
 Contrôle des clips (25/12) : p01, p05, p10, p13 bons ; p02 réparé (lunettes, `montage/p02_ok.mp4`) ; p07 réparé et coupé à 3,35 s (`montage/p07_ok.mp4`) ; p12 à utiliser à partir de 3,5 s ; p06, p09 et p11 à refaire en mode Frames. Les saisons de p06 seront faites au montage, dans les vitres seulement.
 
+Montage (25/12) : `montage/plan.py` règle tout (temps, voix, sous-titres), `son.py` la bande son, `video.py` l'image, `bonnet.py` et `reparer.py` les retouches. Voix de Nicolas dans `audio/`, avec « Joyeux Noël à vous tous » en fin. Aperçu envoyé, rendu final après validation.
+
 ## Les plans (13 plans de 4 à 8 s, environ 75 à 80 s au total)
 Les durées sont indicatives ; je les recale sur la voix réelle. Chaque plan Veo dure 8 s, je n'en garde que la partie propre.
 

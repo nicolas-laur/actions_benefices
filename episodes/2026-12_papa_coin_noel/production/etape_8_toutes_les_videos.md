@@ -1,7 +1,7 @@
-# Toutes les vidéos à générer (11)
+# Toutes les vidéos à générer (10)
 
 Flow : Video, Frames, 9:16, x1, même modèle que pour le plan test. À lancer seulement quand les images sont validées.
-Plan 3 (Bébé Coin ouvre son cadeau) : déjà fait. Plan 4 (l'enveloppe en gros plan) : image fixe, pas de vidéo.
+Plan 3 (Bébé Coin ouvre son cadeau) : déjà fait. Plan 4 (l'enveloppe en gros plan) : image fixe, pas de vidéo. Plan 8 (la toise) : trois photos enchaînées au montage, pas de vidéo.
 Les miniatures de chaque image sont dans guide_images_videos.jpg.
 
 ## 1. p01 (6 s)
@@ -60,18 +60,7 @@ Static camera. Time passes quickly only behind the window: snow on the tree, the
 Static camera. 0 to 3 seconds: the storm blows hard behind the window, the lamp flickers, Papa Coin looks at the window, worried, holding the envelope. 3 to 6 seconds: he breathes, calms down, slides the envelope into the metal biscuit tin on the small table on the left and closes the lid. 6 to 8 seconds: he takes the closed tin onto his knees with both hands and smiles serenely, the lamp glows warmly again. He does not speak. One single continuous shot, no cut. Early 1930s Technicolor cartoon short, classic hand-drawn rubber-hose animation, smooth and expressive, exactly the drawing style of the image. Each character keeps exactly the same face, size, proportions and colors; each body is one single rigid round coin that never bends or melts; each has exactly two arms and two hands. The room and the furniture do not change. No text, no letters, no numbers, no logos, no subtitles. No music.
 ```
 
-## 6. p08 (4 s)
-
-- Scène : Scène 3, le temps : devenu adulte, Mister Coin met son chapeau
-- Start : Mister Coin devant la toise, nœud papillon, chapeau à la main
-  Fichier : Character_measuring_height_again__ca13b6e8
-- End : laisser vide
-
-```
-Static camera. Mister Coin lifts his top hat with one hand, places it on his head with a small elegant flourish, taps it lightly and smiles proudly. He keeps his feet in place. He does not speak. One single continuous shot, no cut. Early 1930s Technicolor cartoon short, classic hand-drawn rubber-hose animation, smooth and expressive, exactly the drawing style of the image. Each character keeps exactly the same face, size, proportions and colors; each body is one single rigid round coin that never bends or melts; each has exactly two arms and two hands. The room and the furniture do not change. No text, no letters, no numbers, no logos, no subtitles. No music.
-```
-
-## 7. p09 (8 s)
+## 6. p09 (8 s)
 
 - Scène : Scène 4, le grenier : il ouvre la vieille boîte et retrouve l'enveloppe
 - Start : Au grenier, boîte rouge fermée dans les mains
@@ -83,7 +72,7 @@ Static camera. Mister Coin lifts his top hat with one hand, places it on his hea
 Static camera. 0 to 3 seconds: Mister Coin blows the dust off the tin; a soft cloud of dust floats in the light. 3 to 5 seconds: he opens the lid and puts the tin on the floor. 5 to 8 seconds: he takes out one old yellowed envelope with both hands, looks at it, his eyes widen and begin to shine. He does not speak. One single continuous shot, no cut. Early 1930s Technicolor cartoon short, classic hand-drawn rubber-hose animation, smooth and expressive, exactly the drawing style of the image. Each character keeps exactly the same face, size, proportions and colors; each body is one single rigid round coin that never bends or melts; each has exactly two arms and two hands. The room and the furniture do not change. No text, no letters, no numbers, no logos, no subtitles. No music.
 ```
 
-## 8. p10 (8 s)
+## 7. p10 (8 s)
 
 - Scène : Scène 4, le grenier : l'émotion, pendant que les chiffres s'affichent
 - Start : Au grenier, enveloppe serrée contre le cœur
@@ -94,7 +83,7 @@ Static camera. 0 to 3 seconds: Mister Coin blows the dust off the tin; a soft cl
 Static camera. Mister Coin breathes slowly, holding the envelope against his heart, blinks, a tiny tear shines in one eye, and his smile grows slowly. Dust floats in the beam of light. The upper half of the image stays empty. Very little movement. He does not speak. One single continuous shot, no cut. Early 1930s Technicolor cartoon short, classic hand-drawn rubber-hose animation, smooth and expressive, exactly the drawing style of the image. Each character keeps exactly the same face, size, proportions and colors; each body is one single rigid round coin that never bends or melts; each has exactly two arms and two hands. The room and the furniture do not change. No text, no letters, no numbers, no logos, no subtitles. No music.
 ```
 
-## 9. p11 (8 s)
+## 8. p11 (8 s)
 
 - Scène : Scène 5, Noël 2026 : Mister Coin tend l'enveloppe à son tout-petit
 - Start : Les trois générations, c'est Mister Coin qui tient l'enveloppe
@@ -105,7 +94,7 @@ Static camera. Mister Coin breathes slowly, holding the envelope against his hea
 Static camera. Mister Coin slowly holds out the envelope to the toddler. The toddler looks at it with big curious eyes and reaches out both mittens. Papa Coin watches them, nods slowly and smiles, moved, hands on his knees; he stays seated. Snow falls behind the window, the fire flickers. The envelope stays blank. Nobody speaks. One single continuous shot, no cut. Early 1930s Technicolor cartoon short, classic hand-drawn rubber-hose animation, smooth and expressive, exactly the drawing style of the image. Each character keeps exactly the same face, size, proportions and colors; each body is one single rigid round coin that never bends or melts; each has exactly two arms and two hands. The room and the furniture do not change. No text, no letters, no numbers, no logos, no subtitles. No music.
 ```
 
-## 10. p12 (6 s)
+## 9. p12 (6 s)
 
 - Scène : Scène 5, Noël 2026 : le tout-petit rit avec son enveloppe
 - Start : Les trois générations, c'est le tout-petit qui tient l'enveloppe
@@ -116,7 +105,7 @@ Static camera. Mister Coin slowly holds out the envelope to the toddler. The tod
 Static camera. The toddler shakes the envelope with joy and laughs, one short cute baby giggle, then hugs it. Behind, Mister Coin and Papa Coin look at each other and exchange a tender smile. Nobody speaks. The envelope stays blank. One single continuous shot, no cut. Early 1930s Technicolor cartoon short, classic hand-drawn rubber-hose animation, smooth and expressive, exactly the drawing style of the image. Each character keeps exactly the same face, size, proportions and colors; each body is one single rigid round coin that never bends or melts; each has exactly two arms and two hands. The room and the furniture do not change. No text, no letters, no numbers, no logos, no subtitles. No music.
 ```
 
-## 11. p13 (6 s)
+## 10. p13 (6 s)
 
 - Scène : Scène 5, la fin : on s'éloigne de la maison
 - Start : La maison sous la neige, la même que pour p01

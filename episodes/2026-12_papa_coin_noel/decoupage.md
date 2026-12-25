@@ -33,6 +33,8 @@ Décision de Nicolas (24/12) : Papa Coin 2026 garde le haut-de-forme de sa planc
 
 Images reçues le 24/12 : p02 est un recadrage de p03_debut (même salon que le plan test). Le salon de 2012 est celui du plan test (p02 à p05) ; le salon en rondins sert ensuite (p06, p07, p11, p12). La toise a trois âges au lieu de quatre : 2012, 2019, 2026 (p08_a, p08_b, p08_d). À retoucher : bonnet bleu sur p08_a et p08_b, salon de p04 et p05.
 
+Décision de Nicolas (25/12) : le plan 8 n'est pas une vidéo. Les trois photos de la toise (2012, 2019, 2026) s'enchaînent avec l'éclat de lumière (`montage/toise.py`).
+
 ## Les plans (13 plans de 4 à 8 s, environ 75 à 80 s au total)
 Les durées sont indicatives ; je les recale sur la voix réelle. Chaque plan Veo dure 8 s, je n'en garde que la partie propre.
 

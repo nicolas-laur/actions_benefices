@@ -86,7 +86,7 @@ def image(p,s):
         if a==b or t<.02: r=_im(n,a)
         elif t>.98: r=_im(n,b)
         else:
-            import rife; r=rife.entre(_im(n,a),_im(n,b),_prep(n,a),_prep(n,b),t)
+            import rife; r=rife.entre(_im(n,a),_im(n,b),_prep(n,a),_prep(n,b),t,(n,a,b))
     if len(_M)>4: _M.clear()
     _M[key]=r; return r
 if __name__=='__main__': prepare()

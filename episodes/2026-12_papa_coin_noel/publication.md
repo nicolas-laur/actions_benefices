@@ -1,6 +1,6 @@
 # Publication : Papa Coin, le cadeau de Noël
 
-Vidéo de 81 s, à publier à la main sur TikTok et Instagram (Reels), envoi en HD, case « Contenu généré par IA » cochée. Couverture : `couverture.png`. Chiffres au 24/12/2026, valables jusqu'à l'ouverture de Wall Street le lundi 28/12.
+Vidéo de 83 s (1080×1920, 60 i/s), à publier à la main sur TikTok et Instagram (Reels), envoi en HD, case « Contenu généré par IA » cochée. Couverture : `couverture.png` (« Une histoire de Noël »). Chiffres au 24/12/2026, valables jusqu'à l'ouverture de Wall Street le lundi 28/12.
 
 ## Description TikTok
 

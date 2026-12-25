@@ -39,6 +39,8 @@ Contrôle des clips (25/12) : p01, p05, p10, p13 bons ; p02 réparé (lunettes, 
 
 Montage (25/12) : `montage/plan.py` règle tout (temps, voix, sous-titres), `son.py` la bande son, `video.py` l'image, `bonnet.py` et `reparer.py` les retouches. Voix de Nicolas dans `audio/`, avec « Joyeux Noël à vous tous » en fin. Aperçu envoyé, rendu final après validation.
 
+Rendu final (25/12) : `hd.py` (images utiles, agrandissement), `rife.py` (interpolation), `titre3d.py` (lettres d'or enneigées), `tranches.sh` (rendu par tranches), puis assemblage avec `mix.wav`. p03 vient du fichier 720p, le 1080p de Flow tremblait.
+
 ## Les plans (13 plans de 4 à 8 s, environ 75 à 80 s au total)
 Les durées sont indicatives ; je les recale sur la voix réelle. Chaque plan Veo dure 8 s, je n'en garde que la partie propre.
 

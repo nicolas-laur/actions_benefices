@@ -177,7 +177,7 @@ def titre(f,t):
     j=max(q for q in range(len(_N)) if _N[q]<=n); a=_N[j]; b=_N[min(j+1,len(_N)-1)]; k=(n-a)/(b-a) if b>a else 0; A,pa=_n3(a)
     if k<.03: c=A
     else:
-        import rife; B,pb=_n3(b); c=rife.entre_couches(A,B,pa,pb,k)
+        import rife; B,pb=_n3(b); c=rife.entre_couches(A,B,pa,pb,k,('titre',a,b))
     c=c[:820]; al=c[...,3:]; g=f[:820].astype(np.float32)/255; yy=np.arange(820)[:,None,None]; v=lis(u/1.2); pet=cv2.resize(al[...,0],(270,205),interpolation=cv2.INTER_AREA)
     g*=1-.30*v*np.interp(yy,[0,200,560,820],[.6,1,1,0]).astype(np.float32)                              # ciel un peu assombri derrière l'or
     om=cv2.resize(cv2.GaussianBlur(np.roll(pet,3,0),(0,0),3.2),(W,820))[...,None]; g*=1-.55*om

@@ -21,14 +21,25 @@ _g=torch.stack(torch.meshgrid(torch.linspace(-1,1,PW),torch.linspace(-1,1,PH),in
 XX,YY=np.meshgrid(np.arange(1080,dtype=np.float32),np.arange(1920,dtype=np.float32))
 def prep(f):
     x=torch.from_numpy(cv2.resize(f,(w,h),interpolation=cv2.INTER_AREA)[...,::-1].copy()).permute(2,0,1)[None].float()/255; x=TF.pad(x,(0,PW-w,0,0),mode='replicate'); return x,net.encode(x)
-def entre(A,B,pa,pb,t):
-    fl,mk=net(pa[0],pb[0],torch.full((1,1,PH,PW),float(t)),_dv,_g,pa[1],pb[1]); fl=fl[0,:,:,:w].permute(1,2,0).numpy(); mk=mk[0,0,:,:w].numpy()
-    up=cv2.resize(fl,(1080,1920),interpolation=cv2.INTER_LINEAR)*2; m=cv2.resize(mk,(1080,1920),interpolation=cv2.INTER_LINEAR)
+def _net(pa,pb,t):
+    fl,mk=net(pa[0],pb[0],torch.full((1,1,PH,PW),float(t)),_dv,_g,pa[1],pb[1]); return fl[0,:,:,:w].permute(1,2,0).numpy(),mk[0,0,:,:w].numpy()
+_MI={}
+def champ(cle,pa,pb,t):
+    """mouvement à l'instant t. Petits mouvements : un seul calcul à mi-chemin, mis à l'échelle (régulier et rapide) ; grands gestes : calcul exact à t."""
+    if cle not in _MI:
+        if len(_MI)>6: _MI.clear()
+        fl,mk=_net(pa,pb,.5); _MI[cle]=(fl,mk,float(np.percentile(np.abs(fl),99.7))*4)              # ampleur A vers B, en pixels 1080
+    fl,mk,amp=_MI[cle]
+    if amp<16:
+        m=mk*(1-t); return np.dstack([fl[...,:2]*2*t,fl[...,2:]*2*(1-t)]),m/(m+(1-mk)*t+1e-6)
+    return _net(pa,pb,t)
+def entre(A,B,pa,pb,t,cle=None):
+    fl,mk=champ(cle or (id(A),id(B)),pa,pb,t)
+    up=cv2.resize(fl,(1080,1920),interpolation=cv2.INTER_LINEAR)*2; m=cv2.resize(mk.astype(np.float32),(1080,1920),interpolation=cv2.INTER_LINEAR)
     a=cv2.remap(A,XX+up[...,0],YY+up[...,1],cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); b=cv2.remap(B,XX+up[...,2],YY+up[...,3],cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
     return cv2.blendLinear(a,b,m,1-m)
-
-def entre_couches(A,B,pa,pb,t):
+def entre_couches(A,B,pa,pb,t,cle=None):
     """couches BGRA float prémultipliées : le mouvement est lu sur la couleur, appliqué à la couleur et à la transparence"""
-    fl,mk=net(pa[0],pb[0],torch.full((1,1,PH,PW),float(t)),_dv,_g,pa[1],pb[1]); fl=fl[0,:,:,:w].permute(1,2,0).numpy(); mk=mk[0,0,:,:w].numpy()
-    up=cv2.resize(fl,(1080,1920),interpolation=cv2.INTER_LINEAR)*2; m=cv2.resize(mk,(1080,1920),interpolation=cv2.INTER_LINEAR)[...,None]
+    fl,mk=champ(cle or (id(A),id(B)),pa,pb,t)
+    up=cv2.resize(fl,(1080,1920),interpolation=cv2.INTER_LINEAR)*2; m=cv2.resize(mk.astype(np.float32),(1080,1920),interpolation=cv2.INTER_LINEAR)[...,None]
     a=cv2.remap(A,XX+up[...,0],YY+up[...,1],cv2.INTER_LINEAR); b=cv2.remap(B,XX+up[...,2],YY+up[...,3],cv2.INTER_LINEAR); return a*m+b*(1-m)

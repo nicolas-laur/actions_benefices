@@ -19,22 +19,8 @@ def poser(fr,im,a=1.0):
     r=fr[y0:y1,x0:x1].astype(np.float32); fr[y0:y1,x0:x1]=(r*(1-al)+p[...,2::-1]*al+.5).astype(np.uint8); return fr
 lis=lambda u:(lambda v:v*v*(3-2*v))(min(max(u,0.),1.))
 def fen(t,a,b,d=.35): return lis((t-a)/d)*lis((b-t)/d)
-# ---------- clips ----------
-_C={}
-def clip(p):
-    if p not in _C:
-        c=cv2.VideoCapture(p);L=[]
-        while 1:
-            o,x=c.read()
-            if not o:break
-            L.append(cv2.imencode('.jpg',x,[1,97])[1] if x.shape[0]!=H else cv2.imencode('.jpg',x,[1,97])[1])
-        _C[p]=L
-    return _C[p]
-def image(p,s):
-    L=clip(p); i=min(max(int(s*24+1e-6),0),len(L)-1); x=cv2.imdecode(L[i],1)
-    if x.shape[0]!=H:
-        x=cv2.resize(x,(W,H),interpolation=cv2.INTER_LANCZOS4); x=cv2.addWeighted(x,1.45,cv2.GaussianBlur(x,(0,0),1.8),-.45,0)
-    return x
+# ---------- clips : images nettes et interpolées (hd.py) ----------
+from hd import image
 # ---------- plan 6 : les saisons dans les vitres ----------
 FX,FY,FW,FH=560,300,260,680
 def saison(k,s=0):
@@ -80,8 +66,8 @@ def toise(t):
     if _T is None:
         I=[]
         for k,an in(('a','2012'),('b','2019'),('d','2026')):
-            im=Image.open(f'plans/p08_{k}.jpg').convert('RGB').resize((W,H),Image.LANCZOS); d=ImageDraw.Draw(im)
-            d.text((542,278),an,font=F('s',104),fill='#d9a56c',anchor='mm'); d.text((540,275),an,font=F('s',104),fill='#43240f',anchor='mm'); I.append(np.asarray(im)[...,::-1].copy())
+            im=Image.open(f'plans/p08_{k}.jpg').convert('RGB').resize((1296,2304),Image.LANCZOS); d=ImageDraw.Draw(im)
+            d.text((650,333),an,font=F('s',125),fill='#d9a56c',anchor='mm'); d.text((648,330),an,font=F('s',125),fill='#43240f',anchor='mm'); I.append(np.asarray(im)[...,::-1].copy())
         _T=(I,Eclat(I[0],I[1],morph=False),Eclat(I[1],I[2],morph=False))
     I,e1,e2=_T; c1,c2,d=42.75,44.55,1.1
     if t<c1-d/2: f=I[0]
@@ -89,17 +75,17 @@ def toise(t):
     elif t<c2-d/2: f=I[1]
     elif t<c2+d/2: f=(e2.image((t-c2+d/2)/d)*255).astype(np.uint8)
     else: f=I[2]
-    z=1+.045*(t-40.9)/6.4; return cv2.warpAffine(f,np.float32([[z,0,540*(1-z)],[0,z,1100*(1-z)]]),(W,H),flags=cv2.INTER_LINEAR)
+    z=1+.045*(t-40.9)/6.4; return cv2.warpAffine(f,np.float32([[z/1.2,0,540*(1-z)],[0,z/1.2,1100*(1-z)]]),(W,H),flags=cv2.INTER_LINEAR)
 # ---------- plan 4 : l'enveloppe étiquetée ----------
 _E=None
 def enveloppe(t):
     global _E
     if _E is None:
-        im=Image.open('plans/p04_v1.jpg').convert('RGB').resize((W,H),Image.LANCZOS); e=Image.new('RGBA',(1300,540),(0,0,0,0)); d=ImageDraw.Draw(e)
+        im=Image.open('plans/p04_v1.jpg').convert('RGB').resize((1296,2304),Image.LANCZOS); e=Image.new('RGBA',(1300,540),(0,0,0,0)); d=ImageDraw.Draw(e)
         d.rounded_rectangle((26,30,1286,526),20,fill=(60,34,14,90)); d.rounded_rectangle((14,14,1274,510),20,fill=(250,240,214,255),outline=(122,31,31,255),width=9); d.rounded_rectangle((36,36,1252,488),12,outline=(122,31,31,255),width=3)
         d.text((644,190),"100 actions",font=F('s',214),fill=(60,34,18,255),anchor='mm'); d.text((644,382),"Nvidia",font=F('i',168),fill=(122,31,31,255),anchor='mm')
-        e=e.rotate(4.1,expand=True,resample=Image.BICUBIC); e=e.resize((int(e.width*.46),int(e.height*.46)),Image.LANCZOS); im.paste(e,(int(536-e.width/2),int(935-e.height/2)),e); _E=np.asarray(im)[...,::-1].copy()
-    z=1+.07*lis((t-17.6)/2.8); return cv2.warpAffine(_E,np.float32([[z,0,536*(1-z)],[0,z,935*(1-z)]]),(W,H),flags=cv2.INTER_LINEAR)
+        e=e.rotate(4.1,expand=True,resample=Image.BICUBIC); e=e.resize((int(e.width*.552),int(e.height*.552)),Image.LANCZOS); im.paste(e,(int(643-e.width/2),int(1122-e.height/2)),e); _E=np.asarray(im)[...,::-1].copy()
+    z=1+.07*lis((t-17.6)/2.8); return cv2.warpAffine(_E,np.float32([[z/1.2,0,536*(1-z)],[0,z/1.2,935*(1-z)]]),(W,H),flags=cv2.INTER_LINEAR)
 # ---------- étiquettes et plaques, dans le ton du dessin animé ----------
 IV,BR,RO,OR=(252,243,220),(60,34,18),(122,31,31),(255,203,92)
 def plaque(y0,y1,x0=110,x1=970):
@@ -135,7 +121,7 @@ def pl(k):
         im=calque(); d=ImageDraw.Draw(im); d.rounded_rectangle((120,1330,960,1482),22,fill=(16,20,40,170))
         for i,s in enumerate(("Montants hors dividendes. Les performances passées","ne préjugent pas des performances futures.","Contenu pédagogique, pas un conseil en investissement.")): d.text((540,1366+i*40),s,font=F('m',29),fill=(244,241,234,255),anchor='mm')
     _PL[k]=im; return im
-PLAQ=[('chute1',36.6,40.8),('chute2',37.6,40.8),('act1',47.9,50.15),('act2',49.75,52.1),('chute3',53.95,55.9),('val1',56.2,60.0),('val2',59.6,63.5),('noel',77.2,81.4),('mention',77.0,81.4)]
+PLAQ=[('chute1',36.6,40.8),('chute2',37.6,40.8),('act1',47.9,50.15),('act2',49.75,52.1),('chute3',53.95,55.9),('val1',56.2,60.0),('val2',59.6,63.5),('mention',78.6,82.9)]
 # ---------- sous-titres mot à mot ----------
 def decoupe():
     L=[]
@@ -173,6 +159,37 @@ def sous_titre(fr_,t):
                 x+=w[q]+sp
             return poser(fr_,im,lis((t-a)/.1+.35))
     return fr_
+# ---------- titre de fin en 3D (titre3d.py) : lettres d'or enneigées, halo, étincelles, neige qui passe devant ----------
+T3,DN,OY=77.0,'/tmp/noel3d',140
+_N=[int(f[:3]) for f in sorted(os.listdir(DN)) if f.endswith('.png')] if os.path.isdir(DN) else []; _NC={}
+def _n3(n):
+    if n not in _NC:
+        import rife
+        if len(_NC)>6: [_NC.pop(q) for q in list(_NC)[:3]]
+        x=cv2.imread(f'{DN}/{n:03d}.png',-1).astype(np.float32)/255; c=np.zeros((H,W,4),np.float32); x[...,:3]*=x[...,3:]; c[OY:OY+x.shape[0]]=x
+        _NC[n]=(c,rife.prep((np.clip(c[...,:3]+.22*(1-c[...,3:]),0,1)*255).astype(np.uint8)))
+    return _NC[n]
+rng3=random.Random(12); ETI=[(rng3.uniform(110,970),rng3.choice([rng3.uniform(215,345),rng3.uniform(460,545)]),1.7+rng3.uniform(0,3.6)) for _ in range(26)]
+FLO=[(rng3.uniform(0,1080),rng3.uniform(0,900),rng3.uniform(40,85),rng3.uniform(3,8),rng3.uniform(0,6)) for _ in range(46)]
+def titre(f,t):
+    u=t-T3; n=u*60
+    if n<_N[0]: return f
+    j=max(q for q in range(len(_N)) if _N[q]<=n); a=_N[j]; b=_N[min(j+1,len(_N)-1)]; k=(n-a)/(b-a) if b>a else 0; A,pa=_n3(a)
+    if k<.03: c=A
+    else:
+        import rife; B,pb=_n3(b); c=rife.entre_couches(A,B,pa,pb,k)
+    c=c[:820]; al=c[...,3:]; g=f[:820].astype(np.float32)/255; yy=np.arange(820)[:,None,None]; v=lis(u/1.2); pet=cv2.resize(al[...,0],(270,205),interpolation=cv2.INTER_AREA)
+    g*=1-.30*v*np.interp(yy,[0,200,560,820],[.6,1,1,0]).astype(np.float32)                              # ciel un peu assombri derrière l'or
+    om=cv2.resize(cv2.GaussianBlur(np.roll(pet,3,0),(0,0),3.2),(W,820))[...,None]; g*=1-.55*om
+    ha=cv2.resize(cv2.GaussianBlur(pet,(0,0),11),(W,820))[...,None]; g+=ha*(1-al)*np.float32([.10,.32,.60])*(.44+.06*math.sin(u*2.2))
+    col=np.clip(c[...,:3]*1.14,0,1); hl=cv2.resize(cv2.GaussianBlur(cv2.resize(np.clip(col-.82,0,1),(270,205),interpolation=cv2.INTER_AREA),(0,0),4),(W,820))
+    g=g*(1-al)+col+hl*.55; g=np.clip(g,0,1); out=f.copy(); out[:820]=(g*255+.5).astype(np.uint8)
+    s=K.ImageSurface(K.FORMAT_ARGB32,W,820); x=K.Context(s)
+    from transition_eclat import etincelles
+    etincelles(x,u,ETI,taille=40,duree=.7)
+    for X,Y,vy,r,ph in FLO:                                                                              # quelques flocons passent devant les lettres
+        yv=(Y+vy*u)%900-40; xv=X+22*math.sin(u*.9+ph); G=K.RadialGradient(xv,yv,0,xv,yv,r); G.add_color_stop_rgba(0,1,1,1,.85*v); G.add_color_stop_rgba(.55,1,1,1,.5*v); G.add_color_stop_rgba(1,1,1,1,0); x.set_source(G); x.arc(xv,yv,r,0,6.3); x.fill()
+    q=np.frombuffer(s.get_data(),np.uint8).reshape(820,W,4).astype(np.float32); out[:820]=np.clip(out[:820]*(1-q[...,3:]/255)+q[...,:3],0,255).astype(np.uint8); return out
 # ---------- image à l'instant t ----------
 def brut(i,t):
     k,a,b,p,s0,v=PLANS[i]
@@ -197,6 +214,7 @@ def frame(t):
         if a<t<b:
             bb=1e9 if (k in('act1','val1') or b>=DUR) else b                   # la plaque complétée prend le relais sans clignoter
             f=poser(f,pl(k),(1.0 if (k in('act1','val1') and t>a+.35) else fen(t,a,bb)))
+    if t>=T3 and _N: f=titre(f,t)
     f=sous_titre(f,t)
     if t>DUR-.7: f=(f*lis((DUR-t)/.7)).astype(np.uint8)
     return f

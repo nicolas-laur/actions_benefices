@@ -1,4 +1,4 @@
-"""Réparations des clips Flow : p02 (lunettes rondes de Papa Coin), p07 (flamme au-dessus de la lampe). Sorties en 1080x1920."""
+"""Réparations des clips Flow : p02 (lunettes rondes de Papa Coin), p07 (flamme au-dessus de la lampe). Sorties en 720x1280, quasi sans perte (agrandies ensuite par hd.py)."""
 import cv2,numpy as np,subprocess,sys
 def lire(p):
     c=cv2.VideoCapture(p);F=[]
@@ -7,7 +7,7 @@ def lire(p):
         if not o:return F
         F.append(x)
 def ecrire(F,p,d=''):
-    e=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{F[0].shape[1]}x{F[0].shape[0]}','-r','24','-i','-','-vf','scale=1080:1920:flags=lanczos,unsharp=5:5:0.5','-c:v','libx264','-crf','14','-preset','veryfast','-pix_fmt','yuv420p',p],stdin=subprocess.PIPE)
+    e=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{F[0].shape[1]}x{F[0].shape[0]}','-r','24','-i','-','-c:v','libx264','-crf','4','-preset','veryfast','-pix_fmt','yuv420p',p],stdin=subprocess.PIPE)
     for f in F:e.stdin.write(f.tobytes())
     e.stdin.close();e.wait()
 def masque(x0,y0,x1,y1,f=7):

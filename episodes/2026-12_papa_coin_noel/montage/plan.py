@@ -1,11 +1,11 @@
 """Déroulé de l'épisode : temps de chaque plan, placement de chaque phrase, sous-titres. Tout se règle ici."""
-FPS=24
+FPS=60
 # plan, début, fin, clip, départ dans le clip, vitesse
 PLANS=[('p01',0.0,5.0,'plans/p01.mp4',.8,1.36),('p02',5.0,9.6,'montage/p02_ok.mp4',.35,1.0),('p03',9.6,17.6,'plans/p03.mp4',0,1.0),
 ('p04',17.6,20.4,None,0,1),('p05',20.4,27.9,'plans/p05.mp4',.4,1.0),('p06',27.9,33.6,'plans/p06.mp4',2.3,1.0),
 ('p07',33.6,40.9,'montage/p07_ok.mp4',0,.63),('p08',40.9,47.3,None,0,1),('p09',47.3,53.7,'plans/p09.mp4',0,1.0),
-('p10',53.7,63.5,'plans/p10.mp4',0,.81),('p11',63.5,68.6,'plans/p11.mp4',3.8,.82),('p12',68.6,73.1,'plans/p12.mp4',3.5,1.0),('p13',73.1,81.4,'plans/p13.mp4',0,.97)]
-DUR=81.4
+('p10',53.7,63.5,'plans/p10.mp4',0,.81),('p11',63.5,68.6,'plans/p11.mp4',3.8,.82),('p12',68.6,73.1,'plans/p12.mp4',3.5,1.0),('p13',73.1,82.9,'plans/p13.mp4',0,.81)]
+DUR=82.9
 # source, début et fin dans la source, instant dans le film, texte (mot clé entre crochets, | = coupe de sous-titre)
 VOIX=[(1,.0,1.45,.5,"Noël [2012]."),(1,1.95,4.45,2.4,"Dans une petite maison|pleine de lumière,"),
 (1,4.53,6.45,5.2,"Bébé Coin n'attendait|qu'une chose :"),(1,6.52,8.1,7.2,"une [console de jeux]."),

@@ -3,6 +3,7 @@ from PIL import Image
 E = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')) + '/episodes'; O = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'assets', 'videos')); os.makedirs(O, exist_ok=True)
 # (date, titre, type, id TikTok, chemin Instagram, image de couverture)
 V = [
+ ('2026-12-25', 'Papa Coin, le cadeau de Noël', 'Vidéo', '7723259243003923751', None, '2026-12_papa_coin_noel/couverture.png'),
  ('2026-12-18', 'Les News : la BCE serre la vis', 'Carrousel', '7720683439132871969', 'p/DhGMG01kWEw', '2026-12-18_les_news/out/instagram_1.png'),
  ('2026-12-16', 'Fiche entreprise n°12 : que vaut Aramis Group ?', 'Carrousel', '7719971736556555559', 'p/DhBQ8Q6kdUH', '2026-12-10_fiche_aramis/out/instagram_1.png'),
  ('2026-12-16', 'Comprendre simplement les cycles économiques', 'Vidéo', '7719844429648973095', 'reel/DhAXWnvRqt1', '2026-12_cycles_economiques/couverture.png'),

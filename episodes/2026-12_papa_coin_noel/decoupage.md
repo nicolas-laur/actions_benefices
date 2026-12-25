@@ -35,6 +35,8 @@ Images reçues le 24/12 : p02 est un recadrage de p03_debut (même salon que le 
 
 Décision de Nicolas (25/12) : le plan 8 n'est pas une vidéo. Les trois photos de la toise (2012, 2019, 2026) s'enchaînent avec l'éclat de lumière (`montage/toise.py`).
 
+Contrôle des clips (25/12) : p01, p05, p10, p13 bons ; p02 réparé (lunettes, `montage/p02_ok.mp4`) ; p07 réparé et coupé à 3,35 s (`montage/p07_ok.mp4`) ; p12 à utiliser à partir de 3,5 s ; p06, p09 et p11 à refaire en mode Frames. Les saisons de p06 seront faites au montage, dans les vitres seulement.
+
 ## Les plans (13 plans de 4 à 8 s, environ 75 à 80 s au total)
 Les durées sont indicatives ; je les recale sur la voix réelle. Chaque plan Veo dure 8 s, je n'en garde que la partie propre.
 

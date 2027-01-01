@@ -3,6 +3,7 @@ from PIL import Image
 E = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')) + '/episodes'; O = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'assets', 'videos')); os.makedirs(O, exist_ok=True)
 # (date, titre, type, id TikTok, chemin Instagram, image de couverture)
 V = [
+ ('2026-12-31', "Que s'est-il passé en 2026 dans l'économie mondiale ?", 'Vidéo', None, 'reel/DhnpGiRRbiG', None),
  ('2026-12-25', 'La résolution 2027', 'Vidéo', None, 'reel/DhYkIdCx2Tr', '2027-01_resolution_essai/couverture.png'),
  ('2026-12-25', 'Papa Coin, le cadeau de Noël', 'Vidéo', '7723259243003923751', 'reel/DhYEB6_NLGu', '2026-12_papa_coin_noel/couverture.png'),
  ('2026-12-18', 'Les News : la BCE serre la vis', 'Carrousel', '7720683439132871969', 'p/DhGMG01kWEw', '2026-12-18_les_news/out/instagram_1.png'),
